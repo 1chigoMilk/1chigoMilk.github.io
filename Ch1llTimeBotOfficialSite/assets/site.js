@@ -3,6 +3,10 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const installGateConfig = Object.freeze({
+    passwordDigest: "c35e9f6f37b9131af68ab0d3a297e5314ab26e90a688eab3bf8ffc80a5f96529",
+    invite: "aHR0cHM6Ly9kaXNjb3JkLmNvbS9vYXV0aDIvYXV0aG9yaXplP2NsaWVudF9pZD0xNTA0MDQzMDExODg0MTg3NjU5JnBlcm1pc3Npb25zPTgmaW50ZWdyYXRpb25fdHlwZT0wJnNjb3BlPWJvdCthcHBsaWNhdGlvbnMuY29tbWFuZHM="
+  });
   const legacyPages = {
     overview: "guide.html",
     strengths: "features.html#features",
@@ -161,6 +165,206 @@
         : "コピーできませんでした。表示された文章を選択してコピーしてください。",
       !copied
     );
+  }
+
+  function initializeInstallGate() {
+    /*
+     * おめでとうございます。
+     * 隠し実績「ちるたいむの裏側」を解除しました。
+     *
+     * ここは鉄壁の金庫ではなく、開発中につき「ちょっと待ってね」の扉です。
+     * なお、実績解除による導入権限の付与はありません。
+     * 気になったら、扉をすり抜ける前に開発者へひと声どうぞ。
+     * お茶を用意して、お待ちしています。
+     *
+     * — Ch1llTimeBot / いちごみるく
+     */
+    const triggers = $$("[data-install-gate]");
+    if (!triggers.length) return;
+    const dialog = document.createElement("dialog");
+    if (typeof dialog.showModal !== "function") return;
+    dialog.id = "install-dialog";
+    dialog.className = "install-dialog";
+    dialog.setAttribute("aria-labelledby", "install-dialog-title");
+    dialog.setAttribute("aria-describedby", "install-description");
+    dialog.innerHTML = `
+      <div class="install-dialog-content">
+        <div class="install-dialog-heading">
+          <div><p class="small">現在開発中</p><h2 id="install-dialog-title">ちるたいむBotの導入</h2></div>
+          <button type="button" class="install-close" data-install-close aria-label="閉じる">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <p id="install-description">開発者から案内された導入パスワードを入力してください。</p>
+        <form id="install-form" novalidate>
+          <div class="field">
+            <label for="install-password">導入パスワード</label>
+            <div class="install-password-row">
+              <input id="install-password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="256" required autofocus aria-describedby="install-help" placeholder="パスワードを入力">
+              <button type="button" class="reset" id="install-password-toggle" aria-controls="install-password" aria-pressed="false" aria-label="パスワードを表示">表示</button>
+            </div>
+          </div>
+          <p class="install-error" id="install-error" role="alert" aria-atomic="true" hidden></p>
+          <button class="button" type="submit" id="install-submit">認証して導入する</button>
+          <p class="install-help" id="install-help">パスワードがわからない場合は、開発者にお問い合わせください。</p>
+        </form>
+        <div class="install-dialog-details">
+          <p>Discordの導入画面では「管理者」権限を要求します。<a href="legal.html#terms">利用規約</a>と<a href="legal.html#privacy">プライバシーポリシー</a>をご確認ください。</p>
+          <a href="setup.html#how-to">導入手順と設定を確認する</a>
+        </div>
+      </div>`;
+    document.body.append(dialog);
+    const form = $("#install-form", dialog);
+    const password = $("#install-password", dialog);
+    const toggle = $("#install-password-toggle", dialog);
+    const submit = $("#install-submit", dialog);
+    const error = $("#install-error", dialog);
+    let returnFocus = null;
+    let operation = 0;
+    let busy = false;
+
+    function setBusy(value) {
+      busy = value;
+      form.setAttribute("aria-busy", String(value));
+      password.readOnly = value;
+      toggle.disabled = value;
+      submit.disabled = value;
+      submit.textContent = value ? "確認しています…" : "認証して導入する";
+    }
+
+    function clearError() {
+      error.textContent = "";
+      error.hidden = true;
+      password.removeAttribute("aria-invalid");
+      password.setAttribute("aria-describedby", "install-help");
+    }
+
+    function showError(message, invalidInput = false) {
+      error.textContent = message;
+      error.hidden = false;
+      password.setAttribute("aria-describedby", "install-help install-error");
+      if (invalidInput) password.setAttribute("aria-invalid", "true");
+    }
+
+    function resetForm() {
+      form.reset();
+      password.value = "";
+      password.type = "password";
+      toggle.textContent = "表示";
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.setAttribute("aria-label", "パスワードを表示");
+      clearError();
+      setBusy(false);
+    }
+
+    function closeGate() {
+      operation += 1;
+      dialog.close();
+      resetForm();
+      document.body.classList.remove("install-dialog-open");
+      if (returnFocus instanceof HTMLElement && returnFocus.isConnected) {
+        returnFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function openGate(trigger) {
+      if (dialog.open) return;
+      operation += 1;
+      const mobileMenu = trigger.closest(".mobile-nav");
+      if (mobileMenu) mobileMenu.open = false;
+      returnFocus = mobileMenu ? $("summary", mobileMenu) : trigger;
+      resetForm();
+      dialog.showModal();
+      document.body.classList.add("install-dialog-open");
+      password.focus({ preventScroll: true });
+    }
+
+    for (const trigger of triggers) {
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", dialog.id);
+      if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
+      trigger.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openGate(trigger);
+      });
+    }
+    const fallback = $("#install-fallback");
+    if (fallback) fallback.hidden = true;
+
+    $("[data-install-close]", dialog).addEventListener("click", closeGate);
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeGate();
+    });
+    let backdropPressed = false;
+    function isBackdrop(event) {
+      if (event.target !== dialog) return false;
+      const bounds = dialog.getBoundingClientRect();
+      return event.clientX < bounds.left || event.clientX > bounds.right
+        || event.clientY < bounds.top || event.clientY > bounds.bottom;
+    }
+    dialog.addEventListener("pointerdown", (event) => { backdropPressed = isBackdrop(event); });
+    dialog.addEventListener("click", (event) => {
+      if (backdropPressed && isBackdrop(event)) closeGate();
+      backdropPressed = false;
+    });
+    // Navigating to details on the current setup page should also dismiss the dialog.
+    dialog.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a[href]")) closeGate();
+    });
+    password.addEventListener("input", clearError);
+    toggle.addEventListener("click", () => {
+      const visible = password.type === "password";
+      password.type = visible ? "text" : "password";
+      toggle.textContent = visible ? "隠す" : "表示";
+      toggle.setAttribute("aria-pressed", String(visible));
+      toggle.setAttribute("aria-label", visible ? "パスワードを隠す" : "パスワードを表示");
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy || !dialog.open) return;
+      clearError();
+      if (!password.value) {
+        showError("パスワードを入力してください。", true);
+        password.focus();
+        return;
+      }
+      if (!/^[a-f0-9]{64}$/u.test(installGateConfig.passwordDigest)) {
+        showError("現在、導入を準備しています。開発者にお問い合わせください。");
+        return;
+      }
+      if (!window.crypto?.subtle) {
+        showError("この環境では確認できません。公式サイトを最新のブラウザで開き直してください。");
+        return;
+      }
+      const currentOperation = ++operation;
+      setBusy(true);
+      try {
+        const bytes = new TextEncoder().encode(password.value);
+        const hash = await window.crypto.subtle.digest("SHA-256", bytes);
+        if (currentOperation !== operation || !dialog.open) return;
+        const digest = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        if (digest !== installGateConfig.passwordDigest) {
+          showError("パスワードが正しくありません。", true);
+          password.focus();
+          password.select();
+          return;
+        }
+        password.value = "";
+        window.location.assign(window.atob(installGateConfig.invite));
+      } catch (_) {
+        if (currentOperation === operation && dialog.open) {
+          showError("確認できませんでした。もう一度お試しください。");
+        }
+      } finally {
+        if (currentOperation === operation) setBusy(false);
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      if (dialog.open) closeGate();
+      else resetForm();
+    });
   }
 
   function initializeMobileMenu() {
@@ -355,6 +559,7 @@
   }
 
   initializeMobileMenu();
+  initializeInstallGate();
   $$("[data-copy]").forEach((button) => {
     button.addEventListener("click", () => copyText(button.dataset.copy || ""));
   });
