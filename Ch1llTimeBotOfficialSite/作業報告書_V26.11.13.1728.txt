@@ -79,9 +79,16 @@ FAQ：全角High検索2件、該当なし0件、クリアで23件復元、検索
 未検証：実機iOS Safari、VoiceOver等の支援技術、実際の印刷、Discordへの実招待、Bot本体の実AI/API動作。クラウドChromiumの検証を実機iPhoneでの検証とは扱いません。
 以上は今回の複数ページ版で実施した結果です。過去の単一ページ版の試験記録を今回の結果に流用していません。
 
-【公開状況：資料更新時点】
-今回の更新は、まだ公開していません。GitHubへの保存とPagesの配信確認は後続工程です。公開前にmainの最新SHAを確認して同時更新を保護します。公開コミット、Pagesの実行結果、公開ページ確認は最終作業者が本書へ統合します。
-Search Consoleの確認成功、Googleへのインデックス登録、検索順位は、今回の公開作業とは別です。確認済みでない結果を完了と記載しません。
+【公開状況】
+確認時刻：2026年11月29日 10:21 JST
+実装コミット：b649a11ce45b7aa13604094d9dadf6fecacfbfcb
+コミットURL：https://github.com/1chigoMilk/1chigoMilk.github.io/commit/b649a11ce45b7aa13604094d9dadf6fecacfbfcb
+Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46210620100
+Pages結果：completed / success
+公開URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
+公開前にmainの最新SHAを再確認し、取得時点と一致することを確認しました。GitHubのbase treeを保持し、対象16ファイルだけを原子的に反映しています。ローカルとGitHubのtree SHA（18b6ce4f944db70c38a6938af8260a1ced671bda）が一致し、robots.txtとKineticSimTestを含む対象外ファイルを変更していません。mainの更新はexpected SHA付きの通常更新です。
+Pages成功後、公開URLのホームと下層6ページを実際に開き、見出しとナビゲーションを確認しました。ホームではV26.11.29.1013の共通CSSと全画像の読み込み、FAQでは全角High検索2件とクリア後23件を確認しました。サイトコードの公開結果を確認したうえで、この文書記録を更新しています。後続の文書記録コミットでは公開HTML/CSS/JSを変更しません。
+Search Consoleの確認成功、Googleへのインデックス登録、検索順位は今回の確認範囲に含みません。所有権確認タグと7ページのサイトマップは保持・更新済みです。
 
 【初心者向けの説明】
 トップページではちるたいむの概要だけを見て、詳しく知りたい項目をメニューから開けるようになります。使い方が知りたければ「使い方」、サーバーに追加したければ「サーバーに導入」、設定で困ったら「よくある質問」を開きます。

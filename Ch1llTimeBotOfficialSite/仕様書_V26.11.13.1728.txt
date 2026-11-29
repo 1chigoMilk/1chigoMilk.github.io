@@ -90,7 +90,7 @@ Google所有権確認タグの値c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxwを�
 第10章　検証と更新手順
 Nodeによるsite.js構文確認、HTML・内部リンク・SEO、画像3種と法務6本文・FAQ23件の原本比較に合格しました。クラウドChromiumでは幅320/390/430/768/1024/1440pxの検証枠で全7ページの横はみ出しを確認し、いずれもありませんでした。320pxでは依頼文フォームの展開状態も確認しています。
 メニュー開閉とEscape後のフォーカス、依頼文6テンプレート・条件切替・High・textContent表示・実クリップボードの一致・リセット、FAQ検索・解除・開閉復元、旧#install・#privacy・#question-studioの移動を確認しました。検証中に見つけたリセット不整合は入力と表示の同期処理へ修正し、再試験に合格しています。詳細は作業報告書を参照してください。
-本資料更新時点では公開前です。Bot本体の実API、実Discord導入、実機iOS Safari、VoiceOver、実際の印刷は未検証です。
+サイト更新はコミットb649a11ce45b7aa13604094d9dadf6fecacfbfcbへ保存され、GitHub Pagesのビルド・デプロイ完了後、公開URLで全7ページと共通資産・FAQ検索の動作を確認しました（2026年11月29日 10:21 JST）。Bot本体の実API、実Discord導入、実機iOS Safari、VoiceOver、実際の印刷は未検証です。
 公開前にmainの最新SHAを確認して他の作業を保護し、GitHub保存とPages配信の成否を分けて記録します。完全なファイル構成とそのまま続行できる保守指示はREADME.txtを参照してください。
 
 根拠ファイル
