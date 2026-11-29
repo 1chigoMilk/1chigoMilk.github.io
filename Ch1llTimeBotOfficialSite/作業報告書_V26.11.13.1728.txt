@@ -1,3 +1,38 @@
+ちるたいむBot公式サイト — V26.11.29.0912
+内容更新日：2026年11月29日（日本時間）
+運営者：いちごみるく
+公開URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
+正本：1chigoMilk/1chigoMilk.github.io / main / Ch1llTimeBotOfficialSite/
+index.html Git Blob SHA：507e7ee5861f5986570dbe37654bf0580b97bd91
+index.html SHA-256：03c09f175612579df9d4278d0923e8e3055db25604a268cc52cf6d3b75646bfe
+既存ファイル名は変更せず、本文の内容版で管理しています。
+
+【今回の原文依頼】
+ふむ
+じゃあちるたいむも検索にかかるように仕上げよう
+
+【対象・添付資料】
+新規添付なし。既存の公開正本main（コミット 937484288b6fcfa5e36c87e2a9e1907f36517425）と正本HTMLのGit Blobを取得。旧HTMLのSHA-256 d13c7e7940ba2507c2e2d73d25cd7c0595422bada5de533933c8a5c8f812a698 と一致することを確認しました。既存3資料を取得し、ファイル名を保持。運用Botや他のプロジェクトのソースは変更しません。
+
+【実施内容】
+1. 日本語・正式英字名・Discord向けAI Botであることをページタイトルと本文の特徴説明に自然に反映。
+2. description、OG/Twitterタイトル・説明を同じ案内内容に整合。既存canonical・index,follow・lang=jaを保持。
+3. WebPageとSoftwareApplicationのJSON-LDをheadに追加。公開本文にない価格・評価・レビューは創作しない。
+4. 公開リポジトリのルートにrobots.txtを追加。既存のクローラー許可状態を維持し、公式サイト専用sitemap.xmlを案内。サイトマップは公式サイトの正規URL1件だけを記載。
+5. README・仕様書・本報告書の内容版・HTML指紋・保守手順を更新。前工程の検証は履歴として保持。
+
+【構造的な解決と検証】
+現行HTMLのheadにメタデータを統合し、既存本文の1文を直接更新。検索専用の重複ページやキーワードの羅列、隠しテキスト、追加の実行用スクリプトを作成しません。CSSと実行用JavaScript、画像データ、本文の指定1文以外、招待リンク・法務を元ソースと比較して一致を確認。64個のIDの一意性、57本のページ内リンクの参照先、#installへの6リンク、canonicalとJSON-LDのURLの一致、JSON-LDのJSON解析成功を確認。変更後HTMLのSHA-256は冒頭の値です。前工程の実ブラウザ検証は今回実行したものではありません。
+
+【初心者向け説明】
+検索エンジンが公式サイトの内容を理解しやすくなり、サイトマップから正式なページを発見できます。Google Search Consoleで所有権を確認し、サイトマップを送信、URL検査でインデックス登録をリクエストすると、Googleがページを見つける助けになります。登録・順位・掲載までの期間は保証されません。
+
+【公開と残作業】
+公開元mainへの更新はGitHub履歴で確認してください。実際のPages配信、ブラウザでの再確認、Search Consoleの所有権確認・送信・検索掲載は別工程です。公式URLをGoogleのURL検査で確認してください。Google公式技術要件 https://developers.google.com/search/docs/essentials/technical と再クロール案内 https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl を参照しています。
+
+【前工程の完全な作業記録（V26.11.29.0829）】
+以下は前工程の報告書全文です。そこに記載された「今回」およびHTML指紋・検証結果は前工程に対応します。
+
 ちるたいむBot公式サイト — V26.11.29.0829
 内容更新日：2026年11月29日（日本時間）
 運営者：いちごみるく
