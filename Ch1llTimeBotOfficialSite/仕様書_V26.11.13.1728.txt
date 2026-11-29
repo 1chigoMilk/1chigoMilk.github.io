@@ -1,10 +1,12 @@
-ちるたいむBot公式サイト 仕様書 — V26.11.29.1048
+ちるたいむBot公式サイト 仕様書 — V26.11.29.1229
 内容更新日：2026年11月29日（日本時間）
 運営者：いちごみるく
 日本語正式名称：ちるたいむBot
 英語正式名称：Ch1llTimeBot（大小文字を厳密に維持し、Ch1llTimeと省略しない）
 公開URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
-サイト正本：1chigoMilk/1chigoMilk.github.io / main / Ch1llTimeBotOfficialSite/
+サイト正本：1chigoMilk/1chigoMilk.github.io / main（Ch1llTimeBotOfficialSite/とルートindex.html）
+ホスト入口：https://1chigomilk.github.io/
+資産キャッシュ版：V26.11.29.1048（本文書の内容版とは別）
 ファイル名は従来のまま保持し、本文の内容版で管理します。
 
 第1章　目的・範囲・設計思想
@@ -14,6 +16,7 @@
 トップページは概要と代表的な利用場面に絞り、詳細は目的別のページへ移します。同じ長所の言い換え、過剰な形容、内部処理の説明を繰り返しません。すべての機能の常時利用、回答の完全性、無制限利用、実測していない高速性を保証しません。
 
 第2章　ページ・GUI構成
+ホスト直下の/index.htmlは、favicon等を指定して既存の公式URLへ案内する入口です。0秒のmeta refreshと、移動しない場合の手動リンクを設けます。本文7ページと共通ナビゲーションを重複して作るページではありません。以下の7ページはCh1llTimeBotOfficialSite/配下です。
 1. index.html：ホーム。キャンドルライト背景、短い紹介、使い方と導入の入口、お知らせ1件、3つの利用場面、3人の会話を受けたBot回答の架空例、下部のキャラクター画。
 2. features.html：できること。会話・相談、Web検索、会話の振り返り、好みや共有情報の記憶、画像の作成・資料の整理、音声・便利機能の6項目。会話履歴とAIメモリの違い、公開会話検索の範囲も案内。
 3. guide.html：使い方。通常の「ちるたいむ、」だけを案内。最大760pxの一列構成で、話しかける、希望を足す、6種類の例文、画像・資料の添付、任意の依頼文作成の順に配置。固定例文のコピーは初回・追加依頼を含め8件、依頼文作成のテンプレートは6件。サイド目次・モード表・モード選択欄は置きません。
@@ -21,7 +24,7 @@
 5. faq.html：既存23問を「利用・回答」「会話・メモリ」「設定・トラブル」に整理。ブラウザ内検索と、反応しない場合の確認手順。
 6. updates.html：サイトとBotの主な更新。Botの記載日は開発ソースへの反映日または仕様確認日であり、各サーバーでの提供開始日とは区別。
 7. legal.html：既存6区分の法務本文。利用規約、プライバシーポリシー、免責事項、サービス仕様・利用上の注意、運営者情報・お問い合わせ、知的財産権・コンテンツ。
-全ページに共通ヘッダー・フッター、本文へのスキップリンクを設けます。詳細ページにはパンくず、必要に応じてページ内目次を置きます。ヘッダーの主リンクは「できること」「使い方」「よくある質問」「サーバーに導入」です。モバイルメニューとフッターからお知らせ・法務にも進めます。現在ページはaria-currentで示します。
+公式本文7ページに共通ヘッダー・フッター、本文へのスキップリンクを設けます。詳細ページにはパンくず、必要に応じてページ内目次を置きます。ヘッダーの主リンクは「できること」「使い方」「よくある質問」「サーバーに導入」です。モバイルメニューとフッターからお知らせ・法務にも進めます。現在ページはaria-currentで示します。
 このGUIは説明用Webサイトです。Discordにログインする管理画面や、Botのコントロールパネルの代替ではありません。
 
 第3章　表示・画像・アクセシビリティ
@@ -67,7 +70,7 @@ XHigh：ちるたいむXH、
 BotのαルートはGoogle Gemini系、XルートはOpenAI系を利用します。検索や添付の読解、会話履歴・AIメモリの利用と組み合わせて応答します。モデルの型番や内部候補順は変化するため、一般向けサイトに長い一覧を掲載しません。
 VC音声認識は、確認した正本ではローカルのfaster-whisper 1.2.1／Whisper baseをCPU INT8で実行します。読み上げはmain.pyのgenerate_tts_audio、ch1lltimebot/voice_tts.py、requirements.txtにあるEdge TTSの実装です。VOICEVOXを現行実装とする根拠は今回の正本では確認できないため、記載しません。音声認識をローカルで行うことと、認識後の文章を外部AIで処理することは区別します。
 Botは許可された会話、ファイル、メモリ、サーバー情報、外部情報を必要に応じて利用します。検索の出典は実際に取得した情報に基づくもので、出典が毎回付くことを保証しません。画像は会話から生成・編集を依頼できますが、機能の提供状態や対象によって制約があります。
-公式サイト自体はAIを呼び出しません。7ページの静的HTML、共通CSS/JavaScript、ローカル画像だけで動作します。フォームの入力はブラウザ内で文章へ組み立てるだけです。外部AIへの送信、Discordへの投稿、サーバーへの入力保存、Cookie/localStorageによる入力保存、アクセス解析を実装しません。GitHub Pagesからページ資産を取得する通常の通信や、利用者が外部リンクを開くこととは別です。
+公式サイト自体はAIを呼び出しません。本文7ページとホスト入口の静的HTML、共通CSS/JavaScript、ローカル画像で動作します。ルート入口は既存CSSを参照し、専用のJavaScriptや外部APIを追加しません。フォームの入力はブラウザ内で文章へ組み立てるだけです。外部AIへの送信、Discordへの投稿、サーバーへの入力保存、Cookie/localStorageによる入力保存、アクセス解析を実装しません。GitHub Pagesからページ資産を取得する通常の通信や、利用者が外部リンクを開くこととは別です。
 
 第6章　会話履歴・AIメモリ・公開範囲
 通常の会話履歴は、そのチャンネルやスレッドの文脈を確認する仕組みです。AIメモリは登録した情報や継続的に役立つ情報を選んで保持する仕組みで、個人・チャンネル・サーバー共有等の範囲を区別します。
@@ -90,20 +93,36 @@ FAQは23件、3分類です。既存の質問・回答本文を保持し、検�
 導入の実ボタンはsetup.html#installです。旧#install・#how-toもここへ案内します。固定ヘッダーの回避はhtmlのscroll-padding-topのみへまとめ、表示幅ごとの追加座標補正は行いません。
 
 第9章　SEO・既存資産の保護
-各ページはlang=ja、固有タイトルと説明、正規URLのcanonical、OG/Twitter情報、WebPageのJSON-LDを持ちます。ホームのJSON-LDにはSoftwareApplicationの説明を含めます。価格・評価等の未確認データは追加しません。sitemap.xmlは7ページのURLを掲載します。
-全7ページのブランド表記はCh1llTimeBotです。ホームのtitle・description・OG・Twitter・JSON-LDの英語名、SoftwareApplicationのalternateName、CSSの表題コメントも同じ正式名称へ揃えます。ファイル名と公開URLは変更しません。
-Google所有権確認タグの値c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxwを保持します。既存robots.txt、招待URL、公開先、他プロジェクトのファイルを保護します。元の3資料は名前を変えず更新します。
-法務6区分は既存本文を別ページへ移し、文章の意味や法務の日付を変更しません。ページ構成の更新日と、規約等の改定日を混同しません。
+9.1　公式本文と既存資産
+公式本文7ページはlang=ja、固有タイトルと説明、正規URLのcanonical、OG/Twitter情報、WebPageのJSON-LDを持ちます。ホームのJSON-LDにはSoftwareApplicationの説明を含めます。sitemap.xmlは7ページの正規URLを掲載します。ルート入口は既存公式URLへ集約するため、独立した本文ページとして追加しません。
+全7ページの英語名はCh1llTimeBotです。ホームのtitle・description・OG・Twitter・JSON-LDの英語名、SoftwareApplicationのalternateNameも同じ正式名です。今回V26.11.29.1229では7HTML、共通CSS/JS、画像3種、sitemap.xmlを変更しません。共通資産v=V26.11.29.1048は継続し、資料内容版だけの変更と混同しません。
+Google所有権確認タグの値c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxwを保持します。既存robots.txt、Discord招待URL、公開先、KineticSimTest全体を保護します。法務6区分とFAQ23件の本文も保持し、法務の制定日・改定日をサイトの更新日と混同しません。3資料の既存ファイル名は変更しません。
+
+9.2　ホスト直下の入口とfavicon
+対象はリポジトリ直下のindex.html、配信先はhttps://1chigomilk.github.io/です。基準コミット21a0fbd3bf5bc088a54f55b3867c338db8026a96にはこのファイルがなく、実装前の調査ではホスト直下が404でした。公式サイト自体は既存の/Ch1llTimeBotOfficialSite/にあります。
+headではrel=icon、type=image/png、sizes=68x68、href=/Ch1llTimeBotOfficialSite/assets/bot-icon.pngを指定します。PNGは既存の68×68px・10458バイトのファイルをそのまま共用し、複製・再生成・変換を行いません。新ファイルはリポジトリ最上位のindex.htmlです。
+入口のtitleは「ちるたいむBot（Ch1llTimeBot）公式サイト」、descriptionはBotの短い紹介、og:site_nameは「ちるたいむBot」です。既存のGoogle確認タグもheadに保持します。canonicalとOGのURLはhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/です。0秒meta refreshと本文の手動リンクは/Ch1llTimeBotOfficialSite/へ揃えます。共通CSSは既存のv=V26.11.29.1048を参照します。
+Googleの公式資料は、ホストのホームページからfaviconを指定することと、リダイレクトを経た発見を案内しています。正方形8px以上が必要で48px超を推奨し、PNGも対象です。既存の68×68px PNGはこの寸法・形式条件を満たします。画像URLは固定して運用します。〔根拠G1〕
+0秒meta refreshは、Googleでは永続的なリダイレクトとして解釈されます。これはHTMLによる案内の仕様であり、サーバーのHTTPステータスを301へ変更する実装ではありません。〔根拠G2〕
+
+9.3　検索結果への適用範囲と確認の限界
+Google検索のfaviconはホスト単位です。同じ1chigomilk.github.ioのKineticSimTestにも共通のアイコンが適用される可能性があります。ファイルを変更せずに起こり得る検索表示上の範囲として扱います。〔根拠G1〕
+添付の検索画面には一般的な地球アイコン、サイト名「GitHub Pages documentation」、旧英語名Ch1llTimeを含むタイトルが見えます。ホスト入口の欠如が発見・識別情報の不足に関係する可能性はありますが、原因を確定する情報ではありません。favicon、サイト名、タイトルは別々に確認します。
+Googleによる再クロール・処理には数日～数週間かかる場合があり、指定しても表示は保証されません。今回の完了判定では、ファイル保存、Pages配信、公開HTML・PNG・案内の動作、Google検索結果への反映を分けます。〔根拠G1〕
+根拠G1：https://developers.google.com/search/docs/appearance/favicon-in-search?hl=ja
+根拠G2：https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ja
 
 第10章　検証と更新手順
-V26.11.29.1048は、クラウドChromiumで7ページ×枠320/1024/1440pxの21ケースに横はみ出しがなく、全ヘッダーの正式名とCSS v1048を確認しました。ホームの全138要素の矩形・22項目の計算済みスタイル・2疑似要素は、英語名変更後も7幅320/390/430/560/561/768/800pxで旧V1013と一致しました。使い方の6テンプレートはすべて通常呼び、mode欄は0件、通常呼びの二重付与なし、実コピーと貼付の一致、リセットの入力・出力・コピー不可復元、旧#modes/#studio-modeの遷移とその後のフォーム動作、320pxで追加条件を開いたフォームを確認しました。FAQの画像検索2件と解除後23件への復帰も確認済みです。静的には7ページ・223ローカル参照・58旧アンカー宛先、通常呼びのコピー例文8件、FAQ23本文・法務main全文・画像3種・sitemap・招待URLの保持、Node構文・git diff --checkを確認しました。実装9ファイルはコミットe39f942b0b3b7a86bae20f2f468b0c37d4f1f19aへ保存済みです。Pages実行46213271338はcompleted/successです。2026年11月29日10:55 JST、本番Chromeで全7ページの正式名・CSS/JS v=V26.11.29.1048、ホームのtitleとPC画像配置・画像読込み、通常呼びだけのguide・8コピー・mode欄なし・画像テンプレートの生成・短縮したチェックラベルを確認しました。サイト実装の公開確認は完了しています。
-直前V26.11.29.1039のPC画像修正では、基準コミット6bae5552f00ff175ce07ca4c6ba4ad0077b6e32dに対し、モバイル用max-width:800px/560pxの宣言、JavaScript、画像3種、sitemap.xmlが完全一致し、7HTMLは共通資産v以外一致しました。クラウドChromiumの幅320/390/430/560/561/768/800px（実client幅305/375/415/545/546/753/785px）で、全138要素の矩形・22項目の計算済みスタイル・hero/characterのbefore疑似要素が修正前後で一致しました。これは構造と本文を変えていなかったV1039の試験で、最終版V1048の全要素が旧版と一致するという主張ではありません。
-同じV1039のPC枠800.5/801/1024/1440/1920/2048/2560pxで画像と本文の右端一致、横はみ出しなし、画像最大幅1120px/840pxを確認しました。800pxではmask:none、800.5px・801pxではPC用maskが有効です。390pxのメニュー開閉・Escapeも確認しました。実装コミット2cfed0b87434a8cb4398b1f994a62efce92048ec、Pages実行46212503275はcompleted/successです。このPC配置を継承したV1048の本番画面も、上記10:55 JSTの確認で検証済みです。
-前回V26.11.29.1013では、Node構文、全7ページとリンク・SEO、画像・法務・FAQの原本一致、320～1440pxの表示、メニュー、依頼文6テンプレート・当時のHigh・コピー・リセット、FAQ検索・解除・復元、主要旧アンカーを確認しました。リセットは入力と表示を同期復元する処理へ修正済みです。前回の公開全7ページと共通資産・FAQは2026年11月29日10:21 JSTに確認しています。High選択の過去試験は現在のUI仕様ではありません。
-実機iOS Safari、VoiceOver、実際の印刷、Botの実API・実Discord導入は未検証です。公開前にmainの最新SHAを確認して他の作業を保護し、GitHub保存とPages配信、公開画面の確認を分けて記録します。完全な構成と継続指示はREADME.txtを参照してください。
+今回V26.11.29.1229では、基準21a0fbd版と既存13実装ファイルのバイト一致、230ローカルhref/src参照、全7本文ページのアイコン指定が同じPNGへ解決することを確認しました。ルートのfavicon属性・Google確認タグ、canonical・0秒案内・手動リンクの宛先一致、robots.txt・KineticSimTestの不変も確認済みです。ローカルChromeでホスト直下から既存公式サイトへの即時転送と画像読込みを確認しました。
+実装コミット8967aa439c21aa9ed68cf219097c528dcdf44a38、Pages実行46220768425はcompleted/successです。2026年11月29日12:33 JST、本番ルートは200 text/html・1682バイトでローカルindex.htmlと一致しました。PNGは200 image/png・10458バイト、robots.txtは200 text/plain・100バイトで、いずれもローカルと一致しました。本番Chromeで既存公式URLへの即時転送、正式名・canonical・favicon絶対URL、画像の読込みと68×68pxを確認しました。
+サイト側の実装公開は完了しています。Google検索結果でのアイコン・サイト名・タイトルの反映は未確認で、Search Consoleのインデックス申請やアカウント操作も今回行っていません。公開配信と検索側の再処理を別に扱います。
+前回V26.11.29.1048では、クラウドChromiumで7ページ×320/1024/1440pxの21表示に横はみ出しがなく、正式名とCSS/JS v1048を確認しました。ホームは7幅320/390/430/560/561/768/800pxで全138要素の矩形・22項目の計算済みスタイル・2疑似要素が旧V1013と一致しました。通常呼びの6テンプレート、コピー・リセット、旧#modes/#studio-mode、320pxの展開フォーム、FAQ検索も確認済みです。静的には223ローカル参照・58旧宛先、FAQ・法務・画像・sitemap・招待URLの保持、Node構文・git diff --checkを確認しました。
+V1048実装コミットe39f942b0b3b7a86bae20f2f468b0c37d4f1f19a、Pages実行46213271338はcompleted/successで、2026年11月29日10:55 JSTに公開全7ページと共通資産・フォーム・PC画像を確認済みです。今回の基準21a0fbd3bf5bc088a54f55b3867c338db8026a96は、その後の資料保存を含む状態です。
+V1039のPC画像修正では、7モバイル幅の全要素表示一致、800.5/801/1024/1440/1920/2048/2560pxの画像右端一致・横はみ出しなし、800px境界の補い合うCSS条件を確認しました。V1013では7ページ化、画像原本・法務・FAQ、主要操作・旧アンカーを検証し、リセットを同期復元へ修正しました。これらは今回変更しない本文の検証歴です。
+実機iOS Safari、VoiceOver、実印刷、Bot実API・実招待は未検証です。公開直前にmainの最新SHAを確認し、他の更新を保護します。完全な階層と次回の続行指示はREADME.txt、今回の検証・公開結果は作業報告書を参照してください。
 
 根拠ファイル
 Bot：project/source/README.txt、main.py、ch1lltimebot/agent_runtime/x_route.py、recent_conversation_buffer.py、public_conversation_rag.py、command_bridge.py、ch1lltimebot/news_scheduler.py、voice_tts.py、requirements.txt。
-サイト：同梱7HTML、assets/site.css、assets/site.js、sitemap.xml。
+サイト：リポジトリ直下のindex.html・robots.txt、Ch1llTimeBotOfficialSite/の7HTML・assets/site.css・assets/site.js・既存3画像・sitemap.xml。
 
 Bot正本URL：https://github.com/1chigoMilk/Ch1llTimeBotDevelopment/tree/cb0c2cce3fe220be8cbbca2e6e859c5efa5c38e5/project/source
