@@ -1,3 +1,28 @@
+ちるたいむBot公式サイト — V26.11.29.0922
+内容更新日：2026年11月29日（日本時間）
+運営者：いちごみるく
+公開URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
+正本：1chigoMilk/1chigoMilk.github.io / main / Ch1llTimeBotOfficialSite/
+index.html Git Blob SHA：da1e1b97aefab720f24a54f2bbc80d6e0be84d5e
+index.html SHA-256：4b60a5cca43f2bb714cfe510079a20097eb103bee8cee11e8ea06ad51289ae6f
+既存ファイル名は変更せず、本文の内容版で管理しています。
+
+【今回の原文依頼】
+Google Search ConsoleのHTML確認タグを提示（<meta name="google-site-verification" content="c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxw" />）。
+
+【対象と資料】
+新規添付なし。直前のSEO対応済みmain（6d55b3d82b890109461be4686f13d68317b0b124）とHTMLのBlob 507e7ee5861f5986570dbe37654bf0580b97bd91 を取得。既存3資料を取得し、元のファイル名を維持。
+
+【実施内容・検証】
+Google Search ConsoleのURLプレフィックス用所有権確認メタタグ（name=google-site-verification）を、利用者が提示した値のままHTMLのhead内に配置しました。公開後の確認操作はGoogle側で行います。サイトの更新時は当該タグを削除・変更せず維持してください。所有権確認の成功・検索登録・順位・配信状況は未確認です。
+旧HTMLのSHA-256を照合し、追加したタグを除くと旧HTMLと完全一致すること、head内に1件のみ配置されたことを確認。サイトマップ、robots.txt、デザイン、画像、CSS、JavaScript、法務、導入導線、他プロジェクトは変更しません。既存3資料を更新し、確認用タグの保持を引継ぎ指示へ反映します。
+
+【初心者向け説明】
+Googleがこのサイトの所有権を確認できるように目印を設置しました。Pagesの配信後、Google Search Consoleで「確認」を押し、所有権の確認を行ってください。続いてサイトマップを送信し、URL検査からインデックス登録をリクエストします。
+
+【前工程の作業記録（V26.11.29.0912）】
+以下は前工程の報告書全文で、記載の検証・HTML指紋は前工程に対応します。
+
 ちるたいむBot公式サイト — V26.11.29.0912
 内容更新日：2026年11月29日（日本時間）
 運営者：いちごみるく

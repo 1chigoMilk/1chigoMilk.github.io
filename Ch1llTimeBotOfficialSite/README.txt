@@ -1,10 +1,10 @@
-ちるたいむBot公式サイト — V26.11.29.0912
+ちるたいむBot公式サイト — V26.11.29.0922
 内容更新日：2026年11月29日（日本時間）
 運営者：いちごみるく
 公開URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
 正本：1chigoMilk/1chigoMilk.github.io / main / Ch1llTimeBotOfficialSite/
-index.html Git Blob SHA：507e7ee5861f5986570dbe37654bf0580b97bd91
-index.html SHA-256：03c09f175612579df9d4278d0923e8e3055db25604a268cc52cf6d3b75646bfe
+index.html Git Blob SHA：da1e1b97aefab720f24a54f2bbc80d6e0be84d5e
+index.html SHA-256：4b60a5cca43f2bb714cfe510079a20097eb103bee8cee11e8ea06ad51289ae6f
 既存ファイル名は変更せず、本文の内容版で管理しています。
 
 【目的】
@@ -48,8 +48,12 @@ iOS Safari実機、VoiceOver、実際の印刷、Botの実Discord/API動作は�
 公開リポジトリのルート robots.txt は全クローラーを従来どおり許可し、このサイトのサイトマップを案内します。他プロジェクトの既存公開・クローラー許可状態は変更しません。Ch1llTimeBotOfficialSite/sitemap.xml は公式ページの正規URL1件のみを掲載し、lastmodは実際に本文を有意に更新した日付を記載します。公開用HTMLとsitemap・robots.txt・既存資料を同じコミットで更新し、別プロジェクトは維持してください。
 Google Search Consoleは所有者によるURLプレフィックスの所有権確認と、サイトマップ送信、URL検査による登録リクエストが必要です。確認用メタタグまたはHTMLファイルを後から追加した場合は、再更新で削除しないでください。検索登録・検索順位・検索スニペットは検索サービス側の判断であり、実装で保証しません。Google公式： https://developers.google.com/search/docs/essentials/technical 、 https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 
-【今回の検証】
+【前工程のSEO検証（V26.11.29.0912）】
 既存HTMLのSHA-256を照合し、変更後のCSSと実行用JavaScript、既存内蔵画像、6導入リンク、その他の本文・法務・外部リンクが維持されていることをソース比較で確認しました。ID64件、ページ内リンク57件、JSON-LDのJSON構文とcanonicalの一致を確認しました。実ブラウザ再検証・Googleへの登録・検索順位・配信確認は別途実施します。
+
+【今回の変更・検証】
+Google Search ConsoleのURLプレフィックス用所有権確認メタタグ（name=google-site-verification）を、利用者が提示した値のままHTMLのhead内に配置しました。公開後の確認操作はGoogle側で行います。サイトの更新時は当該タグを削除・変更せず維持してください。所有権確認の成功・検索登録・順位・配信状況は未確認です。
+旧HTMLのSHA-256を照合し、確認用メタタグ1個を除くと旧HTML全文と完全に一致することを確認。サイトマップとrobots.txtは本文更新を伴わないため変更しません。
 
 【次セッションへ渡す、そのまま続行可能な指示】
 GitHubの1chigoMilk/1chigoMilk.github.io/main/Ch1llTimeBotOfficialSite/にある完全なindex.htmlと既存3資料を読み、最新コミットとBlob SHAを確認してから作業を続けてください。新しい別サイトや別リポジトリへ移さず、現在の公開先・ファイル名・階層を維持してください。現在のダーク配色と3種類の既存内蔵画像、法務6区分、FAQ23件、3人の会話から『ちるたいむ、教えて』と質問する例を維持します。公開する機能は最新のBot正本で照合し、計画を実装済みとして掲載しないでください。内部のモデル構成や公開範囲外の操作は掲載しません。修正は本体の単一style/scriptとHTMLへ統合し、追加パッチや重複実装を残さないでください。導入リンクは実ボタン #install を対象とする構造を維持し、画面が狭い場合や横画面でも実ボタンがヘッダーに隠れず表示されることを確認してください。#install の直接読み込み・再選択、旧 #how-to、他のページ内リンクも確認し、htmlと各要素にヘッダー補正を二重指定しないでください。依頼文作成は入力の自然さ、プリセット間の条件混入、High切り替え、コピー失敗時、FAQは同じ分類リンクの再選択と検索解除を確認してください。SEO設定、正式英字名、JSON-LDとサイトマップ・ルートrobots.txtを維持し、機能の説明を本文と一致させ、サイトマップlastmodは実質的な更新日と一致させ、所有権確認ファイル・タグを保持してください。公開直前にmainが変わっていないか確認し、既存の別プロジェクトを保持して更新します。GitHub保存、Pagesの配信、実機表示を混同せずに結果を報告してください。
@@ -60,3 +64,4 @@ GitHubの1chigoMilk/1chigoMilk.github.io/main/Ch1llTimeBotOfficialSite/にある
 2026-11-28：現行仕様を再照合。「ちる、」の案内、冒頭のコピー例、6種類の自然な依頼文テンプレート、画像と資料の会話例、本文16px相当の読みやすさ、FAQとキーボード操作を改善。CSS/JavaScriptはそれぞれ1本へ統合して完全置換。
 2026-11-29：導入リンク6箇所を実際のDiscord導入ボタン #install へ統一。導入案内枠を見出し直後へ移動し、ボタンを先頭、注意文を横または下に配置。スクロール余白の重複を解消し、旧 #how-to と招待URLを維持。JavaScriptは変更せず、HTML/CSSの構造で解決。内容版 V26.11.29.0829。
 2026-11-29：検索エンジン向けのタイトル・説明とSNSメタ情報、本文の正式英字名、JSON-LDを整備。ルートrobots.txt、公式サイト専用sitemap.xmlを追加。既存表示・操作・法務を維持。内容版 V26.11.29.0912。
+2026-11-29：Google Search Console所有権確認用のHTMLメタタグを追加。サイト表示・操作・SEO設定を維持。内容版 V26.11.29.0922。
