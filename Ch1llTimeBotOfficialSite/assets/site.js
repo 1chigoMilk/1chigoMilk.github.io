@@ -26,7 +26,8 @@
     "studio-options": "guide.html#studio-options",
     "studio-conditions": "guide.html#studio-conditions",
     "studio-format": "guide.html#studio-format",
-    "studio-mode": "guide.html#studio-mode",
+    "studio-mode": "guide.html#question-studio",
+    modes: "guide.html#tips",
     "studio-verify": "guide.html#studio-verify",
     "studio-reference": "guide.html#studio-reference",
     "studio-output": "guide.html#studio-output",
@@ -74,10 +75,17 @@
 
   function redirectLegacyLink() {
     const isHome = /(?:\/|\/index\.html)$/u.test(window.location.pathname);
+    const isGuide = /\/guide\.html$/u.test(window.location.pathname);
     const id = hashId(window.location.hash);
-    if (!isHome || !id || document.getElementById(id)) return false;
+    if ((!isHome && !isGuide) || !id || document.getElementById(id)) return false;
     if (!Object.hasOwn(legacyPages, id)) return false;
-    window.location.replace(new URL(legacyPages[id], window.location.href).href);
+    const destination = new URL(legacyPages[id], window.location.href);
+    if (isGuide) {
+      if (destination.pathname !== window.location.pathname) return false;
+      window.history.replaceState(window.history.state, "", destination.href);
+      return false;
+    }
+    window.location.replace(destination.href);
     return true;
   }
 
@@ -181,7 +189,6 @@
       reference: $("#studio-reference", form),
       conditions: $("#studio-conditions", form),
       format: $("#studio-format", form),
-      mode: $("#studio-mode", form),
       verify: $("#studio-verify", form)
     };
     const options = $("#studio-options", form);
@@ -194,32 +201,32 @@
       research: {
         topic: "最近のAIの話題を、公式情報を中心に調べて整理して",
         reference: "", conditions: "", format: "要点を3つ、箇条書きで",
-        mode: "normal", verify: true
+        verify: true
       },
       plan: {
         topic: "6人で30分ほど楽しめる交流イベントを3つ考えて",
         reference: "", conditions: "準備する道具は少なめ", format: "各案の内容と進め方を短く",
-        mode: "normal", verify: false
+        verify: false
       },
       write: {
         topic: "次のお知らせを、短く丁寧な文章に整えて",
         reference: "土曜日の21時から交流会を開きます。初めての方も気軽に参加してください。",
-        conditions: "", format: "短く丁寧に", mode: "normal", verify: false
+        conditions: "", format: "短く丁寧に", verify: false
       },
       learn: {
         topic: "生成AIの仕組みを、身近なたとえで説明して",
         reference: "", conditions: "", format: "初心者向けに、専門用語には説明を添えて",
-        mode: "normal", verify: false
+        verify: false
       },
       image: {
         topic: "夜の喫茶店をイメージしたイラストを作って",
         reference: "", conditions: "あたたかなキャンドルの灯り、落ち着いた色合い",
-        format: "横長の画像", mode: "normal", verify: false
+        format: "横長の画像", verify: false
       },
       document: {
         topic: "添付した資料の要点と、確認が必要な点を整理して",
         reference: "", conditions: "", format: "要点を箇条書きにして",
-        mode: "normal", verify: false
+        verify: false
       }
     };
 
@@ -227,7 +234,7 @@
       return {
         topic: fields.topic.value.trim(), reference: fields.reference.value.trim(),
         conditions: fields.conditions.value.trim(), format: fields.format.value.trim(),
-        mode: fields.mode.value, verify: fields.verify.checked
+        verify: fields.verify.checked
       };
     }
 
@@ -238,10 +245,9 @@
 
     function buildPrompt() {
       const values = currentValues();
-      const request = values.topic.replace(/^(?:(?:ちるたいむXH|ちるたいむX|ちるたいむH|ちるたいむ|ちる)[、,，:：\s]+)+/iu, "").trim();
+      const request = values.topic.replace(/^(?:ちるたいむ[、,，:：\s]+)+/u, "").trim();
       if (request) {
-        const prefix = values.mode === "high" ? "ちるたいむH、" : "ちるたいむ、";
-        const lines = [prefix + sentence(request)];
+        const lines = ["ちるたいむ、" + sentence(request)];
         if (values.conditions) lines.push("条件：" + sentence(values.conditions));
         if (values.format) lines.push("答え方：" + sentence(values.format));
         if (values.verify) lines.push("公式情報を優先し、確認できない点は分けて教えて。");
@@ -269,14 +275,11 @@
     }
 
     function defaultValues() {
-      const defaultMode = Array.from(fields.mode.options).find((option) => option.defaultSelected)
-        || fields.mode.options[0];
       return {
         topic: fields.topic.defaultValue,
         reference: fields.reference.defaultValue,
         conditions: fields.conditions.defaultValue,
         format: fields.format.defaultValue,
-        mode: defaultMode ? defaultMode.value : "",
         verify: fields.verify.defaultChecked
       };
     }
