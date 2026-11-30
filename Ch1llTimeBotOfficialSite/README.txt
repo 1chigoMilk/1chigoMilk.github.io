@@ -111,8 +111,13 @@ https://support.google.com/webmasters/answer/7451001?hl=ja
 内容版：V26.12.01.0802。
 取得元main：53e191847ae7297eebdf604d2bcedbabadf1f194。取得した全ファイルのGitツリーは2ec39bdcab7ecfc16326601f866d75b03cb3d425と一致していることを確認した状態から作業します。
 今回版の静的確認：全9HTMLを対象とする162項目が成功。JSON-LDの解析、単一の共通WebSite、og:site_name、作品名・8プロジェクトページのbodyのバイト一致、既存canonical・所有権確認・favicon・CSS/JS参照、KineticSimTestのnoindex、SoftwareApplication、画像・共通資産・robots.txtのバイト一致、サイトマップの同一7URLと2026-12-01の日付を確認しました。git diff --checkも成功しました。
-今回版のmain反映・GitHub Pages公開・公開配信照合：未確認。
-Google検索のサイト名反映・Search Console操作：未確認。
+今回版の実装main反映：確認済み。実装コミット273bd7ff0acdfb9b0cc927873efbc63c8215e797。
+今回版のGitHub Pages公開：確認済み。実行46533734609はcompleted/success。
+公開配信照合：2026-12-01T08:09:04+09:00、全19/19ファイルがHTTP 200で取得でき、公開内容とローカル実装がバイト単位で一致しました。
+実装コミット：https://github.com/1chigoMilk/1chigoMilk.github.io/commit/273bd7ff0acdfb9b0cc927873efbc63c8215e797
+Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46533734609
+この確認後に3資料の公開記録を最終化しました。上記コミット・19ファイルの照合は実装公開時点の記録であり、資料最終化によってHTML・CSS・JavaScript等の実装は変更しません。
+Google検索のサイト名反映：未確認。今回のSearch Console操作：未実施。
 結果は実施後にこの欄と作業報告書へ統合し、以下の過去版の合格件数・公開コミットを今回版の実績へ転用しません。
 
 【過去版V26.11.30.0520の検証・公開記録】
