@@ -1,4 +1,4 @@
-ちるたいむBot公式サイト 仕様書 — V26.11.30.0520
+ちるたいむBot公式サイト 仕様書 — V26.11.30.0914
 内容更新日：2026年11月30日（日本時間）
 運営者：いちごみるく
 日本語正式名称：ちるたいむBot
@@ -129,6 +129,14 @@ Google検索のfaviconはホスト単位です。同じ1chigomilk.github.ioのKi
 Googleによる再クロール・処理には数日～数週間かかる場合があり、指定しても表示は保証されません。今回の完了判定では、ファイル保存、Pages配信、公開HTML・PNG・案内の動作、Google検索結果への反映を分けます。〔根拠G1〕
 根拠G1：https://developers.google.com/search/docs/appearance/favicon-in-search?hl=ja
 根拠G2：https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=ja
+
+【V26.11.30.0914 Google検索のサイト名・ファビコン整合】
+2026年11月30日、ルート入口のheadにWebSite JSON-LDを追加し、公式本文7ページで既存WebPage.isPartOfのWebSiteノードを統一しました。共通IDはhttps://1chigomilk.github.io/#website、nameは「ちるたいむBot」、alternateNameは「Ch1llTimeBot」、urlはホスト直下https://1chigomilk.github.io/です。サブディレクトリを独立したサイト名の単位とは扱いません。全8HTMLは同じ68×68pxの既存PNGを固定URLで指定し、og:site_name、所有権確認タグ、従来のcanonical、転送と本文を保持します。本文7ページのURL・導入パスワード・CSS/JS資産版V26.11.30.0520・robots.txt・サイトマップ・既存画像・KineticSimTestは変更しません。今回は同日のメタデータ修正でサイトマップのlastmodは現行値のままです。
+Googleのサイト名とfaviconはホスト単位で、同一ホストの別プロジェクトにも適用され得ます。Googleの判断による表示・登録・順位は保証されません。Search ConsoleではURLプレフィックスhttps://1chigomilk.github.io/を確認し、公式ホームhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/のURL検査→公開URLテスト→インデックス登録リクエストを行います。ルート入口は転送元なので独立登録は求めません。サイトマップhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/sitemap.xmlが未送信またはエラーなら送信し、成功済みなら通常クロールを待ちます。検索結果の再処理には数日から数週間かかる場合があります。
+公式根拠：https://developers.google.com/search/docs/appearance/site-names?hl=ja
+https://developers.google.com/search/docs/appearance/favicon-in-search?hl=ja
+https://support.google.com/webmasters/answer/9012289?hl=ja
+https://support.google.com/webmasters/answer/7451001?hl=ja
 
 第10章　検証と更新手順
 10.1　今回版の状態
