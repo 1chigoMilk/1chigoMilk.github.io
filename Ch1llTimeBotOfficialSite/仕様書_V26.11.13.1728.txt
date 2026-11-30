@@ -41,20 +41,15 @@ V1048では、800px超に限定して.article-layout>divと.faq-layout>divを最
 印刷時は装飾や操作ボタンを抑え、JavaScriptでFAQ等の折りたたみを展開します。印刷終了後は開閉状態・検索表示を元に戻す実装です。印刷実機での結果は検証記録と区別します。
 
 第4章　Botの呼びかけとスラッシュコマンド
-確認基準は、開発正本のコミットcb0c2cce3fe220be8cbbca2e6e859c5efa5c38e5、project/source/、README V26.11.26.2148です。以下は開発・保守のための確認済み実装情報です。使い方ページは利用者の指示により通常の「ちるたいむ、」だけを案内します。Botの実装にある別の呼びかけやモードを削除・無効化したわけではありません。本書は全コマンドの完全なAPIリファレンスではありません。
+確認基準は開発正本の確定済み公開仕様（V26.11.26.2148、2026年11月30日確認）です。使い方ページは通常の「ちるたいむ、」だけを案内します。本書は一般向けの公開資料であり、全コマンドのAPIリファレンスではありません。公開資料の記載範囲整理はV26.11.30.0857、サイト本体・資産版は変更しません。
 
 通常の呼びかけ：ちるたいむ、／ちる、
-  依頼に応じて利用可能なα/Xルートを自動選択します。
+  依頼に応じて必要な処理を自動で選びます。
 High：ちるたいむH、
   より深い検討を指定します。所要時間が延びる場合があります。
-X：ちるたいむX、
-  OpenAI側のルートを指定します。
-XHigh：ちるたいむXH、
-  Xルートの高推論を指定します。
-旧β/SPや「ちるH、」を現行の呼びかけとして案内しません。
 
 /ai prompt:質問
-  通常利用はmode省略。選択可能なmodeはHigh、X、XHighです。Normalという明示選択肢は確認できません。
+  通常利用はモード省略。より深い検討にはHighを選びます。
 /help
   その環境に登録されているコマンドを確認します。
 /aitalk enable:true または enable:false
@@ -69,8 +64,8 @@ XHigh：ちるたいむXH、
 サイト本文に載せる操作は用途に応じて絞り、詳細をトップページへ詰め込みません。
 
 第5章　Botで使うAI・情報処理と、サイトの区別
-BotのαルートはGoogle Gemini系、XルートはOpenAI系を利用します。検索や添付の読解、会話履歴・AIメモリの利用と組み合わせて応答します。モデルの型番や内部候補順は変化するため、一般向けサイトに長い一覧を掲載しません。
-VC音声認識は、確認した正本ではローカルのfaster-whisper 1.2.1／Whisper baseをCPU INT8で実行します。読み上げはmain.pyのgenerate_tts_audio、ch1lltimebot/voice_tts.py、requirements.txtにあるEdge TTSの実装です。VOICEVOXを現行実装とする根拠は当時確認した正本では確認できないため、記載しません。音声認識をローカルで行うことと、認識後の文章を外部AIで処理することは区別します。
+BotはAIサービスを利用し、検索、添付の読解、会話履歴・AIメモリの利用と組み合わせて応答します。提供状況はサーバー設定や利用環境によって異なります。内部モデルの選択方式や型番は公開資料に掲載しません。
+音声認識と読み上げを利用できる場合があります。音声認識の処理と、認識後の文章を外部AIで処理することは区別します。利用条件や情報の取り扱いはサイト本文と法務の案内を参照してください。
 Botは許可された会話、ファイル、メモリ、サーバー情報、外部情報を必要に応じて利用します。検索の出典は実際に取得した情報に基づくもので、出典が毎回付くことを保証しません。画像は会話から生成・編集を依頼できますが、機能の提供状態や対象によって制約があります。
 公式サイト自体はAIを呼び出しません。本文7ページとホスト入口の静的HTML、共通CSS/JavaScript、ローカル画像で動作します。ルート入口は既存CSSを参照し、専用のJavaScriptや外部APIを追加しません。依頼文フォームの入力はブラウザ内で文章へ組み立てます。導入パスワードもブラウザ内で照合し、入力値を外部へ送信しません。外部AIへの送信、Discordへの投稿、サーバーへの入力保存、Cookie/localStorageによる入力保存、アクセス解析を実装しません。GitHub Pagesからページ資産を取得する通常の通信や、利用者が外部リンクを開くこととは別です。
 
@@ -148,7 +143,7 @@ V1039のPC画像修正では、7モバイル幅の全要素表示一致、800.5/
 実機iOS Safari、VoiceOver、実印刷、Bot実API・実招待は未検証です。公開直前にmainの最新SHAを確認し、他の更新を保護します。完全な階層と次回の続行指示はREADME.txt、今回の検証・公開結果は作業報告書を参照してください。
 
 根拠ファイル
-Bot：project/source/README.txt、main.py、ch1lltimebot/agent_runtime/x_route.py、recent_conversation_buffer.py、public_conversation_rag.py、command_bridge.py、ch1lltimebot/news_scheduler.py、voice_tts.py、requirements.txt。
+Bot：開発正本のREADME、関連実装、テストを照合し、一般利用者向けに確定した仕様を確認します。個別の実装箇所は非公開の保守資料で扱います。
 サイト：リポジトリ直下のindex.html・robots.txt、Ch1llTimeBotOfficialSite/の7HTML・assets/site.css・assets/site.js・既存3画像・sitemap.xml。
 
-Bot正本URL：https://github.com/1chigoMilk/Ch1llTimeBotDevelopment/tree/cb0c2cce3fe220be8cbbca2e6e859c5efa5c38e5/project/source
+非公開の開発資料へのリンクは掲載しません。
