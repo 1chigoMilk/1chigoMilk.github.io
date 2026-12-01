@@ -1,4 +1,4 @@
-ちるたいむBot公式サイト 仕様書 — V26.12.01.0802
+ちるたいむBot公式サイト 仕様書 — V26.12.01.0957
 内容更新日：2026年12月1日（日本時間）
 運営者：いちごみるく
 日本語正式名称：ちるたいむBot
@@ -8,7 +8,7 @@
 ホスト入口：https://1chigomilk.github.io/
 ホスト共通のサイト名：1chigoMilk（プロジェクト・アプリの正式名称とは別）
 本文7ページの資産キャッシュ版：V26.11.30.0520
-作業基準コミット：53e191847ae7297eebdf604d2bcedbabadf1f194
+作業基準コミット：fcab038fee55ac9fa16085c5bd6fe708547073db
 サイト用パスワードは所有者が指定済み。公開状態は第10章を参照。
 ファイル名は従来のまま保持し、本文の内容版で管理します。
 
@@ -20,7 +20,7 @@
 
 第2章　ページ・GUI構成
 ホスト直下の/index.htmlは、favicon等を指定して既存の公式URLへ案内する入口です。0秒のmeta refreshと、移動しない場合の手動リンクを設けます。本文7ページと共通ナビゲーションを重複して作るページではありません。以下の7ページはCh1llTimeBotOfficialSite/配下です。
-1. index.html：ホーム。キャンドルライト背景、短い紹介、使い方と導入の入口、お知らせ1件、3つの利用場面、3人の会話を受けたBot回答の架空例、下部のキャラクター画。
+1. index.html：ホーム。キャンドルライト背景、短い紹介、使い方と導入の入口、お知らせ1件、3つの利用場面、3人の会話を受けたBot回答の架空例、導入サーバー「みんなでお茶会」の紹介、下部のキャラクター画。
 2. features.html：できること。会話・相談、Web検索、会話の振り返り、好みや共有情報の記憶、画像の作成・資料の整理、音声・便利機能の6項目。会話履歴とAIメモリの違い、公開会話検索の範囲も案内。
 3. guide.html：使い方。通常の「ちるたいむ、」だけを案内。最大760pxの一列構成で、話しかける、希望を足す、6種類の例文、画像・資料の添付、任意の依頼文作成の順に配置。固定例文のコピーは初回・追加依頼を含め8件、依頼文作成のテンプレートは6件。サイド目次・モード表・モード選択欄は置きません。
 4. setup.html：サーバー管理者向け導入。共通パスワード画面を開く導入ボタン、管理者権限と情報の扱い、パスワード入力を含む5段階の導入手順、公開会話検索・自動記憶・自動対話の確認事項。
@@ -29,6 +29,12 @@
 7. legal.html：既存6区分の法務本文。利用規約、プライバシーポリシー、免責事項、サービス仕様・利用上の注意、運営者情報・お問い合わせ、知的財産権・コンテンツ。
 公式本文7ページに共通ヘッダー・フッター、本文へのスキップリンクを設けます。詳細ページにはパンくず、必要に応じてページ内目次を置きます。ヘッダーの主リンクは「できること」「使い方」「よくある質問」「サーバーに導入」です。モバイルメニューとフッターからお知らせ・法務にも進めます。通常のページリンクでは現在ページをaria-currentで示します。導入操作は共通パスワードダイアログへ接続し、手順ページを読むリンクとは分けます。全ページのヘッダーには小さな開発中表記を添え、ホームと導入ページではパスワードが必要であることも短く案内します。
 このGUIは説明用Webサイトです。Discordにログインする管理画面や、Botのコントロールパネルの代替ではありません。
+
+2.1　導入サーバーの紹介
+公式ホームの会話例と下部キャラクター画の間に、「ちるたいむがいる場所」の区画を設けます。紹介するのは、原神（Asia）や「星々の幻境」を中心にゲームや雑談を楽しむDiscordサーバー「みんなでお茶会」です。
+紹介は「話の途中で気になることを同じチャンネルでBotにも聞き、返ってきた答えをみんなで読んで会話を続ける」という具体的な使い方を中心にします。過度なAI広告表現、未確認の人数・成果、実在の会話を装った事例、設定や権限を確認していない機能は記載しません。
+通常リンクの宛先はhttps://1chigomilk.github.io/TeaPartyDiscordServer/、ラベルは「みんなでお茶会を見る」です。紹介先の正本は別リポジトリ1chigoMilk/TeaPartyDiscordServerのmainで、Bot正本1chigoMilk/1chigoMilk.github.ioとは独立したGitHub Pagesです。ホストが同じでもソースの階層・main・デプロイは別であり、Botリポジトリ内にTeaPartyDiscordServer/はありません。招待制と、まず星々の幻境のロビーで会ってから参加を案内する方針を伝えます。問い合わせや突然のフレンド申請を最初の参加手順にせず、ロビー・UID等の詳細は紹介ページへまとめます。Bot公式の紹介画面にはUIDを重複掲載しません。
+区画はsection/section-head/conversation-copy/measure/next-pageなど既存のスタイルで構成します。CSS/JS・画像・導入パスワードは変更せず、本文7ページの資産版V26.11.30.0520を維持します。Bot名とホスト共通サイト名1chigoMilkは区別したままです。
 
 第3章　表示・画像・アクセシビリティ
 ダーク配色を維持し、背景#15161c、本文#f0eff4、控えめなアクセント#d0cbeaを基準とします。本文は1rem、システム日本語フォントを用います。最大本文枠は1120px、読み物の幅は必要に応じて制限します。余白・罫線・見出しで情報のまとまりを示します。
@@ -114,12 +120,12 @@ JavaScript無効時も本文、通常ナビゲーション、FAQ、規約を閲�
 第9章　SEO・既存資産の保護
 9.1　公式本文と既存資産
 公式本文7ページはlang=ja、固有タイトルと説明、正規URLのcanonical、OG/Twitter情報、WebPageのJSON-LDを持ちます。ホームのJSON-LDにはSoftwareApplicationの説明を含めます。sitemap.xmlは7ページの正規URLを掲載します。ルート入口は既存公式URLへ集約するため、独立した本文ページとして追加しません。
-全7ページの英語名はCh1llTimeBotです。ホームのtitle・description・OG・Twitter・JSON-LDの英語名、SoftwareApplicationのalternateNameも同じ正式名です。V26.11.30.0520で7HTMLの開発中表記・導入入口と共通CSS/JSを更新しました。今回のサイト名統一ではCSS/JSと3画像を変更せず、本文7ページは既存の共通資産v=V26.11.30.0520を参照します。サイトの内容版と資産キャッシュ版は分けて管理します。
+全7ページの英語名はCh1llTimeBotです。ホームのtitle・description・OG・Twitter・JSON-LDの英語名、SoftwareApplicationのalternateNameも同じ正式名です。V26.11.30.0520で7HTMLの開発中表記・導入入口と共通CSS/JSを更新しました。今回の導入サーバー紹介ではCSS/JSと3画像を変更せず、本文7ページは既存の共通資産v=V26.11.30.0520を参照します。サイトの内容版と資産キャッシュ版は分けて管理します。
 Google所有権確認タグの値c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxwを保持します。既存robots.txt、Discord招待URL、公開先を保護します。KineticSimTestは共通サイト名を示すhead情報だけを整備し、固有タイトル・body・アプリ処理と既存robots=noindex,nofollowを保持します。法務6区分とFAQ23件の本文も保持し、法務の制定日・改定日をサイトの更新日と混同しません。3資料の既存ファイル名は変更しません。
 
 9.2　ホスト直下の入口とfavicon
 対象はリポジトリ直下のindex.html、配信先はhttps://1chigomilk.github.io/です。V1229作業時の基準コミット21a0fbd3bf5bc088a54f55b3867c338db8026a96にはこのファイルがなく、当時の実装前調査ではホスト直下が404でした。公式サイト自体は既存の/Ch1llTimeBotOfficialSite/にあります。
-headではrel=icon、type=image/png、sizes=68x68、href=/Ch1llTimeBotOfficialSite/assets/bot-icon.pngを指定します。PNGは既存の68×68px・10458バイトのファイルをそのまま共用し、複製・再生成・変換を行いません。この入口はV1229で追加した既存ファイルです。今回はサイト名の識別情報と短い案内文を更新し、faviconと遷移先は維持します。
+headではrel=icon、type=image/png、sizes=68x68、href=/Ch1llTimeBotOfficialSite/assets/bot-icon.pngを指定します。PNGは既存の68×68px・10458バイトのファイルをそのまま共用し、複製・再生成・変換を行いません。この入口はV1229で追加した既存ファイルです。V26.12.01.0802でサイト名の識別情報と短い案内文を更新しました。今回はこのルート入口を変更せず、faviconと遷移先も維持します。
 入口のtitle・og:title・h1とog:site_nameは「1chigoMilk」です。descriptionは「1chigoMilk（いちごみるく）のプロジェクトサイト。ちるたいむBotなどの作品を公開しています。」とし、短い本文と手動リンクは既存のちるたいむBot公式サイトへの移動を明示します。既存のGoogle確認タグもheadに保持します。canonicalとOGのURLはhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/です。0秒meta refreshと本文の手動リンクは/Ch1llTimeBotOfficialSite/へ揃えます。共通CSSは既存のv=V26.11.29.1048を参照します。
 Googleの公式資料は、ホストのホームページからfaviconを指定することと、リダイレクトを経た発見を案内しています。正方形8px以上が必要で48px超を推奨し、PNGも対象です。既存の68×68px PNGはこの寸法・形式条件を満たします。画像URLは固定して運用します。〔根拠G1〕
 0秒meta refreshは、Googleでは永続的なリダイレクトとして解釈されます。これはHTMLによる案内の仕様であり、サーバーのHTTPステータスを301へ変更する実装ではありません。〔根拠G2〕
@@ -133,9 +139,9 @@ Googleによる再クロール・処理には数日～数週間かかる場合�
 
 9.4　ホスト共通のサイト名とプロジェクトの識別
 1chigomilk.github.ioの共通サイト名は「1chigoMilk」です。Google検索のサイト名はドメイン／サブドメイン単位で、/Ch1llTimeBotOfficialSite/や/KineticSimTest/のようなサブディレクトリごとに分けません。同じGitHubアカウントでも、独自ドメインなど別のホスト名は別の範囲です。
-ルート入口、公式本文7ページ、KineticSimTest/index.htmlの全9HTMLでog:site_nameを1chigoMilkに統一します。WebSiteは各HTMLに1つとし、@id=https://1chigomilk.github.io/#website、name=1chigoMilk、url=https://1chigomilk.github.io/を共通の識別情報にします。公式本文7ページとKineticSimTestではWebPage.isPartOfに同じWebSiteを置きます。WebSiteの旧alternateName=Ch1llTimeBotは削除し、Bot名をホスト全体の別名にしません。
+ルート入口、公式本文7ページ、KineticSimTest/index.htmlの既存9HTMLに加え、同じホストで別リポジトリ1chigoMilk/TeaPartyDiscordServerから公開する各ページにもog:site_name=1chigoMilkを使用します。WebSiteは各HTMLに1つとし、@id=https://1chigomilk.github.io/#website、name=1chigoMilk、url=https://1chigomilk.github.io/を共通の識別情報にします。公式本文7ページとKineticSimTestではWebPage.isPartOfに同じWebSiteを置きます。WebSiteの旧alternateName=Ch1llTimeBotは削除し、Bot名をホスト全体の別名にしません。
 ちるたいむBot／Ch1llTimeBotはプロジェクト・アプリの正式名として維持します。公式本文のtitle・description・og:title・Twitter情報・WebPage.name・SoftwareApplication.name/alternateName・application-name・見出しと本文は、この共有サイト名への変更に連動して置き換えません。キネティックキックの固有タイトル・画面・アプリ処理も維持します。
-KineticSimTestへの変更はhead内のサイト名メタデータとWebPage/isPartOfのJSON-LDに限定します。既存のrobots=noindex,nofollowは保持し、検索登録を有効化する変更ではありません。Google所有権確認、canonical、既存URL、CSS/JS、3画像、favicon、導入パスワード、ルートrobots.txtも維持します。公式本文7ページのdateメタ情報とサイトマップのlastmodは、今回の更新日2026-12-01に合わせます。
+V26.12.01.0802でのKineticSimTestへの変更はhead内のサイト名メタデータとWebPage/isPartOfのJSON-LDに限定しました。今回は同ファイルを変更しません。既存のrobots=noindex,nofollowは保持し、検索登録を有効化する変更ではありません。Google所有権確認、canonical、既存URL、CSS/JS、3画像、favicon、導入パスワード、ルートrobots.txtも維持します。公式本文7ページのdateメタ情報とサイトマップのlastmodは、更新日2026-12-01を保持します。
 定期更新でもホスト名と作品名を分けて扱い、Botの正式名の整備を理由に共有WebSite.nameやog:site_nameをちるたいむBotへ戻しません。新規ページを同じホストに加える場合も共有サイト名は1chigoMilkを使い、ページタイトルにはそのページ固有の名前を使います。
 Googleの最終的な表示名や反映時期は自動処理によります。Search ConsoleではURLプレフィックスhttps://1chigomilk.github.io/を確認し、公式ホームhttps://1chigomilk.github.io/Ch1llTimeBotOfficialSite/のURL検査と再取得依頼を必要に応じて行います。ルート入口は転送元なので独立ページとしての登録は求めません。サイトマップが送信済みで正常なら再送は必須ではありません。この資料更新だけでSearch Consoleの操作や検索結果の反映が完了したとは扱いません。
 公式根拠（2026年12月1日確認）：
@@ -146,19 +152,27 @@ https://support.google.com/webmasters/answer/7451001?hl=ja
 
 第10章　検証と更新手順
 10.1　今回版の状態
+内容版はV26.12.01.0957、作業基準はfcab038fee55ac9fa16085c5bd6fe708547073dbです。Bot公式側の実装変更はホームの紹介区画のみで、既存3資料を合わせて更新します。CSS/JSと資産版は変えません。
+Bot公式側の静的確認：成功。紹介区画は1つで、追加区画を取り除くとホーム全文が作業基準コミットとバイト単位で一致しました。紹介URL、招待制・幻境ロビーを最初の参加導線とする文面、画面にUIDを載せないこと、既存導入ゲートと結び付けない通常リンクを確認しました。CSS・JavaScript・sitemap.xmlは元ファイルとバイト一致し、git diff --checkも成功しました。
+ローカルPC表示：紹介区画を目視し、既存デザインとの一致と正確な紹介リンクを確認済み。
+ローカルのモバイル幅表示：375pxと320pxのiframeで紹介区画を目視確認済み。見出し・本文・参加案内・紹介リンクの表示は良好で、各documentのclientWidthとscrollWidthが一致（360px／305px）し、横はみ出しはありません。これはローカルのブラウザ内iframeによる確認で、スマートフォン実機での検証ではありません。
+リンク先紹介サイトの公開・main反映・GitHub Pages公開：未確認。
+公開直前にBotリポジトリの最新mainと照合し、別リポジトリ1chigoMilk/TeaPartyDiscordServerのmain・規則・参加方法と紹介文の整合を確認します。Bot変更ZIPは4ファイル、Bot完全引継ぎZIPは19追跡ファイルとルートREADME.txtです。Teaのソースは別の変更ZIPと完全引継ぎZIPへ収めます。過去版の検証と公開記録は以下に分けます。
+
+10.2　過去版V26.12.01.0802の状態
 内容版はV26.12.01.0802、作業元はmainの53e191847ae7297eebdf604d2bcedbabadf1f194です。取得した全ファイルのGitツリーは2ec39bdcab7ecfc16326601f866d75b03cb3d425と一致した状態を基準にしています。
-今回版の静的確認：全9HTMLを対象とする162項目が成功。JSON-LDの解析、単一の共通WebSite、og:site_name、作品名・8プロジェクトページのbodyのバイト一致、既存canonical・所有権確認・favicon・CSS/JS参照、KineticSimTestのnoindex、SoftwareApplication、画像・共通資産・robots.txtのバイト一致、サイトマップの同一7URLと2026-12-01の日付を確認しました。git diff --checkも成功しました。
-今回版の実装main反映：確認済み。実装コミット273bd7ff0acdfb9b0cc927873efbc63c8215e797。
-今回版のGitHub Pages公開：確認済み。実行46533734609はcompleted/success。
+当該版の静的確認：全9HTMLを対象とする162項目が成功。JSON-LDの解析、単一の共通WebSite、og:site_name、作品名・8プロジェクトページのbodyのバイト一致、既存canonical・所有権確認・favicon・CSS/JS参照、KineticSimTestのnoindex、SoftwareApplication、画像・共通資産・robots.txtのバイト一致、サイトマップの同一7URLと2026-12-01の日付を確認しました。git diff --checkも成功しました。
+当該版の実装main反映：確認済み。実装コミット273bd7ff0acdfb9b0cc927873efbc63c8215e797。
+当該版のGitHub Pages公開：確認済み。実行46533734609はcompleted/success。
 公開配信照合：2026-12-01T08:09:04+09:00、全19/19ファイルがHTTP 200で取得でき、公開内容とローカル実装がバイト単位で一致しました。
 実装コミット：https://github.com/1chigoMilk/1chigoMilk.github.io/commit/273bd7ff0acdfb9b0cc927873efbc63c8215e797
 Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46533734609
 この確認後に3資料の公開記録を最終化しました。上記コミット・19ファイルの照合は実装公開時点の記録であり、資料最終化によってHTML・CSS・JavaScript等の実装は変更しません。
-Google検索のサイト名反映：未確認。今回のSearch Console操作：未実施。
-完了後は結果と根拠を本節・作業報告書の現在版の欄へ統合します。過去の合格件数や配信実績は今回版の検証結果として扱いません。
+Google検索のサイト名反映：未確認。当時のSearch Console操作：未実施。
+完了後は結果と根拠を本節・作業報告書の現在版の欄へ統合します。過去の合格件数や配信実績は当該版の検証結果として扱いません。
 検証対象は9HTMLの共通WebSiteとog:site_name、Bot・KineticSimTestの固有タイトルと本文、SoftwareApplication、KineticSimTestのnoindex、既存canonical・転送先・所有権確認・favicon、日付メタ情報とサイトマップ、未変更資産です。公開直前にmainの最新SHAを確認し、他作業の変更を保護します。
 
-10.2　過去版V26.11.30.0520の検証記録
+10.3　過去版V26.11.30.0520の検証記録
 以下は導入パスワードを追加した当時の結果です。
 V26.11.30.0520は実装コミット2e053e5888d1323d4e597840a6fa4fcdd2715e43でmainへ反映しました。GitHub Pagesの実行46306798877はcompleted/successで、公開HTTPSページに当該版が配信されています。2026年11月30日05:33:35 JST、公開7HTML・site.css・site.js・sitemap.xmlの計10/10ファイルがHTTP 200で取得でき、ローカル実装とバイト単位で一致しました。
 基準コミット55d01a37027baf219405646ead431ba196b5bc22に対する静的確認は321/321項目が成功しています。223ローカル参照、全23導入入口、旧ID、FAQ23件と法務本文、既存3画像・ルート入口・別プロジェクトの保持、公開HTML上の直Discordリンク不在、JavaScript構文、所有者指定値のSHA-256一致、元のDiscord招待URLと要求権限の保持を確認しました。独立した差分コードレビューでも問題の指摘はありません。
@@ -166,7 +180,7 @@ JSDOMアダプターによる状態遷移試験は162/162項目が成功しま�
 公開HTTPS上の当該版では、PCのChromeで開発中表記、ヘッダー・ヒーロー・setup実ボタンからの共通ダイアログ、標準モーダル状態と背面操作の抑制、ダイアログ幅520pxと確認したPC幅での横はみ出しなしを確認しました。入力欄への自動フォーカス、空欄エラー、表示切替とARIA状態、Escape・閉じるボタン・背景クリック、起動元へのフォーカスとスクロールの復帰、手順リンク、再表示時のリセットも確認しました。Shift+Tabで閉じるボタンへ移動することは確認しましたが、Tab移動の完全な閉じ込めを検証したわけではありません。
 実ブラウザでは本番パスワードの入力による認証成功・Discordへの遷移を実施していません。正解後の遷移はDOM試験、設定値は独立したSHA-256計算との一致で確認しています。Botを実際にサーバーへ導入する操作も未実施です。当時の新規UIについて、狭幅の実ブラウザ表示、スマートフォン実機、Safari、VoiceOverは未検証です。
 
-10.3　それ以前の検証記録
+10.4　それ以前の検証記録
 前回V26.11.29.1229では、基準21a0fbd版と既存13実装ファイルのバイト一致、230ローカルhref/src参照、全7本文ページのアイコン指定が同じPNGへ解決することを確認しました。ルートのfavicon属性・Google確認タグ、canonical・0秒案内・手動リンクの宛先一致、robots.txt・KineticSimTestの不変も確認済みです。ローカルChromeでホスト直下から既存公式サイトへの即時転送と画像読込みを確認しました。
 実装コミット8967aa439c21aa9ed68cf219097c528dcdf44a38、Pages実行46220768425はcompleted/successです。2026年11月29日12:33 JST、本番ルートは200 text/html・1682バイトでローカルindex.htmlと一致しました。PNGは200 image/png・10458バイト、robots.txtは200 text/plain・100バイトで、いずれもローカルと一致しました。本番Chromeで既存公式URLへの即時転送、正式名・canonical・favicon絶対URL、画像の読込みと68×68pxを確認しました。
 V1229のサイト側の実装公開は完了しています。Google検索結果でのアイコン・サイト名・タイトルの反映は未確認で、当該作業でSearch Consoleのインデックス申請やアカウント操作は行っていません。公開配信と検索側の再処理を別に扱います。
