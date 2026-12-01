@@ -1,4 +1,4 @@
-/* Ch1llTimeBot — unified visual and interaction styles, V26.12.01.1242. */
+/* Ch1llTimeBot — unified visual and interaction styles, V26.12.01.1249. */
 :root{color-scheme:dark;--bg:#1c1b24;--surface:#25232e;--raised:#2d2b37;--ink:#f6f2f6;--muted:#d0cbd8;--dim:#b5aebe;--line:#423f4e;--accent:#e3d5ed;--accent-ink:#292335;--sky:#c9d9ea;--header:72px;--width:1120px;--radius:7px;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px)}
@@ -114,8 +114,9 @@ summary::-webkit-details-marker{display:none}
 .community-copy p{color:var(--muted)}
 .community-actions{margin-top:25px;padding-top:19px;border-top:1px solid var(--line)}
 .community-actions .text-link{margin-top:5px}
-.character{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(390px,36vw,560px);display:flex;align-items:center;background:#282332}
-.character img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 40%;z-index:-2}
+/* Keep at least the upper 30% of viewport width visible in the desktop artwork, including the face. */
+.character{position:relative;isolation:isolate;overflow:hidden;min-height:max(clamp(390px,36vw,560px),30vw);display:flex;align-items:center;background:#282332}
+.character img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% top;z-index:-2}
 .character:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#252131df 0%,#272139bd 28%,#241f356b 46%,#241f3500 70%),linear-gradient(0deg,#1c1b2480,transparent 26%)}
 .character-layout{padding-block:54px}
 .character-copy{max-width:min(440px,48%)}
@@ -284,7 +285,7 @@ input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
   .faq-search input{flex-basis:0;width:100%}
 }
 @media(min-width:1700px){
-  .hero-media,.character img{object-position:center 43%}
+  .hero-media{object-position:center 43%}
 }
 @media(max-width:1000px){
   .wrap{width:calc(100% - 56px)}
