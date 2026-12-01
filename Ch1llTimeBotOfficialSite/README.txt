@@ -120,8 +120,15 @@ https://support.google.com/webmasters/answer/7451001?hl=ja
 Bot公式側の静的確認：成功。紹介区画は1つで、追加区画を取り除くとホーム全文が作業基準コミットとバイト単位で一致しました。紹介URL、招待制・幻境ロビーを最初の参加導線とする文面、画面にUIDを載せないこと、既存導入ゲートと結び付けない通常リンクを確認しました。CSS・JavaScript・sitemap.xmlは元ファイルとバイト一致し、git diff --checkも成功しました。
 ローカルPC表示：紹介区画を目視し、既存デザインとの一致と正確な紹介リンクを確認済み。
 ローカルのモバイル幅表示：375pxと320pxのiframeで紹介区画を目視確認済み。見出し・本文・参加案内・紹介リンクの表示は良好で、各documentのclientWidthとscrollWidthが一致（360px／305px）し、横はみ出しはありません。これはローカルのブラウザ内iframeによる確認で、スマートフォン実機での検証ではありません。
-リンク先紹介サイトの公開・main反映・GitHub Pages公開：未確認。
-今回の主な確認対象は新規紹介区画、正しい紹介URL、招待制とロビーからの参加案内、既存本文・metadata・CSS/JS・導入操作の保持です。以下の過去版の検証件数と公開コミットは今回の完了実績に使いません。
+実装のmain反映：確認済み。コミット53a2d20c218484d43ff126e9e17b8bc86ca18e30、Gitツリー59c44e8227c3fcdd163fe08dd229f42b351511f5。
+GitHub Pages公開：実行46550635351はcompleted/success。deployジョブの完了は2026年12月1日10:06:52 JSTです。
+実装コミット：https://github.com/1chigoMilk/1chigoMilk.github.io/commit/53a2d20c218484d43ff126e9e17b8bc86ca18e30
+Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46550635351
+公開HTTP配信照合：2026-12-01T10:07:34.460790+09:00、Bot側の今回変更4ファイルすべてがHTTP 200で取得でき、公開内容とローカル実装がバイト単位で一致しました。根拠はpublic-verification-V26.12.01.0957.jsonです。この記録の全20件はTea16件とBot4件であり、Botリポジトリ全19ファイルの再照合を意味しません。
+公開ブラウザ確認：PCでBot公式の#communityの表示を確認しました。Teaのfeatures.htmlにある公式リンクからBot公式へ進み、Botの「みんなでお茶会を見る」からTeaホームへ戻る往復が成功しました。
+紹介先は別リポジトリ1chigoMilk/TeaPartyDiscordServerで、実装コミット76aabc67820fadb6e292ab41572891caf3ca9ae0、Pages実行46550676061がcompleted/success、deploy完了は2026年12月1日10:06:59 JSTです。両リポジトリは独立したmainとPagesを維持しています。
+この公開確認後に既存3資料の記録を最終化しています。上記コミット・配信照合は実装公開時点の記録であり、この資料最終化によってHTML・CSS・JavaScriptは変わりません。記録自体を保存する次の資料コミットを、本欄へ再帰的に追記する扱いにはしません。
+今回の確認範囲は新規紹介区画、正しい紹介URL、招待制とロビーからの参加案内、既存本文・メタ情報・CSS/JS・導入操作の保持です。以下の過去版の検証件数と公開コミットは、今回の完了実績とは区別しています。
 
 【過去版V26.12.01.0802の検証・公開記録】
 内容版：V26.12.01.0802。
