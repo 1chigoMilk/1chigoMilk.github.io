@@ -1,4 +1,4 @@
-ちるたいむBot公式サイト 仕様書 — V26.12.01.1150
+ちるたいむBot公式サイト 仕様書 — V26.12.01.1211
 内容更新日：2026年12月1日（日本時間）
 運営者：いちごみるく
 日本語正式名称：ちるたいむBot
@@ -7,11 +7,27 @@
 サイト正本：1chigoMilk/1chigoMilk.github.io / main（Ch1llTimeBotOfficialSite/とルートindex.html）
 ホスト入口：https://1chigomilk.github.io/
 ホスト共通のサイト名：1chigoMilk（プロジェクト・アプリの正式名称とは別）
-本文7ページ・ルート入口CSS・更新画像の資産キャッシュ版：V26.12.01.1150（JavaScript実体は維持）
+本文7ページのCSS参照版：V26.12.01.1211（JavaScript・画像参照版：V26.12.01.1150）
 作業基準コミット：019cd6e8509fba0273aaba377a3707b7104d07ef（V26.12.01.1140の最終資料まで取り込んだmain）
 着手時基準コミット：1b3d942913f70f9f0ad5aa008f25595c0d7db034
 サイト用パスワードは所有者が指定済み。公開状態は第10章を参照。
 ファイル名は従来のまま保持し、本文の内容版で管理します。
+
+【現行版 V26.12.01.1211：トップページのデザイン再構成（2026年12月1日）】
+所有者の最新依頼原文：
+ちょっとデザイン微妙じゃね〜？
+デザインもっと磨き上げてよ
+今のトップの画像の使い方は微妙な気がするね
+
+対応内容：背景画像としての全面表示・マスクフェードを終了し、PCは左の説明／右の独立したアートフレームの2カラムに再構成。スマートフォンでは本文→イラストの1カラムとし、画像比率とobject-positionを画面幅別に最適化。既存candlelight.webp（ちるたいむ本人のオリジナル画像）は改変せず再使用。確定bot-icon.png、下部characters.webp、ソーシャル共有画像も現物を保持する。
+既存機能：導入パスワードの入力画面を含むJavaScript site.js（SHA 9381a2453b235511e6d2b402ce9282f9cdd7c6fb）および導入URL・照合値は一切編集しない。FAQ本文23件、通常呼びかけ、ガイドの8コピー／6テンプレート、3人会話例、コミュニティ紹介、旧アンカー、法務、canonical、Google確認タグ、共有画像は保持する。
+変更対象：Ch1llTimeBotOfficialSite/index.html、assets/site.css、features.html、guide.html、faq.html、setup.html、updates.html、legal.html。HTML全7ページのCSS参照クエリをV26.12.01.1211へ統一し、JavaScriptと画像の参照クエリはV26.12.01.1150を保持する。updates.htmlに#hero-redesignを追加し、ホームの「お知らせ」からリンクする。
+デザイン仕様：背景は#15131d、淡いラベンダー#e6d7f1、乳白の文字#f7f3fb、水色#cbdcf4。見出しは「ちょっと一息、ちるたいむ。」、サブ見出しは「いつもの会話に、もうひとりの頼れる話し相手。」。CTAは「使い方を見る」「サーバーに導入」。PCのフレームはaspect-ratio 1.06/1、タブレットは1.33/1、狭い画面は1.05/1。画像を枠内でobject-fit:coverし、中央よりやや右のキャラクターへ焦点を合わせる。旧PCの線形フェードとモバイルの帯状フェードは削除。補助技術用の画像altを追加。印刷時にはヒーロー画像フレームを非表示にする。
+検証：PCとモバイルの試作HTMLをChromium 1366/800/390/320px幅で描画し、documentElement.clientWidth===scrollWidthを4幅で確認。試作描画には配色の参考画像を一時利用したため、公開URLの実スクリーンショットおよびスマートフォン実機の合格を意味しない。GitHub上では各HTMLのCSS参照一致、CSS波括弧数一致、旧マスクなし、CTAのdata-install-gate数4→4、FAQ本文・site.jsと画像の実ファイル保持を確認。GitHub diffでは実装コミットの変更は8ファイルのみ。
+実装コミット：0ac28a8149576a03c2cd07f17d321984d27f6edf
+GitHub Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46567528470（completed / success）
+現行URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
+既存サイト名・リポジトリ構造・ファイル名は変更しない。公開ページのバイト単位のHTTP取得照合、実機SafariとVoiceOver、Google検索結果の再処理は今回の確認範囲外であり、実施したことにしない。
 
 第1章　目的・範囲・設計思想
 日本語名は「ちるたいむBot」、英語正式名称は「Ch1llTimeBot」です。利用者の明示指示により、今後の正式表記として英数字の大小文字まで維持し、Ch1llTimeへ省略しません。これらは作品・アプリ名です。1chigomilk.github.io全体に共通するサイト名は、別の識別情報として「1chigoMilk」を使用します。

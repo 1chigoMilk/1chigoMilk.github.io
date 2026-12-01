@@ -1,4 +1,4 @@
-ちるたいむBot公式サイト — V26.12.01.1150
+ちるたいむBot公式サイト — V26.12.01.1211
 内容更新日：2026年12月1日（日本時間）
 運営者：いちごみるく
 日本語正式名称：ちるたいむBot
@@ -7,13 +7,29 @@
 サイト正本：1chigoMilk/1chigoMilk.github.io / main（Ch1llTimeBotOfficialSite/とルートindex.html）
 ホスト直下の入口：https://1chigomilk.github.io/
 ホスト共通のサイト名：1chigoMilk（Bot・アプリの正式名称とは別）
-共通CSS/JS・更新画像の資産版：V26.12.01.1150（JavaScript実体は従来のまま）
+CSS参照版：V26.12.01.1211／JavaScript・画像参照版：V26.12.01.1150（実体は変更なし）
 作業基準コミット：019cd6e8509fba0273aaba377a3707b7104d07ef（V26.12.01.1140の最終資料まで取り込んだmain）
 着手時基準コミット：1b3d942913f70f9f0ad5aa008f25595c0d7db034
-今回の対象：確定したアイコンと新規のちるたいむの部屋画像を使い、公式サイトの画像・配色・表示を刷新します。所有者指定の導入パスワードと共通JavaScriptの処理は維持します。
+現行の対象：公開済みの確定アイコンと部屋イラストを保持し、トップ画像の配置・表示比率・全体の余白と案内を再設計する。所有者指定の導入パスワードと共通JavaScriptの処理は維持する。
 Bot仕様の確認先：1chigoMilk/Ch1llTimeBotDevelopment / project/source/
 Bot確認コミット：cb0c2cce3fe220be8cbbca2e6e859c5efa5c38e5（V26.11.26.2148）
 既存資料のファイル名は変更せず、本文の内容版で管理します。
+
+【現行版 V26.12.01.1211：トップページのデザイン再構成（2026年12月1日）】
+所有者の最新依頼原文：
+ちょっとデザイン微妙じゃね〜？
+デザインもっと磨き上げてよ
+今のトップの画像の使い方は微妙な気がするね
+
+対応内容：背景画像としての全面表示・マスクフェードを終了し、PCは左の説明／右の独立したアートフレームの2カラムに再構成。スマートフォンでは本文→イラストの1カラムとし、画像比率とobject-positionを画面幅別に最適化。既存candlelight.webp（ちるたいむ本人のオリジナル画像）は改変せず再使用。確定bot-icon.png、下部characters.webp、ソーシャル共有画像も現物を保持する。
+既存機能：導入パスワードの入力画面を含むJavaScript site.js（SHA 9381a2453b235511e6d2b402ce9282f9cdd7c6fb）および導入URL・照合値は一切編集しない。FAQ本文23件、通常呼びかけ、ガイドの8コピー／6テンプレート、3人会話例、コミュニティ紹介、旧アンカー、法務、canonical、Google確認タグ、共有画像は保持する。
+変更対象：Ch1llTimeBotOfficialSite/index.html、assets/site.css、features.html、guide.html、faq.html、setup.html、updates.html、legal.html。HTML全7ページのCSS参照クエリをV26.12.01.1211へ統一し、JavaScriptと画像の参照クエリはV26.12.01.1150を保持する。updates.htmlに#hero-redesignを追加し、ホームの「お知らせ」からリンクする。
+デザイン仕様：背景は#15131d、淡いラベンダー#e6d7f1、乳白の文字#f7f3fb、水色#cbdcf4。見出しは「ちょっと一息、ちるたいむ。」、サブ見出しは「いつもの会話に、もうひとりの頼れる話し相手。」。CTAは「使い方を見る」「サーバーに導入」。PCのフレームはaspect-ratio 1.06/1、タブレットは1.33/1、狭い画面は1.05/1。画像を枠内でobject-fit:coverし、中央よりやや右のキャラクターへ焦点を合わせる。旧PCの線形フェードとモバイルの帯状フェードは削除。補助技術用の画像altを追加。印刷時にはヒーロー画像フレームを非表示にする。
+検証：PCとモバイルの試作HTMLをChromium 1366/800/390/320px幅で描画し、documentElement.clientWidth===scrollWidthを4幅で確認。試作描画には配色の参考画像を一時利用したため、公開URLの実スクリーンショットおよびスマートフォン実機の合格を意味しない。GitHub上では各HTMLのCSS参照一致、CSS波括弧数一致、旧マスクなし、CTAのdata-install-gate数4→4、FAQ本文・site.jsと画像の実ファイル保持を確認。GitHub diffでは実装コミットの変更は8ファイルのみ。
+実装コミット：0ac28a8149576a03c2cd07f17d321984d27f6edf
+GitHub Pages実行：https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46567528470（completed / success）
+現行URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
+既存サイト名・リポジトリ構造・ファイル名は変更しない。公開ページのバイト単位のHTTP取得照合、実機SafariとVoiceOver、Google検索結果の再処理は今回の確認範囲外であり、実施したことにしない。
 
 【目的とページ構成】
 「ちょっと一息、ちるたいむ。」を軸にした、Discord向け日本語AI Botの公式案内です。トップページには概要と代表的な会話例を置き、詳しい説明は目的別のページに分けました。内部モデルの一覧や抽象的な宣伝を増やさず、利用者が「何ができるか」「どう使うか」「どう導入するか」を見つけられる構成にします。
