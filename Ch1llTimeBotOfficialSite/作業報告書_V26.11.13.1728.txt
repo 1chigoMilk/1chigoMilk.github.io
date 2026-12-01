@@ -7,7 +7,7 @@
 公式URL：https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/
 紹介先：https://1chigomilk.github.io/TeaPartyDiscordServer/
 対象正本：1chigoMilk/1chigoMilk.github.io / main
-作業基準コミット：aaae15a736d26ac862fbc2ccfe0a63a56d29a956
+今回の作業基準コミット：1b3d942913f70f9f0ad5aa008f25595c0d7db034（1049版最終）
 資料内容版：V26.12.01.1140
 本文7ページの共通CSS/JS資産版：V26.11.30.0520（変更なし）
 本書はBot公式サイト側の導入サーバー紹介を記録します。サーバー紹介サイト自体の作成・規則・複数ページ構成は、別リポジトリ1chigoMilk/TeaPartyDiscordServerの資料を参照してください。Bot正本1chigoMilk/1chigoMilk.github.ioとTea正本は各々のmainから独立してGitHub Pagesへ公開します。同一ホストのURLであっても同じソースリポジトリではありません。
@@ -21,6 +21,11 @@
 【V26.12.01.1140 での変更】
 ちるたいむ公式ホームの導入サーバー紹介#communityの第1段落を、特定の幻境ステージ中心の書き方から、ゲームと雑談をみんなで楽しむコミュニティとしての紹介へ変更。キネの名称は短い紹介から外す。第2段落のちるたいむの使われ方、第3段落の招待制・ロビーで会う案内、既存のHTML構造・CSS/JS・画像・導入制限・リンクは維持。
 お茶会公式サイト側ではキネティックキックを幻境ステージの一例としてのみ扱い、主題を「みんなで楽しく」に変更。両サイトの説明を一致させる。旧版でキネを最近よく遊ぶと記載した事実は過去の履歴としてのみ保持する。
+
+【1140版の公開・検証記録】
+PC 1440px、タブレット768px、スマートフォン幅375px/320pxの4幅×3ページ=計12表示を、HTML/CSS/JSをブラウザ内へ読み込んで確認。横はみ出し0、ページ内JavaScriptエラー0。新しい見出し・SEO説明・Bot紹介の整合を確認。規約HTML/TXT、CSS、JavaScript、全画像（新旧とも）は前版とバイト一致し未変更。GitHub上の変更ファイル10件は作業ファイルとGit blob SHAが完全一致。一般公開ページの直接HTTP取得は使用環境の制限で行えず、GitHub Pagesのビルド・デプロイ成功とGitHubソース照合によって公開更新を確認した。スマートフォン実機試験ではない。
+Bot公式側公開コミットd35e8a3e0dea086ff714d04e2506e84d4c6c829e、Pages: https://github.com/1chigoMilk/1chigoMilk.github.io/actions/runs/46563381550 completed/success。Teaの公開コミットc34df34b90bbe84e950e49114613116b9aff4c20、Pages: https://github.com/1chigoMilk/TeaPartyDiscordServer/actions/runs/46563875175 completed/success。
+Bot変更4件と完全引継ぎ20件を元階層でZIP化し、既存のファイル名を変更しない。Tea変更6件・完全22件は別ZIP。サイト実公開URLのHTTP直接検査は環境制約で未実施と明記する。
 
 【過去版1049での追加依頼原文】
 今の集合イラストの入れ方はあまりにもセンスがない
