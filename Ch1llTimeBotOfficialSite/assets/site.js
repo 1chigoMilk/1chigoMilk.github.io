@@ -21,7 +21,6 @@
     "feature-other": "features.html#feature-other",
     examples: "guide.html#examples",
     "examples-title": "guide.html#examples",
-    "image-demo": "guide.html#image-demo",
     "document-demo": "guide.html#document-demo",
     "question-studio": "guide.html#question-studio",
     composer: "guide.html#composer",
@@ -47,8 +46,6 @@
     "trust-title": "faq.html#troubleshooting",
     tips: "guide.html#tips",
     troubleshooting: "faq.html#troubleshooting",
-    updates: "updates.html#updates",
-    "updates-title": "updates.html#updates",
     faq: "faq.html#faq",
     "faq-title": "faq.html#faq",
     "faq-search": "faq.html#faq-search",
@@ -421,11 +418,6 @@
         topic: "生成AIの仕組みを、身近なたとえで説明して",
         reference: "", conditions: "", format: "初心者向けに、専門用語には説明を添えて",
         verify: false
-      },
-      image: {
-        topic: "夜の喫茶店をイメージしたイラストを作って",
-        reference: "", conditions: "あたたかなキャンドルの灯り、落ち着いた色合い",
-        format: "横長の画像", verify: false
       },
       document: {
         topic: "添付した資料の要点と、確認が必要な点を整理して",

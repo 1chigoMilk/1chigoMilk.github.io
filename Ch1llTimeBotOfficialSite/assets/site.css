@@ -73,13 +73,6 @@ summary::-webkit-details-marker{display:none}
 .hero .button.secondary{background:#24203366;border-color:#cfc4dc}
 .hero .button.secondary:hover{background:#342d43}
 .hero .development-note{margin-top:16px;color:#ded1de;font-size:.8125rem}
-.news-strip{border-bottom:1px solid var(--line);background:var(--surface)}
-.news-strip .wrap{display:flex;align-items:center;gap:24px;padding-block:17px;font-size:.875rem}
-.news-strip time{color:var(--dim);white-space:nowrap}
-.news-strip a{text-decoration:none}
-.news-strip a:hover{text-decoration:underline}
-.news-strip .news-label{font-weight:600;white-space:nowrap}
-.news-more{margin-left:auto;color:var(--accent);white-space:nowrap;font-size:.8125rem}
 .section{padding:76px 0;border-bottom:1px solid var(--line)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}
 .section-head p{margin-top:12px;max-width:44em;color:var(--muted)}
@@ -268,13 +261,6 @@ input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
 .legal-text dl{margin:20px 0}
 .legal-text dt{color:var(--ink);font-weight:600;margin-top:12px}
 .legal-text dd{margin:4px 0 0}
-.news-list{list-style:none;padding:0;margin:0}
-.news-list li{display:grid;grid-template-columns:145px minmax(0,1fr);gap:35px;padding:28px 0;border-bottom:1px solid var(--line)}
-.news-list li:first-child{padding-top:0}
-.news-list time{font-size:.875rem;color:var(--muted)}
-.news-list time small{display:block;font-size:.75rem;color:var(--dim);margin-top:4px}
-.news-list h2,.news-list h3{font-size:1.2rem;margin-bottom:12px}
-.news-list p{color:var(--muted)}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--raised);color:var(--ink);border:1px solid #817485;border-radius:var(--radius);padding:12px 18px;z-index:60;box-shadow:0 12px 40px #0008;font-size:.9375rem}
 /* Layout changes at content breakpoints, not device detection. */
 @media(min-width:801px){
@@ -351,10 +337,6 @@ input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
   .hero .actions{gap:9px}
   .hero .button{font-size:.875rem;padding:11px 14px;min-height:46px}
   .hero .development-note{font-size:.75rem;margin-top:13px}
-  .news-strip .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;padding-block:14px}
-  .news-strip time{font-size:.8125rem}
-  .news-strip a:not(.news-more){grid-column:1/-1;grid-row:2;font-size:.875rem}
-  .news-more{grid-column:3;grid-row:1;margin-left:0;font-size:.75rem}
   .section,.conversation-section{padding:48px 0}
   .section-head{align-items:start;flex-direction:column;gap:8px;margin-bottom:26px}
   .section-head .text-link{font-size:.9375rem}.section-head p{font-size:.9375rem}
@@ -384,16 +366,14 @@ input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
   .install-dialog-content{padding:20px}.install-dialog-heading h2{font-size:1.25rem}
   .setup-steps li{grid-template-columns:30px 1fr;gap:13px}
   .faq-item>summary{font-size:.9375rem;gap:14px}.faq-item>p{padding-right:0}
-  .news-list li{grid-template-columns:1fr;gap:10px;padding:24px 0}
-  .news-list time{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.news-list time small{margin:0}
-  .news-list h2{font-size:1.15rem}.legal-section h2{font-size:1.4rem}
+  .legal-section h2{font-size:1.4rem}
   .next-page{align-items:start;flex-direction:column;gap:15px}.note{padding:16px 18px}
 }
 @media(max-width:360px){.wrap{width:calc(100% - 32px)}.brand .development-badge{display:none}.hero .actions{gap:8px}.hero .button{padding-inline:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
   :root{color-scheme:light}html{scroll-padding:0}body{background:#fff;color:#111;font-size:11pt}
-  .header,.footer,.side-nav,.mobile-nav,.breadcrumbs,.copy,.reset,.presets,.faq-sidebar,.toast,.install-dialog,.hero-media,.character img,.actions,.character-copy .button,.news-strip{display:none!important}
+  .header,.footer,.side-nav,.mobile-nav,.breadcrumbs,.copy,.reset,.presets,.faq-sidebar,.toast,.install-dialog,.hero-media,.character img,.actions,.character-copy .button{display:none!important}
   .wrap{width:100%;max-width:none}.page-body,.page-heading,.section,.conversation-section{padding:12pt 0;background:#fff}
   .article-layout,.faq-layout,.conversation-layout,.feature-list,.editorial-layout{display:block}
   .page-heading h1{font-size:24pt}h2,h3{break-after:avoid}
