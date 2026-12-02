@@ -1,21 +1,25 @@
-# KineticKickSite — V26.12.03.0520
+# KineticKickSite — V26.12.03.0538
 
-原神「星々の幻境」Kinetic Kick の非公式ファンサイト。
+原神「星々の幻境」の Kinetic Kick を紹介する非公式ファンサイト。
 
 ## 構成
-- index.html：ゲーム紹介、競技の見どころ、7役職、プレイガイド、アジアサーバーのステージコード、関連リンク、非公式表記。
-- assets/site.css：青空・鉄骨競技場・芝生・オレンジのボールをモチーフにしたレスポンシブデザイン。全体の配色をネイビー、スカイブルー、オレンジ、白系に統合。
-- assets/arena.svg：競技場と花模様のボールのオリジナルイメージイラスト。
-- assets/moment-air.svg、moment-skill.svg、moment-goal.svg：浮き球、スキル軌跡、ゴール演出のコンセプトイラスト。
-- assets/icon.svg：花模様のオレンジ色のボールをモチーフにした独自アイコン。
-- assets/site.js：幻境コードのコピー操作。失敗時はコード選択を案内。
-- sitemap.xml：本サイトのURL。
+- index.html：ゲーム紹介・試合画面・役職・初心者向けガイド・幻境コード・関連サイト。
+- assets/site.css：レスポンシブなサイト全体のデザイン。
+- assets/site.js：幻境コードのコピー（非対応時の選択案内を含む）。
+- assets/match.webp、skill.webp、shot.webp：提供プレイ映像の切り出し画像。画面端をトリミングし、表示名などを除去。元映像は公開しない。
+- assets/icon.svg：非公式サイト独自の文字アイコン。
+- sitemap.xml：公開URL。
 
-## 今回の変更と設計方針
-2026年8月29日〜10月9日の提供プレイ映像10本（参考資料）をもとに、旧来の一般的なサッカー風ビジュアルを刷新。実際の青空、透明な壁、鉄骨構造、緑のフィールド、白線、赤・青の縁、オレンジ色の白い花模様のボール、金色・紫のスキル演出、得点時の花火を独自のSVGで表現した。スクリーンショットや動画の転載ではない。動画中のプレイヤー名・UID・チャット等を公開しないため、元動画・切り出し画像をリポジトリへ追加しない。役職は旧資料の呼称に合わせ、風剣士を剣士（片手剣）に修正。数値や最新仕様の新規断定は行わない。
+## デザインと文章
+旧SVGの競技場・スキル・ゴールのイラストはすべて撤去。プレイ画面を主役とする、写真主体の編集デザインに再構成した。装飾用の番号、英語ラベル、カードの反復、抽象的なキャッチコピーは取り除き、事実と具体的な遊び方を中心に文章を全面改稿した。PCではヒーローの写真と文字を分離し、元画像を無理に全画面に拡大しない。スマートフォンでは縦配置とし、ゲーム画像を欠けさせない。全体の色は濃紺・生成り・控えめな橙に絞った。
 
-## 運用
-外部API、ビルド、ログイン、Cookie、旧Discord Activity、旧シミュレーション、旧メンバー名簿は使用しない。公開版シミュレーター（https://doncha6010.github.io/kinetic-kick-sim/）と活動チームの一例（https://1chigomilk.github.io/TeaPartyDiscordServer/）へのリンクは保持。ゲーム運営・制作者とは無関係。役職情報は旧資料（2026年10月）に基づく参考情報。ステージコードの既存参照先は https://miliastra.world/levels/4440976634?region=asia と https://miliastra.world/levels/13030911226?region=asia 。
+## 参照・運用
+役職情報は旧プレイヤー資料（2026年10月）に基づく参考情報。対戦・練習ステージの情報は既存の非公式外部データベースを参照。
+- 対戦: https://miliastra.world/levels/4440976634?region=asia
+- 練習: https://miliastra.world/levels/13030911226?region=asia
+- 非公式キネティックシミュレーター: https://doncha6010.github.io/kinetic-kick-sim/
+- みんなでお茶会: https://1chigomilk.github.io/TeaPartyDiscordServer/
 
-公開：https://1chigomilk.github.io/KineticKickSite/
-他サイトやリポジトリのルート設定は変更しない。
+本サイト・シミュレーターともに非公式。ゲーム運営・制作者との提携はない。みんなでお茶会は活動コミュニティの一つとして掲載する。ログイン、ビルド、外部API、Cookie、旧Discord Activity、旧シミュレーション、旧メンバー名簿は使用しない。
+
+公開: https://1chigomilk.github.io/KineticKickSite/
