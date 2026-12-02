@@ -1,11 +1,11 @@
-# KineticKickSite — V26.12.03.0719
+# KineticKickSite — V26.12.03.0725
 
 原神「星々の幻境」の Kinetic Kick を紹介する非公式サイト。
 
 ## 現行仕様
 - index.html：ゲーム概要、7種類の役職、遊び方、アジアサーバーの対戦・練習コード、関連サイト、非公式表記。
 - assets/site.css：白黒・グレーを基調とし、余白、タイポグラフィ、罫線によるレスポンシブなレイアウト。色のある画像は指定されたゲーム内ステージ紹介画像1点のみ。
-- assets/site.js：幻境コードのコピー。非対応時は選択して手動コピーを案内。JavaScript無効でもコードを閲覧可能。
+- assets/site.js：幻境コードのコピーと役職解説の一括開閉・ハッシュリンク展開。JavaScript無効でもコードの閲覧と役職ごとのネイティブ開閉が可能。
 - assets/icon.svg：ブラウザータブ用の白黒文字アイコン。
 - sitemap.xml：公開URL。
 
@@ -16,6 +16,7 @@
   - https://github.com/Doncha6010/kinetic-kick-sim/blob/2a9a87e1cc09db7142d0c5ce62e0697e003460e2/docs/GAME_SPEC.md
   - https://github.com/Doncha6010/kinetic-kick-sim/blob/2a9a87e1cc09db7142d0c5ce62e0697e003460e2/docs/FIELD_RESEARCH.md
   - https://github.com/Doncha6010/kinetic-kick-sim/blob/2a9a87e1cc09db7142d0c5ce62e0697e003460e2/docs/GK_GROWTH.md
+- V26.12.03.0725：サイト全体のHTML・CSSを再構成。トップはタイトルと承認済み紹介画像の左右構成、基本情報は4項目の一覧、試合ルール・役職・遊び方・幻境コード・関連サイトの順序を明確化。役職名・特徴・CTを常時表示し、MF/FW/GK・コンボ・注意点を詳細開閉に分離。情報源は同じシミュレーターv26.3.1の固定コミット（2a9a87e1cc09db7142d0c5ce62e0697e003460e2）。風法器FWの暫定性・剣士FWの推定を維持。CSSの全色は白黒・グレー。承認済み画像と外部URLは変更せず、生成イラスト・追加画像・未確認の数値評価を導入しない。ネイティブdetailsを使用し、一括開閉と深いリンクはJSで補助。既存コードコピーのフォールバック保持。
 - 使用AI：ChatGPT（GPT-6.2）。
 
 ## 運用・引継ぎ
