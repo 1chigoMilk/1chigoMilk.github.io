@@ -2,3 +2,4 @@ User-agent: *
 Disallow:
 
 Sitemap: https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/sitemap.xml
+Sitemap: https://1chigomilk.github.io/TeaPartyDiscordServer/sitemap.xml
