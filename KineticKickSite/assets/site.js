@@ -3,19 +3,32 @@
 const status = document.getElementById("copy-status");
 for (const button of document.querySelectorAll("button[data-copy]")) {
   const field = document.getElementById(button.dataset.copy);
-  if (!(field instanceof HTMLInputElement) || !status) continue;
+  if (!field || !status) continue;
+  const getCode = () => field instanceof HTMLInputElement ? field.value : field.textContent.trim();
+  const selectCode = () => {
+    field.focus();
+    if (field instanceof HTMLInputElement) {
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+    } else {
+      const selection = window.getSelection();
+      if (!selection) return;
+      const range = document.createRange();
+      range.selectNodeContents(field);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+  };
   button.hidden = false;
   button.addEventListener("click", async () => {
     button.disabled = true;
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(field.value);
-      status.textContent = "幻境コード " + field.value + " をコピーしました。";
+      await navigator.clipboard.writeText(getCode());
+      status.textContent = (status.dataset.copied || "コピーしました：") + getCode();
     } catch {
-      field.focus();
-      field.select();
-      field.setSelectionRange(0, field.value.length);
-      status.textContent = "コードを選択しました。端末のコピー操作でコピーしてください。";
+      selectCode();
+      status.textContent = status.dataset.fallback || "コードを選択してコピーしてください。";
     } finally {
       button.disabled = false;
     }

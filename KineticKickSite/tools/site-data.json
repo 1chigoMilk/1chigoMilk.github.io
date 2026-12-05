@@ -1,0 +1,1578 @@
+{
+  "verifiedDate": "2026-12-06",
+  "base": "https://1chigomilk.github.io/KineticKickSite/",
+  "regions": [
+    {
+      "region": "Asia",
+      "key": "asia",
+      "match": "4440976634",
+      "train": "13030911226"
+    },
+    {
+      "region": "America",
+      "key": "na",
+      "match": "7604616273",
+      "train": "16194550865"
+    },
+    {
+      "region": "Europe",
+      "key": "eu",
+      "match": "7701044802",
+      "train": null
+    },
+    {
+      "region": "TW / HK / MO",
+      "key": "sar",
+      "match": null,
+      "train": null
+    }
+  ],
+  "ct": [
+    [
+      "11 / 9",
+      "8.5",
+      "35"
+    ],
+    [
+      "5",
+      "8",
+      "35"
+    ],
+    [
+      "11",
+      "7",
+      "35"
+    ],
+    [
+      "8.5",
+      "10",
+      "30"
+    ],
+    [
+      "8",
+      "6.5",
+      "30"
+    ],
+    [
+      "9",
+      "6.5",
+      "30"
+    ],
+    [
+      "8",
+      "10",
+      "40"
+    ]
+  ],
+  "classes": [
+    "bow",
+    "claymore",
+    "electro",
+    "wind",
+    "fist",
+    "sword",
+    "water"
+  ],
+  "locales": {
+    "ja": {
+      "labels": [
+        "日本語",
+        "非公式攻略サイト",
+        "ゲーム概要",
+        "役職・スキルCT",
+        "攻略・練習",
+        "地域別GUID・ルール",
+        "言語",
+        "サーバー",
+        "対戦",
+        "練習",
+        "未確認",
+        "コピー",
+        "コピーしました：",
+        "コピーできない場合はコードを選択してコピーしてください。",
+        "ステージ情報",
+        "本文へ移動",
+        "参照資料",
+        "役職",
+        "スキル1",
+        "スキル2",
+        "爆発",
+        "代表コンボ",
+        "ポジション",
+        "試合ルール",
+        "関連サイト",
+        "秒",
+        "日本語の詳細解説",
+        "対応言語"
+      ],
+      "intro": "原神「星々の幻境」のプレイヤー制作対戦ステージ。ボールの重力・摩擦・反発と役職ごとのスキルを利用してゴールを狙うチームゲームです。",
+      "rules": "2・4・6・8人。8点先取で勝利。相手ゴール奥の得点線への到達が得点となり、壁への接触だけでは得点しません。オウンゴールは相手に1点。",
+      "cooldown": "通常攻撃CTは1.5秒、命中で爆発CTを1.5秒短縮。各役職には2種類のスキルと爆発があります。",
+      "guidNote": "GUIDはサーバーごとに異なります。非公式データベースで2026年12月6日に確認したコードを掲載しています。未確認は未公開という意味ではありません。ゲーム内で最新の公開状況をご確認ください。",
+      "search": "原神で該当サーバーの「星々の幻境」を開き、対戦または練習のGUIDでステージを検索してください。",
+      "roleNote": "役職・技名の翻訳は説明用で、ゲーム内の公式表記とは異なる場合があります。CTと戦術はプレイヤーの資料に基づくため、ゲームの更新によって変わる場合があります。",
+      "positions": [
+        "GK：ゴールを守り、次の攻撃に備えて安全に返球する。",
+        "MF：中盤で攻守を切り替え、味方に球を供給する。",
+        "FW：パスや浮き球から得点を狙い、必要に応じて守備へ戻る。"
+      ],
+      "practice": [
+        "まず静止球への通常攻撃、次に動く球と壁反射、最後に浮き球とスキルを練習する。",
+        "技を使い切らず次の攻撃に備える。味方が次に触れる位置と敵の位置を確認する。",
+        "試合後は失点や得点機会を振り返り、位置・技のタイミング・連携を一つずつ改善する。"
+      ],
+      "disclaimer": "本サイトはプレイヤーによる非公式サイトです。HoYoverse・原神運営・幻境制作者とは提携していません。各地域のゲーム仕様・公開状況はゲーム内で確認してください。",
+      "roles": [
+        [
+          "弓",
+          "矢（溜め／非チャージ）",
+          "投擲",
+          "爆発",
+          "遠距離から球に介入し、味方の攻撃を継続。照準とCT管理が重要。"
+        ],
+        [
+          "大剣",
+          "溜め斬り",
+          "止め",
+          "爆発",
+          "短いCTと溜め段階の使い分けで地上球を処理する。"
+        ],
+        [
+          "雷",
+          "クナイ",
+          "瞬間移動（止め）",
+          "爆発",
+          "クナイとワープで味方の攻撃に追従。使用後の位置に注意。"
+        ],
+        [
+          "風法器",
+          "押し出し",
+          "止め",
+          "爆発",
+          "浮き球と押し出し、台風で展開を支援する。"
+        ],
+        [
+          "拳",
+          "アッパー",
+          "ダッシュ",
+          "爆発",
+          "自力で球を浮かせて攻撃を組み立てる。背後への爆発判定に注意。"
+        ],
+        [
+          "剣士",
+          "アッパー",
+          "ダッシュ切り（突き）",
+          "爆発",
+          "浮き球と遠距離の斬撃で連携に介入する。"
+        ],
+        [
+          "水法器",
+          "引き寄せ",
+          "設置",
+          "爆発",
+          "引き寄せと罠で守備の判断を難しくする。"
+        ]
+      ]
+    },
+    "en": {
+      "labels": [
+        "English",
+        "Unofficial fan guide",
+        "Overview",
+        "Classes & cooldowns",
+        "Strategy & training",
+        "Regional GUIDs & rules",
+        "Language",
+        "Server",
+        "Match",
+        "Training",
+        "Not verified",
+        "Copy",
+        "Copied: ",
+        "If copying fails, select and copy the code manually.",
+        "Stage details",
+        "Skip to content",
+        "Sources",
+        "Class",
+        "Skill 1",
+        "Skill 2",
+        "Ultimate",
+        "Example combo",
+        "Positions",
+        "Match rules",
+        "Related sites",
+        "s",
+        "Detailed Japanese guide",
+        "Languages"
+      ],
+      "intro": "Kinetic Kick is a player-created competitive ball game in Genshin Impact's Miliastra Wonderland. Use gravity, friction, rebounds and unique class skills to move the ball into the opponent's goal.",
+      "rules": "2, 4, 6 or 8 players. The first team to score eight wins. A goal requires the ball to reach the scoring line at the back of the opponent's goal; touching the side wall is not enough. An own goal awards the opposing team one point.",
+      "cooldown": "The normal attack cooldown is 1.5 seconds. A normal attack that hits the ball reduces the ultimate cooldown by 1.5 seconds. Each class has two skills and an ultimate.",
+      "guidNote": "GUIDs differ by server. These codes were checked against an unofficial database on December 6, 2026. Not verified does not mean unavailable. Check the current publication status in the game.",
+      "search": "Open Miliastra Wonderland on the matching Genshin Impact server and search by the match or training stage GUID.",
+      "roleNote": "Class and skill names are descriptive translations, not guaranteed to match in-game labels. Cooldowns and tactics come from player research and may change with updates.",
+      "positions": [
+        "GK: defend the goal and direct clearances away from immediate counterattacks.",
+        "MF: link defense and attack, recover the ball and supply teammates.",
+        "FW: convert passes and aerial balls into scoring chances, and fall back when needed."
+      ],
+      "practice": [
+        "Start with normal attacks on a stationary ball, then moving balls and wall rebounds, and finally aerial balls and skills.",
+        "Keep skills available for the next play. Watch opponents, teammates and where the ball will be after your hit.",
+        "Review a match by identifying one improvement in positioning, skill timing or cooperation rather than judging only the score."
+      ],
+      "disclaimer": "This independent fan site is not affiliated with HoYoverse, Genshin Impact or the stage creator. Confirm regional gameplay and availability in the game.",
+      "roles": [
+        [
+          "Bow",
+          "Arrow (charged / uncharged)",
+          "Throw",
+          "Ultimate",
+          "Intervene from range and sustain attacks; aiming and cooldown management matter."
+        ],
+        [
+          "Claymore",
+          "Charged slash",
+          "Stop",
+          "Ultimate",
+          "Use short cooldowns and charge levels to handle ground balls."
+        ],
+        [
+          "Electro",
+          "Kunai",
+          "Teleport (stop)",
+          "Ultimate",
+          "Follow up teammates with kunai and teleportation; plan your position afterward."
+        ],
+        [
+          "Anemo catalyst",
+          "Push",
+          "Stop",
+          "Ultimate",
+          "Support plays with lifted balls, pushes and a whirlwind."
+        ],
+        [
+          "Fists",
+          "Uppercut",
+          "Dash",
+          "Ultimate",
+          "Lift the ball and build attacks independently; beware of the ultimate's rear hit area."
+        ],
+        [
+          "Sword",
+          "Uppercut",
+          "Dash slash (thrust)",
+          "Ultimate",
+          "Intercept aerial balls and combine with ranged slashes."
+        ],
+        [
+          "Hydro catalyst",
+          "Pull",
+          "Place trap",
+          "Ultimate",
+          "Use pulls and traps to complicate defensive decisions."
+        ]
+      ]
+    },
+    "zh-Hans": {
+      "labels": [
+        "简体中文",
+        "非官方攻略站",
+        "游戏介绍",
+        "职业与技能冷却",
+        "攻略与训练",
+        "各区服GUID与规则",
+        "语言",
+        "服务器",
+        "对战",
+        "训练",
+        "尚未确认",
+        "复制",
+        "已复制：",
+        "若无法自动复制，请手动选择并复制代码。",
+        "关卡信息",
+        "跳至正文",
+        "参考资料",
+        "职业",
+        "技能一",
+        "技能二",
+        "终极技能",
+        "连招示例",
+        "场上位置",
+        "比赛规则",
+        "相关网站",
+        "秒",
+        "日文详细攻略",
+        "语言"
+      ],
+      "intro": "Kinetic Kick（动能球）是《原神》千星奇域中的玩家创作竞技球类关卡。利用球的重力、摩擦、反弹和各职业技能，将球送入对方球门。",
+      "rules": "支持2、4、6或8人。先得8分的一方获胜。球到达对方球门深处的得分线才算进球，仅触碰侧墙不算。乌龙球给对手加1分。",
+      "cooldown": "普通攻击冷却为1.5秒，命中球可使终极技能冷却缩短1.5秒。每个职业拥有两个技能及一个终极技能。",
+      "guidNote": "GUID因服务器而异。以下代码于2026年12月6日通过非官方数据库确认。尚未确认不等于未发布，请在游戏内查看最新状态。",
+      "search": "进入对应区服的《原神》千星奇域，输入对战或训练关卡GUID进行搜索。",
+      "roleNote": "职业和技能名称为说明性翻译，可能与游戏内名称不同。冷却时间与战术依据玩家研究，可能随版本更新而变化。",
+      "positions": [
+        "GK：守门并将球解围到安全位置，为下一次防守做准备。",
+        "MF：在中场衔接攻防，为队友供球。",
+        "FW：利用传球和高球创造得分机会，必要时回防。"
+      ],
+      "practice": [
+        "先练习对静止球的普攻，再练习移动球与墙面反弹，最后练习高球与技能。",
+        "不要一次用完所有技能；观察敌我位置及击球后的落点。",
+        "复盘时分别考虑站位、技能时机与团队配合，每次集中改进一个问题。"
+      ],
+      "disclaimer": "本站为玩家制作的非官方网站，与HoYoverse、《原神》运营及关卡作者无合作关系。请在游戏内确认各区服规则与发布状态。",
+      "roles": [
+        [
+          "弓",
+          "箭（蓄力／非蓄力）",
+          "投掷",
+          "终极技能",
+          "远程干预球并延续进攻，注意瞄准和冷却管理。"
+        ],
+        [
+          "大剑",
+          "蓄力斩",
+          "停球",
+          "终极技能",
+          "利用短冷却与不同蓄力阶段处理地面球。"
+        ],
+        [
+          "雷",
+          "苦无",
+          "瞬移（停球）",
+          "终极技能",
+          "以苦无与瞬移跟进队友，注意使用后的站位。"
+        ],
+        [
+          "风法器",
+          "推球",
+          "停球",
+          "终极技能",
+          "利用高球、推球及旋风协助进攻。"
+        ],
+        [
+          "拳",
+          "上勾拳",
+          "冲刺",
+          "终极技能",
+          "自行挑球并组织进攻，注意终极技能的身后判定。"
+        ],
+        [
+          "剑士",
+          "上挑",
+          "冲刺斩（突刺）",
+          "终极技能",
+          "干预高球并以远程斩击参与连招。"
+        ],
+        [
+          "水法器",
+          "牵引",
+          "布置陷阱",
+          "终极技能",
+          "利用牵引和陷阱增加对手防守判断的难度。"
+        ]
+      ]
+    },
+    "zh-Hant": {
+      "labels": [
+        "繁體中文",
+        "非官方攻略站",
+        "遊戲介紹",
+        "職業與技能冷卻",
+        "攻略與訓練",
+        "各伺服器GUID與規則",
+        "語言",
+        "伺服器",
+        "對戰",
+        "訓練",
+        "尚未確認",
+        "複製",
+        "已複製：",
+        "若無法自動複製，請手動選取並複製代碼。",
+        "關卡資訊",
+        "跳至正文",
+        "參考資料",
+        "職業",
+        "技能一",
+        "技能二",
+        "終極技能",
+        "連招範例",
+        "場上位置",
+        "比賽規則",
+        "相關網站",
+        "秒",
+        "日文詳細攻略",
+        "語言"
+      ],
+      "intro": "Kinetic Kick（動能球）是《原神》千星奇域中的玩家創作競技球類關卡。利用球的重力、摩擦、反彈和各職業技能，將球送入對方球門。",
+      "rules": "支援2、4、6或8人。先得8分的一方獲勝。球到達對方球門深處的得分線才算進球，僅碰到側牆不算。烏龍球讓對手加1分。",
+      "cooldown": "普通攻擊冷卻為1.5秒，命中球可使終極技能冷卻縮短1.5秒。每個職業有兩種技能及一種終極技能。",
+      "guidNote": "GUID因伺服器而異。以下代碼於2026年12月6日透過非官方資料庫確認。尚未確認不代表未發布，請在遊戲內確認最新狀態。",
+      "search": "進入對應伺服器的《原神》千星奇域，輸入對戰或訓練關卡GUID進行搜尋。",
+      "roleNote": "職業與技能名稱為說明性翻譯，可能與遊戲內名稱不同。冷卻時間與戰術來自玩家研究，可能隨版本更新而改變。",
+      "positions": [
+        "GK：守住球門並將球解圍至安全位置，準備下一次防守。",
+        "MF：在中場銜接攻守，為隊友供球。",
+        "FW：利用傳球與高球創造得分機會，必要時回防。"
+      ],
+      "practice": [
+        "先練習靜止球的普通攻擊，再練習移動球與牆壁反彈，最後練習高球與技能。",
+        "別一次用完所有技能；觀察敵我位置及擊球後的落點。",
+        "賽後回顧站位、技能時機和團隊配合，每次集中改善一個問題。"
+      ],
+      "disclaimer": "本站為玩家製作的非官方網站，與HoYoverse、《原神》營運及關卡作者無合作關係。請在遊戲內確認各伺服器規則與發布狀態。",
+      "roles": [
+        [
+          "弓",
+          "箭（蓄力／非蓄力）",
+          "投擲",
+          "終極技能",
+          "遠距離干預球並延續進攻，注意瞄準和冷卻管理。"
+        ],
+        [
+          "大劍",
+          "蓄力斬",
+          "停球",
+          "終極技能",
+          "利用短冷卻和不同蓄力階段處理地面球。"
+        ],
+        [
+          "雷",
+          "苦無",
+          "瞬移（停球）",
+          "終極技能",
+          "以苦無與瞬移跟進隊友，注意使用後的站位。"
+        ],
+        [
+          "風法器",
+          "推球",
+          "停球",
+          "終極技能",
+          "利用高球、推球與旋風協助進攻。"
+        ],
+        [
+          "拳",
+          "上勾拳",
+          "衝刺",
+          "終極技能",
+          "自行挑球並組織進攻，注意終極技能的身後判定。"
+        ],
+        [
+          "劍士",
+          "上挑",
+          "衝刺斬（突刺）",
+          "終極技能",
+          "干預高球並以遠距離斬擊參與連招。"
+        ],
+        [
+          "水法器",
+          "牽引",
+          "布置陷阱",
+          "終極技能",
+          "利用牽引與陷阱增加對手防守判斷的難度。"
+        ]
+      ]
+    },
+    "ko": {
+      "labels": [
+        "한국어",
+        "비공식 공략 사이트",
+        "게임 소개",
+        "직업 및 재사용 대기시간",
+        "공략 및 연습",
+        "서버별 GUID 및 규칙",
+        "언어",
+        "서버",
+        "대전",
+        "연습",
+        "미확인",
+        "복사",
+        "복사됨: ",
+        "자동 복사가 되지 않으면 코드를 직접 선택해 복사하세요.",
+        "스테이지 정보",
+        "본문으로 이동",
+        "참고 자료",
+        "직업",
+        "스킬 1",
+        "스킬 2",
+        "궁극기",
+        "콤보 예시",
+        "포지션",
+        "경기 규칙",
+        "관련 사이트",
+        "초",
+        "일본어 상세 공략",
+        "언어"
+      ],
+      "intro": "Kinetic Kick은 원신의 별바다 세계에서 플레이어가 제작한 대전형 공 게임입니다. 공의 중력, 마찰, 반동과 직업별 스킬을 이용해 상대 골대를 노립니다.",
+      "rules": "2명, 4명, 6명, 8명 플레이. 먼저 8점을 얻는 팀이 승리합니다. 공이 상대 골대 안쪽 득점선에 도달해야 하며 측면 벽에 닿는 것만으로는 득점하지 않습니다. 자책골은 상대 팀의 1점입니다.",
+      "cooldown": "일반 공격의 재사용 대기시간은 1.5초이며 공에 명중하면 궁극기 대기시간이 1.5초 감소합니다. 각 직업에는 스킬 2개와 궁극기 1개가 있습니다.",
+      "guidNote": "GUID는 서버마다 다릅니다. 2026년 12월 6일 비공식 데이터베이스에서 확인한 코드입니다. 미확인은 미공개를 의미하지 않으며 게임에서 최신 공개 상태를 확인하세요.",
+      "search": "해당 서버의 원신 별바다 세계를 열고 대전 또는 연습 스테이지의 GUID를 입력해 검색하세요.",
+      "roleNote": "직업과 스킬 명칭은 설명을 위한 번역이며 게임 내 표기와 다를 수 있습니다. 재사용 대기시간과 전술은 플레이어 연구에 기반하며 업데이트에 따라 변경될 수 있습니다.",
+      "positions": [
+        "GK: 골대를 지키고 상대가 즉시 재공격하기 어려운 곳으로 공을 보낸다.",
+        "MF: 중원에서 공수 전환과 동료에게 공을 연결한다.",
+        "FW: 패스와 공중볼로 득점을 노리고 필요할 때 수비로 돌아간다."
+      ],
+      "practice": [
+        "정지한 공에 일반 공격을 연습한 뒤 움직이는 공과 벽 반사, 마지막으로 공중볼과 스킬을 연습하세요.",
+        "스킬을 한꺼번에 쓰지 말고 다음 플레이를 준비하세요. 적과 아군의 위치, 공의 다음 위치를 확인하세요.",
+        "경기 후 위치 선정, 스킬 사용 시점, 팀 연계 중 한 가지를 골라 개선하세요."
+      ],
+      "disclaimer": "본 사이트는 플레이어가 만든 비공식 사이트이며 HoYoverse, 원신 운영진 및 스테이지 제작자와 제휴하지 않습니다. 서버별 규칙과 공개 상태는 게임에서 확인하세요.",
+      "roles": [
+        [
+          "활",
+          "화살 (차지 / 비차지)",
+          "투척",
+          "궁극기",
+          "멀리서 공에 개입하고 공격을 이어가며 조준과 대기시간 관리가 중요하다."
+        ],
+        [
+          "양손검",
+          "차지 베기",
+          "정지",
+          "궁극기",
+          "짧은 대기시간과 차지 단계로 지상볼을 처리한다."
+        ],
+        [
+          "번개",
+          "쿠나이",
+          "순간 이동 (정지)",
+          "궁극기",
+          "쿠나이와 순간 이동으로 연계하고 사용 후 위치에 주의한다."
+        ],
+        [
+          "바람 법구",
+          "밀어내기",
+          "정지",
+          "궁극기",
+          "공중볼, 밀어내기, 회오리로 공격 전개를 지원한다."
+        ],
+        [
+          "주먹",
+          "어퍼컷",
+          "대시",
+          "궁극기",
+          "공을 직접 띄워 공격을 만들고 궁극기의 후방 판정에 주의한다."
+        ],
+        [
+          "검사",
+          "어퍼컷",
+          "대시 베기 (찌르기)",
+          "궁극기",
+          "공중볼과 원거리 베기로 연계에 개입한다."
+        ],
+        [
+          "물 법구",
+          "끌어당기기",
+          "함정 설치",
+          "궁극기",
+          "끌어당기기와 함정으로 상대의 수비 판단을 어렵게 한다."
+        ]
+      ]
+    },
+    "es": {
+      "labels": [
+        "Español",
+        "Guía no oficial",
+        "Introducción",
+        "Clases y tiempos de recarga",
+        "Estrategia y entrenamiento",
+        "GUID por servidor y reglas",
+        "Idioma",
+        "Servidor",
+        "Partida",
+        "Entrenamiento",
+        "Sin verificar",
+        "Copiar",
+        "Copiado: ",
+        "Si falla la copia, selecciona y copia el código manualmente.",
+        "Información del nivel",
+        "Ir al contenido",
+        "Fuentes",
+        "Clase",
+        "Habilidad 1",
+        "Habilidad 2",
+        "Definitiva",
+        "Combo de ejemplo",
+        "Posiciones",
+        "Reglas de partida",
+        "Sitios relacionados",
+        "s",
+        "Guía japonesa detallada",
+        "Idiomas"
+      ],
+      "intro": "Kinetic Kick es un juego de pelota competitivo creado por jugadores en Edén Miliastra de Genshin Impact. Usa la gravedad, la fricción, los rebotes y las habilidades de cada clase para marcar en la portería rival.",
+      "rules": "Para 2, 4, 6 u 8 jugadores. Gana el primer equipo que llegue a ocho puntos. El balón debe alcanzar la línea de gol del fondo de la portería rival; tocar la pared lateral no basta. Un autogol da un punto al rival.",
+      "cooldown": "El ataque normal tiene una recarga de 1,5 segundos. Si golpea el balón, reduce la recarga de la definitiva en 1,5 segundos. Cada clase tiene dos habilidades y una definitiva.",
+      "guidNote": "Los GUID varían según el servidor. Códigos contrastados con una base de datos no oficial el 6 de diciembre de 2026. Sin verificar no significa que no esté publicado; comprueba el estado en el juego.",
+      "search": "Abre Edén Miliastra en el servidor correspondiente de Genshin Impact y busca el nivel de partida o entrenamiento mediante su GUID.",
+      "roleNote": "Los nombres de clases y habilidades son traducciones descriptivas y pueden diferir de los del juego. Los tiempos de recarga y las tácticas provienen de estudios de jugadores y pueden cambiar con las actualizaciones.",
+      "positions": [
+        "GK: protege la portería y despeja hacia una zona segura.",
+        "MF: conecta defensa y ataque y abastece de balones a los compañeros.",
+        "FW: aprovecha los pases y balones aéreos para marcar y retrocede cuando sea necesario."
+      ],
+      "practice": [
+        "Practica primero el ataque normal con el balón quieto, después con balones en movimiento y rebotes, y por último con balones aéreos y habilidades.",
+        "Reserva habilidades para la siguiente jugada y observa a rivales, compañeros y la trayectoria del balón.",
+        "Después de cada partido, elige una mejora concreta de posición, sincronización o cooperación."
+      ],
+      "disclaimer": "Sitio independiente de aficionados, sin afiliación con HoYoverse, Genshin Impact ni el creador del nivel. Confirma las reglas regionales y la disponibilidad en el juego.",
+      "roles": [
+        [
+          "Arco",
+          "Flecha (cargada / sin cargar)",
+          "Lanzamiento",
+          "Definitiva",
+          "Interviene desde lejos y mantiene el ataque; importa gestionar puntería y recargas."
+        ],
+        [
+          "Mandoble",
+          "Tajo cargado",
+          "Detención",
+          "Definitiva",
+          "Usa recargas cortas y niveles de carga para controlar balones rasos."
+        ],
+        [
+          "Electro",
+          "Kunái",
+          "Teletransporte (detención)",
+          "Definitiva",
+          "Combina kunái y teletransporte con aliados; cuida la posición posterior."
+        ],
+        [
+          "Catalizador Anemo",
+          "Empuje",
+          "Detención",
+          "Definitiva",
+          "Apoya el ataque con balones elevados, empujes y un torbellino."
+        ],
+        [
+          "Puños",
+          "Gancho ascendente",
+          "Impulso",
+          "Definitiva",
+          "Eleva el balón y crea ataques; cuidado con el alcance trasero de la definitiva."
+        ],
+        [
+          "Espadachín",
+          "Corte ascendente",
+          "Tajo en carrera (estocada)",
+          "Definitiva",
+          "Interviene en balones aéreos y combina tajos a distancia."
+        ],
+        [
+          "Catalizador Hydro",
+          "Atracción",
+          "Colocar trampa",
+          "Definitiva",
+          "Dificulta las decisiones defensivas con atracciones y trampas."
+        ]
+      ]
+    },
+    "fr": {
+      "labels": [
+        "Français",
+        "Guide non officiel",
+        "Présentation",
+        "Classes et temps de recharge",
+        "Stratégie et entraînement",
+        "GUID par serveur et règles",
+        "Langue",
+        "Serveur",
+        "Match",
+        "Entraînement",
+        "Non vérifié",
+        "Copier",
+        "Copié : ",
+        "Si la copie échoue, sélectionnez et copiez le code manuellement.",
+        "Détails du niveau",
+        "Aller au contenu",
+        "Sources",
+        "Classe",
+        "Compétence 1",
+        "Compétence 2",
+        "Ultime",
+        "Exemple de combo",
+        "Postes",
+        "Règles du match",
+        "Sites associés",
+        "s",
+        "Guide japonais détaillé",
+        "Langues"
+      ],
+      "intro": "Kinetic Kick est un jeu de ballon compétitif créé par des joueurs dans Paradisia milliastral de Genshin Impact. Exploitez la gravité, la friction, les rebonds et les compétences de classe pour marquer dans le but adverse.",
+      "rules": "Pour 2, 4, 6 ou 8 joueurs. La première équipe à huit points gagne. Le ballon doit atteindre la ligne de but au fond de la cage adverse ; toucher le mur latéral ne suffit pas. Un but contre son camp donne un point à l'adversaire.",
+      "cooldown": "Le temps de recharge de l'attaque normale est de 1,5 seconde. Toucher le ballon avec cette attaque réduit de 1,5 seconde la recharge de l'ultime. Chaque classe possède deux compétences et un ultime.",
+      "guidNote": "Les GUID varient selon le serveur. Ces codes ont été vérifiés dans une base de données non officielle le 6 décembre 2026. Non vérifié ne signifie pas indisponible ; vérifiez dans le jeu.",
+      "search": "Ouvrez Paradisia milliastral sur le serveur Genshin Impact correspondant et recherchez le niveau de match ou d'entraînement par son GUID.",
+      "roleNote": "Les noms de classes et de compétences sont des traductions descriptives, qui peuvent différer des libellés en jeu. Les recharges et tactiques proviennent de recherches de joueurs et peuvent changer lors des mises à jour.",
+      "positions": [
+        "GK : protège le but et dégage vers une zone sûre.",
+        "MF : assure la transition entre défense et attaque et transmet le ballon aux alliés.",
+        "FW : exploite les passes et les ballons aériens pour marquer, puis revient défendre si nécessaire."
+      ],
+      "practice": [
+        "Entraînez-vous aux attaques normales sur un ballon immobile, puis aux ballons en mouvement et aux rebonds, avant de travailler les ballons aériens et les compétences.",
+        "Gardez des compétences pour l'action suivante ; observez adversaires, alliés et trajectoire du ballon.",
+        "Après le match, choisissez un point à améliorer : placement, timing des compétences ou coopération."
+      ],
+      "disclaimer": "Site indépendant de fans, sans affiliation avec HoYoverse, Genshin Impact ni le créateur du niveau. Vérifiez les règles régionales et la disponibilité en jeu.",
+      "roles": [
+        [
+          "Arc",
+          "Flèche (chargée / non chargée)",
+          "Lancer",
+          "Ultime",
+          "Intervient à distance et prolonge l'attaque ; la visée et les recharges sont essentielles."
+        ],
+        [
+          "Épée à deux mains",
+          "Entaille chargée",
+          "Arrêt",
+          "Ultime",
+          "Gère les ballons au sol grâce aux recharges courtes et aux niveaux de charge."
+        ],
+        [
+          "Électro",
+          "Kunaï",
+          "Téléportation (arrêt)",
+          "Ultime",
+          "Combine kunaï et téléportation avec les alliés ; surveille le placement après l'action."
+        ],
+        [
+          "Catalyseur Anémo",
+          "Poussée",
+          "Arrêt",
+          "Ultime",
+          "Soutient les actions avec des ballons levés, des poussées et un tourbillon."
+        ],
+        [
+          "Poings",
+          "Uppercut",
+          "Ruée",
+          "Ultime",
+          "Soulève le ballon et crée ses attaques ; attention à la zone arrière de l'ultime."
+        ],
+        [
+          "Épéiste",
+          "Coup ascendant",
+          "Entaille en ruée (estoc)",
+          "Ultime",
+          "Intervient sur les ballons aériens et enchaîne des entailles à distance."
+        ],
+        [
+          "Catalyseur Hydro",
+          "Attraction",
+          "Pose de piège",
+          "Ultime",
+          "Complique les décisions défensives avec des attractions et des pièges."
+        ]
+      ]
+    },
+    "de": {
+      "labels": [
+        "Deutsch",
+        "Inoffizieller Fan-Guide",
+        "Übersicht",
+        "Klassen und Abklingzeiten",
+        "Strategie und Training",
+        "GUIDs nach Server und Regeln",
+        "Sprache",
+        "Server",
+        "Wettkampf",
+        "Training",
+        "Nicht verifiziert",
+        "Kopieren",
+        "Kopiert: ",
+        "Falls das Kopieren fehlschlägt, markiere und kopiere den Code manuell.",
+        "Level-Informationen",
+        "Zum Inhalt",
+        "Quellen",
+        "Klasse",
+        "Fähigkeit 1",
+        "Fähigkeit 2",
+        "Spezialfähigkeit",
+        "Beispielkombination",
+        "Positionen",
+        "Spielregeln",
+        "Weitere Seiten",
+        "s",
+        "Ausführlicher japanischer Guide",
+        "Sprachen"
+      ],
+      "intro": "Kinetic Kick ist ein von Spielern erstelltes Wettkampf-Ballspiel in Miliastra Wonderland von Genshin Impact. Nutze Schwerkraft, Reibung, Abpraller und Klassenfähigkeiten, um das gegnerische Tor zu treffen.",
+      "rules": "Für 2, 4, 6 oder 8 Spieler. Das erste Team mit acht Punkten gewinnt. Der Ball muss die Torlinie am hinteren Ende des gegnerischen Tors erreichen; eine Berührung der Seitenwand reicht nicht aus. Ein Eigentor gibt dem Gegner einen Punkt.",
+      "cooldown": "Der Standardangriff hat 1,5 Sekunden Abklingzeit. Ein Treffer am Ball verkürzt die Abklingzeit der Spezialfähigkeit um 1,5 Sekunden. Jede Klasse hat zwei Fähigkeiten und eine Spezialfähigkeit.",
+      "guidNote": "GUIDs unterscheiden sich je nach Server. Die Codes wurden am 6. Dezember 2026 anhand einer inoffiziellen Datenbank geprüft. Nicht verifiziert bedeutet nicht unveröffentlicht; prüfe den Status im Spiel.",
+      "search": "Öffne Miliastra Wonderland auf dem passenden Genshin-Impact-Server und suche das Wettkampf- oder Trainingslevel über seine GUID.",
+      "roleNote": "Klassen- und Fähigkeitsnamen sind beschreibende Übersetzungen und können von den Bezeichnungen im Spiel abweichen. Abklingzeiten und Taktiken beruhen auf Spielerforschung und können sich mit Updates ändern.",
+      "positions": [
+        "GK: schützt das Tor und klärt den Ball in einen sicheren Bereich.",
+        "MF: verbindet Abwehr und Angriff und versorgt Mitspieler mit Pässen.",
+        "FW: nutzt Pässe und hohe Bälle für Tore und hilft bei Bedarf in der Abwehr."
+      ],
+      "practice": [
+        "Übe zuerst Standardangriffe auf ruhende Bälle, danach bewegte Bälle und Wandabpraller, schließlich hohe Bälle und Fähigkeiten.",
+        "Halte Fähigkeiten für die nächste Aktion bereit. Beobachte Gegner, Mitspieler und die Flugbahn des Balls.",
+        "Wähle nach jedem Spiel einen konkreten Verbesserungsbereich: Positionierung, Timing oder Zusammenspiel."
+      ],
+      "disclaimer": "Diese unabhängige Fan-Seite steht in keiner Verbindung zu HoYoverse, Genshin Impact oder dem Level-Ersteller. Prüfe regionale Regeln und Verfügbarkeit im Spiel.",
+      "roles": [
+        [
+          "Bogen",
+          "Pfeil (aufgeladen / nicht aufgeladen)",
+          "Wurf",
+          "Spezialfähigkeit",
+          "Greift aus der Ferne ein und hält Angriffe aufrecht; Zielgenauigkeit und Abklingzeit sind wichtig."
+        ],
+        [
+          "Zweihänder",
+          "Aufgeladener Hieb",
+          "Stopp",
+          "Spezialfähigkeit",
+          "Kontrolliert flache Bälle mit kurzen Abklingzeiten und Ladestufen."
+        ],
+        [
+          "Elektro",
+          "Kunai",
+          "Teleportation (Stopp)",
+          "Spezialfähigkeit",
+          "Unterstützt Mitspieler mit Kunai und Teleportation; achte auf die Position danach."
+        ],
+        [
+          "Anemo-Katalysator",
+          "Stoß",
+          "Stopp",
+          "Spezialfähigkeit",
+          "Unterstützt Angriffe mit hohen Bällen, Stößen und einem Wirbelsturm."
+        ],
+        [
+          "Fäuste",
+          "Aufwärtshaken",
+          "Sprint",
+          "Spezialfähigkeit",
+          "Hebt den Ball an und baut Angriffe auf; beachte den Trefferbereich hinter dir."
+        ],
+        [
+          "Schwertkämpfer",
+          "Aufwärtshieb",
+          "Sprint-Hieb (Stoß)",
+          "Spezialfähigkeit",
+          "Greift bei hohen Bällen ein und kombiniert Distanzhiebe."
+        ],
+        [
+          "Hydro-Katalysator",
+          "Heranziehen",
+          "Falle platzieren",
+          "Spezialfähigkeit",
+          "Erschwert die Abwehr mit Heranziehen und Fallen."
+        ]
+      ]
+    },
+    "it": {
+      "labels": [
+        "Italiano",
+        "Guida non ufficiale",
+        "Panoramica",
+        "Classi e tempi di ricarica",
+        "Strategia e allenamento",
+        "GUID per server e regole",
+        "Lingua",
+        "Server",
+        "Partita",
+        "Allenamento",
+        "Non verificato",
+        "Copia",
+        "Copiato: ",
+        "Se la copia non riesce, seleziona e copia il codice manualmente.",
+        "Informazioni sul livello",
+        "Vai al contenuto",
+        "Fonti",
+        "Classe",
+        "Abilità 1",
+        "Abilità 2",
+        "Suprema",
+        "Esempio di combo",
+        "Posizioni",
+        "Regole della partita",
+        "Siti correlati",
+        "s",
+        "Guida giapponese dettagliata",
+        "Lingue"
+      ],
+      "intro": "Kinetic Kick è un gioco competitivo con la palla creato dai giocatori in Miliastra Mirabilia di Genshin Impact. Sfrutta gravità, attrito, rimbalzi e abilità delle classi per segnare nella porta avversaria.",
+      "rules": "Per 2, 4, 6 o 8 giocatori. Vince la prima squadra a raggiungere otto punti. La palla deve arrivare alla linea di porta sul fondo della porta avversaria; toccare la parete laterale non basta. Un autogol assegna un punto agli avversari.",
+      "cooldown": "L'attacco normale ha una ricarica di 1,5 secondi. Colpire la palla con un attacco normale riduce la ricarica della suprema di 1,5 secondi. Ogni classe ha due abilità e una suprema.",
+      "guidNote": "I GUID variano per server. Codici verificati in una banca dati non ufficiale il 6 dicembre 2026. Non verificato non significa non pubblicato: controlla lo stato nel gioco.",
+      "search": "Apri Miliastra Mirabilia sul server Genshin Impact corrispondente e cerca il livello di partita o allenamento tramite il GUID.",
+      "roleNote": "I nomi di classi e abilità sono traduzioni descrittive e possono differire dai nomi in gioco. Ricariche e tattiche si basano su ricerche dei giocatori e possono cambiare con gli aggiornamenti.",
+      "positions": [
+        "GK: protegge la porta e respinge la palla in una zona sicura.",
+        "MF: collega difesa e attacco e serve i compagni.",
+        "FW: sfrutta passaggi e palle alte per segnare, tornando in difesa quando serve."
+      ],
+      "practice": [
+        "Esercitati prima con gli attacchi normali sulla palla ferma, poi con palle in movimento e rimbalzi, infine con palle alte e abilità.",
+        "Conserva abilità per l'azione successiva e osserva avversari, compagni e traiettoria della palla.",
+        "Dopo ogni partita scegli un aspetto da migliorare: posizione, tempismo o collaborazione."
+      ],
+      "disclaimer": "Sito indipendente di appassionati, non affiliato a HoYoverse, Genshin Impact o al creatore del livello. Verifica nel gioco regole regionali e disponibilità.",
+      "roles": [
+        [
+          "Arco",
+          "Freccia (caricata / non caricata)",
+          "Lancio",
+          "Suprema",
+          "Interviene a distanza e mantiene l'attacco; mira e ricariche sono importanti."
+        ],
+        [
+          "Spadone",
+          "Fendente caricato",
+          "Arresto",
+          "Suprema",
+          "Usa ricariche brevi e livelli di carica per controllare le palle rasoterra."
+        ],
+        [
+          "Electro",
+          "Kunai",
+          "Teletrasporto (arresto)",
+          "Suprema",
+          "Combina kunai e teletrasporto con i compagni; cura la posizione successiva."
+        ],
+        [
+          "Catalizzatore Anemo",
+          "Spinta",
+          "Arresto",
+          "Suprema",
+          "Supporta l'attacco con palle alte, spinte e un vortice."
+        ],
+        [
+          "Pugni",
+          "Montante",
+          "Scatto",
+          "Suprema",
+          "Solleva la palla e crea attacchi; attenzione al raggio posteriore della suprema."
+        ],
+        [
+          "Spadaccino",
+          "Colpo ascendente",
+          "Fendente in scatto (affondo)",
+          "Suprema",
+          "Interviene sulle palle alte e combina fendenti a distanza."
+        ],
+        [
+          "Catalizzatore Hydro",
+          "Attrazione",
+          "Posa trappola",
+          "Suprema",
+          "Complica la difesa con attrazioni e trappole."
+        ]
+      ]
+    },
+    "pt": {
+      "labels": [
+        "Português",
+        "Guia não oficial",
+        "Visão geral",
+        "Classes e tempos de recarga",
+        "Estratégia e treino",
+        "GUID por servidor e regras",
+        "Idioma",
+        "Servidor",
+        "Partida",
+        "Treino",
+        "Não verificado",
+        "Copiar",
+        "Copiado: ",
+        "Se a cópia falhar, selecione e copie o código manualmente.",
+        "Informações da fase",
+        "Ir para o conteúdo",
+        "Fontes",
+        "Classe",
+        "Habilidade 1",
+        "Habilidade 2",
+        "Suprema",
+        "Exemplo de combo",
+        "Posições",
+        "Regras da partida",
+        "Sites relacionados",
+        "s",
+        "Guia detalhado em japonês",
+        "Idiomas"
+      ],
+      "intro": "Kinetic Kick é um jogo de bola competitivo criado por jogadores em Miliastra Arcanum de Genshin Impact. Use gravidade, atrito, rebotes e habilidades das classes para marcar no gol adversário.",
+      "rules": "Para 2, 4, 6 ou 8 jogadores. Vence a primeira equipe a chegar a oito pontos. A bola deve alcançar a linha de gol no fundo do gol adversário; tocar a parede lateral não basta. Gol contra concede um ponto ao adversário.",
+      "cooldown": "O ataque normal tem recarga de 1,5 segundo. Acertar a bola com ele reduz a recarga da suprema em 1,5 segundo. Cada classe tem duas habilidades e uma suprema.",
+      "guidNote": "Os GUIDs variam conforme o servidor. Códigos conferidos em uma base de dados não oficial em 6 de dezembro de 2026. Não verificado não significa indisponível; confira o estado no jogo.",
+      "search": "Abra Miliastra Arcanum no servidor correspondente de Genshin Impact e procure a fase de partida ou treino pelo GUID.",
+      "roleNote": "Os nomes das classes e habilidades são traduções descritivas e podem diferir dos nomes no jogo. Recargas e táticas vêm de estudos de jogadores e podem mudar com atualizações.",
+      "positions": [
+        "GK: protege o gol e afasta a bola para uma posição segura.",
+        "MF: conecta defesa e ataque, distribuindo a bola aos companheiros.",
+        "FW: aproveita passes e bolas aéreas para marcar e retorna à defesa quando necessário."
+      ],
+      "practice": [
+        "Comece com ataques normais na bola parada, depois pratique bolas em movimento e rebotes, e por fim bolas aéreas e habilidades.",
+        "Reserve habilidades para a próxima jogada. Observe adversários, companheiros e a trajetória da bola.",
+        "Após cada partida, escolha uma melhoria de posicionamento, tempo das habilidades ou cooperação."
+      ],
+      "disclaimer": "Site independente de fãs, sem vínculo com HoYoverse, Genshin Impact ou o criador da fase. Confira regras regionais e disponibilidade no jogo.",
+      "roles": [
+        [
+          "Arco",
+          "Flecha (carregada / sem carga)",
+          "Arremesso",
+          "Suprema",
+          "Intervém à distância e mantém o ataque; mira e recarga são importantes."
+        ],
+        [
+          "Espadão",
+          "Corte carregado",
+          "Parada",
+          "Suprema",
+          "Usa recargas curtas e níveis de carga para controlar bolas rasteiras."
+        ],
+        [
+          "Electro",
+          "Kunai",
+          "Teleporte (parada)",
+          "Suprema",
+          "Combina kunai e teleporte com aliados; cuide da posição após a jogada."
+        ],
+        [
+          "Catalisador Anemo",
+          "Empurrão",
+          "Parada",
+          "Suprema",
+          "Apoia ataques com bolas elevadas, empurrões e um redemoinho."
+        ],
+        [
+          "Punhos",
+          "Gancho ascendente",
+          "Investida",
+          "Suprema",
+          "Eleva a bola e cria ataques; atenção à área traseira da suprema."
+        ],
+        [
+          "Espadachim",
+          "Golpe ascendente",
+          "Corte em investida (estocada)",
+          "Suprema",
+          "Intervém em bolas aéreas e combina cortes à distância."
+        ],
+        [
+          "Catalisador Hydro",
+          "Puxão",
+          "Instalar armadilha",
+          "Suprema",
+          "Complica a defesa com puxões e armadilhas."
+        ]
+      ]
+    },
+    "ru": {
+      "labels": [
+        "Русский",
+        "Неофициальное руководство",
+        "Обзор",
+        "Классы и время перезарядки",
+        "Тактика и тренировка",
+        "GUID по серверам и правила",
+        "Язык",
+        "Сервер",
+        "Матч",
+        "Тренировка",
+        "Не проверено",
+        "Копировать",
+        "Скопировано: ",
+        "Если копирование не удалось, выделите и скопируйте код вручную.",
+        "Информация об уровне",
+        "К содержанию",
+        "Источники",
+        "Класс",
+        "Навык 1",
+        "Навык 2",
+        "Ультимейт",
+        "Пример комбо",
+        "Позиции",
+        "Правила матча",
+        "Связанные сайты",
+        "с",
+        "Подробное руководство на японском",
+        "Языки"
+      ],
+      "intro": "Kinetic Kick — созданная игроками соревновательная игра с мячом в «Астральном пределе» Genshin Impact. Используйте гравитацию, трение, отскоки и навыки классов, чтобы забивать в ворота соперника.",
+      "rules": "Для 2, 4, 6 или 8 игроков. Побеждает команда, первой набравшая восемь очков. Мяч должен достичь линии гола в глубине ворот соперника; касания боковой стены недостаточно. Автогол приносит сопернику одно очко.",
+      "cooldown": "Перезарядка обычной атаки составляет 1,5 секунды. Попадание обычной атакой по мячу сокращает перезарядку ультимейта на 1,5 секунды. У каждого класса два навыка и ультимейт.",
+      "guidNote": "GUID различаются по серверам. Коды проверены по неофициальной базе данных 6 декабря 2026 года. Не проверено не означает, что уровень недоступен; уточняйте статус в игре.",
+      "search": "Откройте «Астральный предел» на нужном сервере Genshin Impact и найдите уровень матча или тренировки по его GUID.",
+      "roleNote": "Названия классов и навыков — описательные переводы, которые могут отличаться от названий в игре. Перезарядка и тактика основаны на исследованиях игроков и могут меняться с обновлениями.",
+      "positions": [
+        "GK: защищает ворота и выбивает мяч в безопасную зону.",
+        "MF: связывает защиту и атаку, передаёт мяч партнёрам.",
+        "FW: использует передачи и верховые мячи для гола, при необходимости возвращается в защиту."
+      ],
+      "practice": [
+        "Сначала тренируйте обычные удары по неподвижному мячу, затем по движущемуся мячу и отскоки от стен, после этого — верховые мячи и навыки.",
+        "Сохраняйте навыки для следующего эпизода; следите за соперниками, союзниками и траекторией мяча.",
+        "После матча выбирайте один аспект для улучшения: позицию, момент применения навыков или взаимодействие."
+      ],
+      "disclaimer": "Независимый фан-сайт, не связанный с HoYoverse, Genshin Impact или создателем уровня. Проверяйте правила и доступность на своём сервере в игре.",
+      "roles": [
+        [
+          "Лук",
+          "Стрела (заряженная / обычная)",
+          "Бросок",
+          "Ультимейт",
+          "Действует на расстоянии и поддерживает атаку; важны прицеливание и перезарядка."
+        ],
+        [
+          "Двуручный меч",
+          "Заряженный удар",
+          "Остановка",
+          "Ультимейт",
+          "Обрабатывает низкие мячи с помощью короткой перезарядки и разных уровней заряда."
+        ],
+        [
+          "Электро",
+          "Кунай",
+          "Телепортация (остановка)",
+          "Ультимейт",
+          "Сочетает кунай и телепортацию с действиями союзников; учитывайте позицию после навыка."
+        ],
+        [
+          "Анемо-катализатор",
+          "Толчок",
+          "Остановка",
+          "Ультимейт",
+          "Поддерживает атаки высокими мячами, толчками и вихрем."
+        ],
+        [
+          "Кулаки",
+          "Апперкот",
+          "Рывок",
+          "Ультимейт",
+          "Поднимает мяч и создаёт атаки; учитывайте заднюю зону попадания ультимейта."
+        ],
+        [
+          "Мечник",
+          "Восходящий удар",
+          "Рывок с ударом (укол)",
+          "Ультимейт",
+          "Вмешивается в игру на высоких мячах и выполняет дальние удары."
+        ],
+        [
+          "Гидро-катализатор",
+          "Притягивание",
+          "Установка ловушки",
+          "Ультимейт",
+          "Затрудняет защиту притягиванием и ловушками."
+        ]
+      ]
+    },
+    "tr": {
+      "labels": [
+        "Türkçe",
+        "Resmî olmayan rehber",
+        "Genel bakış",
+        "Sınıflar ve bekleme süreleri",
+        "Taktik ve antrenman",
+        "Sunucuya göre GUID ve kurallar",
+        "Dil",
+        "Sunucu",
+        "Maç",
+        "Antrenman",
+        "Doğrulanmadı",
+        "Kopyala",
+        "Kopyalandı: ",
+        "Kopyalama başarısız olursa kodu elle seçip kopyalayın.",
+        "Bölüm bilgisi",
+        "İçeriğe geç",
+        "Kaynaklar",
+        "Sınıf",
+        "Yetenek 1",
+        "Yetenek 2",
+        "Nihai yetenek",
+        "Kombo örneği",
+        "Pozisyonlar",
+        "Maç kuralları",
+        "İlgili siteler",
+        "sn",
+        "Ayrıntılı Japonca rehber",
+        "Diller"
+      ],
+      "intro": "Kinetic Kick, Genshin Impact'in Bin Yıldız Diyarı'nda oyuncular tarafından oluşturulmuş rekabetçi bir top oyunudur. Rakip kaleye gol atmak için yer çekimini, sürtünmeyi, sekmeleri ve sınıfların yeteneklerini kullanın.",
+      "rules": "2, 4, 6 veya 8 oyuncu içindir. Sekiz puana ilk ulaşan takım kazanır. Top rakip kalenin arkasındaki gol çizgisine ulaşmalıdır; yan duvara değmek yeterli değildir. Kendi kalene gol atmak rakibe bir puan kazandırır.",
+      "cooldown": "Normal saldırının bekleme süresi 1,5 saniyedir. Topa normal saldırıyla vurmak nihai yeteneğin bekleme süresini 1,5 saniye kısaltır. Her sınıfın iki yeteneği ve bir nihai yeteneği vardır.",
+      "guidNote": "GUID'ler sunucuya göre değişir. Kodlar 6 Aralık 2026'da resmî olmayan bir veritabanında kontrol edildi. Doğrulanmadı, yayımlanmadığı anlamına gelmez; oyundaki durumu kontrol edin.",
+      "search": "İlgili Genshin Impact sunucusunda Bin Yıldız Diyarı'nı açıp maç veya antrenman bölümünü GUID ile arayın.",
+      "roleNote": "Sınıf ve yetenek adları açıklayıcı çevirilerdir, oyundaki adlardan farklı olabilir. Bekleme süreleri ve taktikler oyuncu araştırmalarına dayanır ve güncellemelerle değişebilir.",
+      "positions": [
+        "GK: kaleyi korur ve topu güvenli bölgeye uzaklaştırır.",
+        "MF: savunma ile hücumu birbirine bağlar ve takım arkadaşlarına top sağlar.",
+        "FW: pasları ve havadaki topları gol fırsatına çevirir, gerektiğinde savunmaya döner."
+      ],
+      "practice": [
+        "Önce duran topa normal saldırı çalışın, sonra hareketli toplar ve duvardan sekmeler, en son havadaki toplar ve yetenekler.",
+        "Sonraki pozisyon için yetenekleri saklayın; rakipleri, takım arkadaşlarını ve topun izleyeceği yolu takip edin.",
+        "Maç sonunda konum, yetenek zamanlaması veya takım uyumundan birini seçip geliştirin."
+      ],
+      "disclaimer": "Bu bağımsız hayran sitesi HoYoverse, Genshin Impact veya bölüm yapımcısıyla bağlantılı değildir. Bölgesel kuralları ve erişilebilirliği oyun içinde kontrol edin.",
+      "roles": [
+        [
+          "Yay",
+          "Ok (şarjlı / şarjsız)",
+          "Fırlatma",
+          "Nihai yetenek",
+          "Uzaktan müdahale edip hücumu sürdürür; nişan ve bekleme süresi önemlidir."
+        ],
+        [
+          "Çift elli kılıç",
+          "Şarjlı kesiş",
+          "Durdurma",
+          "Nihai yetenek",
+          "Kısa bekleme süreleri ve şarj seviyeleriyle yerdeki topları kontrol eder."
+        ],
+        [
+          "Elektro",
+          "Kunai",
+          "Işınlanma (durdurma)",
+          "Nihai yetenek",
+          "Kunai ve ışınlanmayla takım arkadaşlarını takip eder; sonraki konuma dikkat eder."
+        ],
+        [
+          "Anemo katalizör",
+          "İtme",
+          "Durdurma",
+          "Nihai yetenek",
+          "Havadaki toplar, itme ve hortumla hücumu destekler."
+        ],
+        [
+          "Yumruk",
+          "Aparkat",
+          "Atılma",
+          "Nihai yetenek",
+          "Topu havalandırıp hücum kurar; nihai yeteneğin arkadaki etki alanına dikkat edin."
+        ],
+        [
+          "Kılıç ustası",
+          "Yukarı vuruş",
+          "Atılma kesişi (saplama)",
+          "Nihai yetenek",
+          "Havadaki toplara müdahale eder ve uzaktan kesişleri birleştirir."
+        ],
+        [
+          "Hydro katalizör",
+          "Çekme",
+          "Tuzak kurma",
+          "Nihai yetenek",
+          "Çekme ve tuzaklarla rakibin savunma kararını zorlaştırır."
+        ]
+      ]
+    },
+    "id": {
+      "labels": [
+        "Bahasa Indonesia",
+        "Panduan tidak resmi",
+        "Gambaran umum",
+        "Kelas dan waktu cooldown",
+        "Strategi dan latihan",
+        "GUID per server dan aturan",
+        "Bahasa",
+        "Server",
+        "Pertandingan",
+        "Latihan",
+        "Belum terverifikasi",
+        "Salin",
+        "Disalin: ",
+        "Jika penyalinan gagal, pilih dan salin kode secara manual.",
+        "Informasi stage",
+        "Ke konten",
+        "Sumber",
+        "Kelas",
+        "Skill 1",
+        "Skill 2",
+        "Ultimate",
+        "Contoh kombo",
+        "Posisi",
+        "Aturan pertandingan",
+        "Situs terkait",
+        "detik",
+        "Panduan Jepang terperinci",
+        "Bahasa"
+      ],
+      "intro": "Kinetic Kick adalah permainan bola kompetitif buatan pemain di Miliastra Wonderland Genshin Impact. Gunakan gravitasi, gesekan, pantulan, dan skill setiap kelas untuk mencetak gol ke gawang lawan.",
+      "rules": "Untuk 2, 4, 6, atau 8 pemain. Tim yang lebih dulu mendapat delapan poin menang. Bola harus mencapai garis gol di bagian belakang gawang lawan; menyentuh dinding samping saja tidak cukup. Gol bunuh diri memberi lawan satu poin.",
+      "cooldown": "Cooldown serangan normal adalah 1,5 detik. Serangan normal yang mengenai bola mengurangi cooldown ultimate sebesar 1,5 detik. Setiap kelas memiliki dua skill dan satu ultimate.",
+      "guidNote": "GUID berbeda di setiap server. Kode diperiksa melalui basis data tidak resmi pada 6 Desember 2026. Belum terverifikasi bukan berarti tidak tersedia; periksa status terbaru dalam game.",
+      "search": "Buka Miliastra Wonderland pada server Genshin Impact yang sesuai dan cari stage pertandingan atau latihan dengan GUID.",
+      "roleNote": "Nama kelas dan skill merupakan terjemahan deskriptif dan mungkin berbeda dari nama di game. Cooldown dan taktik berasal dari penelitian pemain dan bisa berubah setelah pembaruan.",
+      "positions": [
+        "GK: menjaga gawang dan membuang bola ke area aman.",
+        "MF: menghubungkan pertahanan dan serangan serta mengumpan kepada rekan.",
+        "FW: memanfaatkan umpan dan bola udara untuk mencetak gol, kembali bertahan bila perlu."
+      ],
+      "practice": [
+        "Latih serangan normal pada bola diam, lalu bola bergerak dan pantulan dinding, terakhir bola udara dan skill.",
+        "Simpan skill untuk aksi berikutnya. Perhatikan lawan, rekan, dan lintasan bola setelah dipukul.",
+        "Sesudah pertandingan, pilih satu hal untuk diperbaiki: posisi, timing skill, atau kerja sama."
+      ],
+      "disclaimer": "Situs penggemar independen ini tidak berafiliasi dengan HoYoverse, Genshin Impact, atau pembuat stage. Periksa aturan regional dan ketersediaan di game.",
+      "roles": [
+        [
+          "Busur",
+          "Panah (charge / tanpa charge)",
+          "Lemparan",
+          "Ultimate",
+          "Menjangkau bola dari jauh dan mempertahankan serangan; bidikan dan cooldown penting."
+        ],
+        [
+          "Claymore",
+          "Tebasan charge",
+          "Hentikan bola",
+          "Ultimate",
+          "Menangani bola rendah dengan cooldown singkat dan tingkat charge."
+        ],
+        [
+          "Electro",
+          "Kunai",
+          "Teleportasi (hentikan bola)",
+          "Ultimate",
+          "Mengikuti rekan dengan kunai dan teleportasi; perhatikan posisi sesudahnya."
+        ],
+        [
+          "Katalis Anemo",
+          "Dorongan",
+          "Hentikan bola",
+          "Ultimate",
+          "Mendukung serangan dengan bola udara, dorongan, dan angin puyuh."
+        ],
+        [
+          "Tinju",
+          "Uppercut",
+          "Dash",
+          "Ultimate",
+          "Mengangkat bola dan membangun serangan; waspadai area serangan ultimate di belakang."
+        ],
+        [
+          "Pendekar pedang",
+          "Serangan ke atas",
+          "Tebasan dash (tusukan)",
+          "Ultimate",
+          "Mengintervensi bola udara dan menggabungkan tebasan jarak jauh."
+        ],
+        [
+          "Katalis Hydro",
+          "Tarikan",
+          "Pasang jebakan",
+          "Ultimate",
+          "Mempersulit keputusan bertahan dengan tarikan dan jebakan."
+        ]
+      ]
+    },
+    "vi": {
+      "labels": [
+        "Tiếng Việt",
+        "Hướng dẫn không chính thức",
+        "Tổng quan",
+        "Lớp nhân vật và hồi chiêu",
+        "Chiến thuật và luyện tập",
+        "GUID theo máy chủ và luật",
+        "Ngôn ngữ",
+        "Máy chủ",
+        "Đối kháng",
+        "Luyện tập",
+        "Chưa xác minh",
+        "Sao chép",
+        "Đã sao chép: ",
+        "Nếu không sao chép được, hãy chọn và sao chép mã thủ công.",
+        "Thông tin màn chơi",
+        "Đến nội dung",
+        "Nguồn tham khảo",
+        "Lớp nhân vật",
+        "Kỹ năng 1",
+        "Kỹ năng 2",
+        "Tuyệt kỹ",
+        "Combo ví dụ",
+        "Vị trí",
+        "Luật trận đấu",
+        "Trang liên quan",
+        "giây",
+        "Hướng dẫn tiếng Nhật chi tiết",
+        "Ngôn ngữ"
+      ],
+      "intro": "Kinetic Kick là trò chơi bóng đối kháng do người chơi tạo trong Thiên Tinh Kỳ Vực của Genshin Impact. Tận dụng trọng lực, ma sát, độ nảy và kỹ năng của từng lớp để đưa bóng vào khung thành đối phương.",
+      "rules": "Dành cho 2, 4, 6 hoặc 8 người. Đội đạt tám điểm trước sẽ thắng. Bóng phải chạm vạch ghi bàn ở sâu trong khung thành đối phương; chỉ chạm tường bên là chưa đủ. Phản lưới nhà cho đối phương một điểm.",
+      "cooldown": "Tấn công thường có thời gian hồi 1,5 giây. Đánh trúng bóng bằng tấn công thường giảm thời gian hồi tuyệt kỹ 1,5 giây. Mỗi lớp có hai kỹ năng và một tuyệt kỹ.",
+      "guidNote": "GUID khác nhau theo máy chủ. Mã đã được đối chiếu với cơ sở dữ liệu không chính thức ngày 6 tháng 12 năm 2026. Chưa xác minh không có nghĩa là chưa phát hành; hãy kiểm tra trong game.",
+      "search": "Mở Thiên Tinh Kỳ Vực trên máy chủ Genshin Impact tương ứng và tìm màn đối kháng hoặc luyện tập bằng GUID.",
+      "roleNote": "Tên lớp và kỹ năng là bản dịch mô tả, có thể khác tên trong game. Thời gian hồi chiêu và chiến thuật dựa trên nghiên cứu của người chơi, có thể thay đổi khi cập nhật.",
+      "positions": [
+        "GK: bảo vệ khung thành và phá bóng về vị trí an toàn.",
+        "MF: kết nối phòng thủ với tấn công và chuyền bóng cho đồng đội.",
+        "FW: tận dụng đường chuyền và bóng bổng để ghi bàn, lùi về phòng thủ khi cần."
+      ],
+      "practice": [
+        "Tập đánh thường với bóng đứng yên, sau đó bóng đang di chuyển và bóng bật tường, cuối cùng là bóng bổng và kỹ năng.",
+        "Giữ lại kỹ năng cho pha tiếp theo. Quan sát đối thủ, đồng đội và đường đi của bóng.",
+        "Sau trận, chọn một điểm để cải thiện: vị trí, thời điểm dùng kỹ năng hoặc phối hợp."
+      ],
+      "disclaimer": "Trang người hâm mộ độc lập, không liên kết với HoYoverse, Genshin Impact hay người tạo màn chơi. Kiểm tra luật theo khu vực và tình trạng phát hành trong game.",
+      "roles": [
+        [
+          "Cung",
+          "Mũi tên (tụ lực / không tụ lực)",
+          "Ném",
+          "Tuyệt kỹ",
+          "Can thiệp từ xa và duy trì tấn công; ngắm và quản lý hồi chiêu rất quan trọng."
+        ],
+        [
+          "Trọng kiếm",
+          "Chém tụ lực",
+          "Dừng bóng",
+          "Tuyệt kỹ",
+          "Xử lý bóng sệt nhờ hồi chiêu ngắn và các mức tụ lực."
+        ],
+        [
+          "Lôi",
+          "Kunai",
+          "Dịch chuyển (dừng bóng)",
+          "Tuyệt kỹ",
+          "Phối hợp kunai và dịch chuyển với đồng đội; chú ý vị trí sau khi dùng."
+        ],
+        [
+          "Pháp khí Phong",
+          "Đẩy",
+          "Dừng bóng",
+          "Tuyệt kỹ",
+          "Hỗ trợ tấn công với bóng bổng, đẩy bóng và lốc xoáy."
+        ],
+        [
+          "Quyền",
+          "Đấm móc lên",
+          "Lao tới",
+          "Tuyệt kỹ",
+          "Tự nâng bóng và triển khai tấn công; chú ý vùng trúng đòn phía sau của tuyệt kỹ."
+        ],
+        [
+          "Kiếm sĩ",
+          "Hất lên",
+          "Chém lao tới (đâm)",
+          "Tuyệt kỹ",
+          "Can thiệp bóng bổng và kết hợp đòn chém từ xa."
+        ],
+        [
+          "Pháp khí Thủy",
+          "Kéo",
+          "Đặt bẫy",
+          "Tuyệt kỹ",
+          "Dùng kéo bóng và bẫy khiến đối phương khó quyết định phòng thủ."
+        ]
+      ]
+    },
+    "th": {
+      "labels": [
+        "ภาษาไทย",
+        "คู่มือแฟนเกมที่ไม่เป็นทางการ",
+        "ภาพรวม",
+        "คลาสและคูลดาวน์",
+        "กลยุทธ์และการฝึก",
+        "GUID ตามเซิร์ฟเวอร์และกติกา",
+        "ภาษา",
+        "เซิร์ฟเวอร์",
+        "การแข่งขัน",
+        "ฝึกซ้อม",
+        "ยังไม่ยืนยัน",
+        "คัดลอก",
+        "คัดลอกแล้ว: ",
+        "หากคัดลอกไม่ได้ ให้เลือกและคัดลอกรหัสด้วยตนเอง",
+        "ข้อมูลด่าน",
+        "ไปยังเนื้อหา",
+        "แหล่งอ้างอิง",
+        "คลาส",
+        "สกิล 1",
+        "สกิล 2",
+        "ท่าไม้ตาย",
+        "ตัวอย่างคอมโบ",
+        "ตำแหน่ง",
+        "กติกาการแข่งขัน",
+        "เว็บไซต์ที่เกี่ยวข้อง",
+        "วินาที",
+        "คู่มือภาษาญี่ปุ่นฉบับละเอียด",
+        "ภาษา"
+      ],
+      "intro": "Kinetic Kick เป็นเกมลูกบอลแข่งขันที่ผู้เล่นสร้างในแดนอัศจรรย์พันดาราของ Genshin Impact ใช้แรงโน้มถ่วง แรงเสียดทาน การกระดอน และสกิลของแต่ละคลาสเพื่อทำประตูฝ่ายตรงข้าม",
+      "rules": "เล่นได้ 2, 4, 6 หรือ 8 คน ทีมแรกที่ได้ 8 คะแนนชนะ ลูกบอลต้องถึงเส้นทำประตูด้านในสุดของประตูคู่แข่ง การแตะกำแพงด้านข้างอย่างเดียวไม่ถือว่าได้คะแนน การทำเข้าประตูตัวเองให้ฝ่ายตรงข้าม 1 คะแนน",
+      "cooldown": "การโจมตีปกติมีคูลดาวน์ 1.5 วินาที เมื่อโจมตีโดนลูกบอลจะลดคูลดาวน์ท่าไม้ตาย 1.5 วินาที แต่ละคลาสมี 2 สกิลและ 1 ท่าไม้ตาย",
+      "guidNote": "GUID แตกต่างกันตามเซิร์ฟเวอร์ รหัสเหล่านี้ตรวจสอบจากฐานข้อมูลที่ไม่เป็นทางการเมื่อ 6 ธันวาคม 2026 ยังไม่ยืนยันไม่ได้หมายความว่ายังไม่เผยแพร่ โปรดตรวจสอบสถานะในเกม",
+      "search": "เปิดแดนอัศจรรย์พันดาราในเซิร์ฟเวอร์ Genshin Impact ที่ตรงกัน แล้วค้นหาด่านแข่งขันหรือฝึกซ้อมด้วย GUID",
+      "roleNote": "ชื่อคลาสและสกิลเป็นคำแปลเพื่ออธิบาย อาจไม่ตรงกับชื่อในเกม คูลดาวน์และกลยุทธ์มาจากการศึกษาของผู้เล่นและอาจเปลี่ยนตามการอัปเดต",
+      "positions": [
+        "GK: ป้องกันประตูและเคลียร์ลูกบอลไปยังตำแหน่งปลอดภัย",
+        "MF: เชื่อมเกมรับกับเกมรุกและส่งบอลให้เพื่อนร่วมทีม",
+        "FW: ใช้บอลที่ส่งมาและบอลลอยเพื่อทำประตู และถอยกลับมาช่วยรับเมื่อจำเป็น"
+      ],
+      "practice": [
+        "เริ่มฝึกโจมตีปกติกับบอลนิ่ง จากนั้นฝึกบอลเคลื่อนที่และบอลกระดอนกำแพง สุดท้ายฝึกบอลลอยและสกิล",
+        "เก็บสกิลไว้สำหรับจังหวะถัดไป สังเกตคู่แข่ง เพื่อนร่วมทีม และทิศทางลูกบอลหลังตี",
+        "หลังจบเกม เลือกปรับปรุงทีละอย่าง เช่น ตำแหน่ง จังหวะใช้สกิล หรือการประสานงาน"
+      ],
+      "disclaimer": "เว็บไซต์แฟนเกมอิสระนี้ไม่มีความเกี่ยวข้องกับ HoYoverse, Genshin Impact หรือผู้สร้างด่าน โปรดตรวจสอบกติกาตามภูมิภาคและสถานะการเผยแพร่ในเกม",
+      "roles": [
+        [
+          "ธนู",
+          "ลูกธนู (ชาร์จ / ไม่ชาร์จ)",
+          "ขว้าง",
+          "ท่าไม้ตาย",
+          "เข้าถึงบอลจากระยะไกลและรักษาเกมรุก ต้องบริหารการเล็งและคูลดาวน์"
+        ],
+        [
+          "ดาบใหญ่",
+          "ฟันชาร์จ",
+          "หยุดบอล",
+          "ท่าไม้ตาย",
+          "จัดการบอลบนพื้นด้วยคูลดาวน์สั้นและระดับการชาร์จ"
+        ],
+        [
+          "สายฟ้า",
+          "คุไน",
+          "เทเลพอร์ต (หยุดบอล)",
+          "ท่าไม้ตาย",
+          "ประสานคุไนและเทเลพอร์ตกับเพื่อน ระวังตำแหน่งหลังใช้"
+        ],
+        [
+          "สื่อเวทลม",
+          "ผลัก",
+          "หยุดบอล",
+          "ท่าไม้ตาย",
+          "สนับสนุนเกมรุกด้วยบอลลอย การผลัก และพายุหมุน"
+        ],
+        [
+          "หมัด",
+          "หมัดเสย",
+          "พุ่ง",
+          "ท่าไม้ตาย",
+          "ยกลูกบอลและสร้างเกมรุกเอง ระวังพื้นที่โจมตีด้านหลังของท่าไม้ตาย"
+        ],
+        [
+          "นักดาบ",
+          "ฟันขึ้น",
+          "พุ่งฟัน (แทง)",
+          "ท่าไม้ตาย",
+          "จัดการบอลลอยและประสานการฟันระยะไกล"
+        ],
+        [
+          "สื่อเวทน้ำ",
+          "ดึง",
+          "วางกับดัก",
+          "ท่าไม้ตาย",
+          "ใช้การดึงและกับดักทำให้คู่แข่งตัดสินใจป้องกันยากขึ้น。"
+        ]
+      ]
+    }
+  }
+}
