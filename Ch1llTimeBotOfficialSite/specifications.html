@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="c20Hxo4u88Aepoms1OzxHnqjGvbra4zc8grIhF5kUxw" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c1b24"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow">
+<title>ちるたいむBotの仕様｜Gemini × GPT・対応モデル・入力形式</title><meta name="description" content="ちるたいむBot（Ch1llTimeBot）の公開仕様。Google GeminiとOpenAI GPTのハイブリッドAI、最大GPT-6.2 Astra対応、Gemini 4 Hydrogen対応予定、画像・動画・音声・PDF・Office文書などの入力形式を紹介します。">
+<link rel="canonical" href="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html"><link rel="icon" type="image/png" sizes="512x512" href="/Ch1llTimeBotOfficialSite/assets/bot-icon.png?v=V26.12.01.1150">
+<meta property="og:type" content="website"><meta property="og:site_name" content="1chigoMilk"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ちるたいむBotの仕様｜Gemini × GPT・対応モデル・入力形式"><meta property="og:description" content="ちるたいむBot（Ch1llTimeBot）の公開仕様。Google GeminiとOpenAI GPTのハイブリッドAI、最大GPT-6.2 Astra対応、Gemini 4 Hydrogen対応予定、画像・動画・音声・PDF・Office文書などの入力形式を紹介します。"><meta property="og:url" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html">
+<meta property="og:image" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/assets/social-preview.jpg?v=V26.12.01.1150"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="本とお茶のそばで微笑む、銀白色の髪と丸眼鏡のちるたいむ">
+<meta name="twitter:image" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/assets/social-preview.jpg?v=V26.12.01.1150"><meta name="twitter:image:alt" content="本とお茶のそばで微笑む、銀白色の髪と丸眼鏡のちるたいむ">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ちるたいむBotの仕様｜Gemini × GPT・対応モデル・入力形式"><meta name="twitter:description" content="ちるたいむBot（Ch1llTimeBot）の公開仕様。Google GeminiとOpenAI GPTのハイブリッドAI、最大GPT-6.2 Astra対応、Gemini 4 Hydrogen対応予定、画像・動画・音声・PDF・Office文書などの入力形式を紹介します。">
+<meta name="application-name" content="ちるたいむBot"><meta name="date" content="2026-12-06">
+<link rel="stylesheet" href="assets/site.css?v=V26.12.06.0753"><script src="assets/site.js?v=V26.12.01.1635" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html#page","name":"ちるたいむBotの仕様｜Gemini × GPT・対応モデル・入力形式","description":"ちるたいむBot（Ch1llTimeBot）の公開仕様。Google GeminiとOpenAI GPTのハイブリッドAI、最大GPT-6.2 Astra対応、Gemini 4 Hydrogen対応予定、画像・動画・音声・PDF・Office文書などの入力形式を紹介します。","url":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html","inLanguage":"ja","dateModified":"2026-12-06","isPartOf":{"@type":"WebSite","@id":"https://1chigomilk.github.io/#website","name":"1chigoMilk","url":"https://1chigomilk.github.io/"},"about":{"@type":"SoftwareApplication","name":"ちるたいむBot","alternateName":"Ch1llTimeBot","applicationCategory":"CommunicationApplication","operatingSystem":"Discord","url":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/"},"breadcrumb":{"@id":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/"},{"@type":"ListItem","position":2,"name":"仕様","item":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/specifications.html"}]}]}</script>
+</head><body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header" id="top"><div class="wrap header-inner">
+<a class="brand" href="./" aria-label="ちるたいむBot ホーム"><img src="assets/bot-icon.png?v=V26.12.01.1150" alt="" width="40" height="40"><span>ちるたいむBot<small>Ch1llTimeBot<span class="development-badge">開発中</span></small></span></a>
+<nav class="nav" aria-label="メインメニュー"><a href="features.html">できること</a>
+<a href="guide.html">使い方</a><a href="specifications.html" aria-current="page">仕様</a>
+<a href="faq.html">よくある質問</a>
+<a href="setup.html" class="button" data-install-gate>サーバーに導入</a></nav>
+<details class="mobile-nav"><summary>メニュー</summary><nav class="mobile-links" aria-label="モバイルメニュー"><a href="./">ホーム</a><a href="features.html">できること</a>
+<a href="guide.html">使い方</a><a href="specifications.html" aria-current="page">仕様</a>
+<a href="faq.html">よくある質問</a>
+<a href="setup.html" data-install-gate>サーバーに導入</a><a href="legal.html">規約・ポリシー</a></nav></details>
+</div></header>
+<main id="main">
+<div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">仕様</span></nav>
+<div class="page-heading"><p class="spec-eyebrow">Ch1llTimeBot / Specifications</p><h1>仕様</h1><p class="lede">採用しているAIモデル、対応する入力形式、利用環境について。ちるたいむBotの公開仕様を紹介します。</p><p class="small spec-footnote">仕様確認日：2026年12月6日</p></div></div>
+<div class="wrap page-body spec-page">
+<nav class="jump-nav" aria-label="このページの目次"><a href="#models">AIモデル</a><a href="#inputs">対応入力形式</a><a href="#capabilities">主な機能</a><a href="#availability">利用環境・制限</a></nav>
+<section id="models" aria-labelledby="models-title"><p class="spec-eyebrow">AI models</p><h2 id="models-title">Gemini × GPT</h2><p class="lede spec-lede">異なるAIの強みを、ひとつに。</p><p class="muted">Google GeminiとOpenAI GPTを組み合わせたハイブリッドAIアシスタントです。日常の会話や調べものから、複雑な分析や資料の読み取りまで、依頼内容や利用できるモデルに応じて処理します。</p>
+<div class="model-pair spec-models">
+<article class="model-card"><p class="spec-eyebrow">Google Gemini</p><h3>Gemini 3.8 Flash</h3><p>会話、情報整理、マルチモーダルな入力の処理に活用するFlash系モデル。</p><p class="model-status">Gemini 4 Hydrogen 対応予定</p></article>
+<article class="model-card"><p class="spec-eyebrow">OpenAI GPT</p><h3>GPT-6.2 Astra</h3><p>複雑な分析や推論にも対応する、ちるたいむの最上位対応GPTモデル。</p><p class="model-status">最大 GPT-6.2 Astra 対応</p></article>
+</div>
+<h3 class="spec-subheading">主要対応モデル</h3><dl class="model-list"><div class="model-row"><dt>Gemini 3.8 Flash</dt><dd><span class="model-vendor">Google</span><span>対応</span></dd></div>
+<div class="model-row"><dt>Gemini 3.6 Flash</dt><dd><span class="model-vendor">Google</span><span>対応</span></dd></div>
+<div class="model-row"><dt>Gemini 3.5 Flash-Lite</dt><dd><span class="model-vendor">Google</span><span>対応</span></dd></div>
+<div class="model-row"><dt>Gemini 3.1 Flash-Lite</dt><dd><span class="model-vendor">Google</span><span>対応</span></dd></div>
+<div class="model-row"><dt>Gemini 4 Hydrogen</dt><dd><span class="model-vendor">Google</span><span class="model-status">対応予定</span></dd></div>
+<div class="model-row"><dt>GPT-6 Luna</dt><dd><span class="model-vendor">OpenAI</span><span>対応</span></dd></div>
+<div class="model-row"><dt>GPT-6.1 Terra</dt><dd><span class="model-vendor">OpenAI</span><span>対応</span></dd></div>
+<div class="model-row"><dt>GPT-6.2 Sol</dt><dd><span class="model-vendor">OpenAI</span><span>対応</span></dd></div>
+<div class="model-row"><dt>GPT-6.2 Astra</dt><dd><span class="model-vendor">OpenAI</span><span>最上位対応モデル</span></dd></div></dl>
+<p class="small spec-footnote">掲載モデルは実装上の対応候補です。Gemini 4 Hydrogenは導入準備中であり、現時点で利用可能であることを示すものではありません。モデルの選択や利用可否は、サーバー設定、依頼内容、提供元の状況などによって変わります。常に特定のモデルで回答するわけではなく、両社のモデルを毎回同時に使用することも意味しません。</p></section>
+<section class="subsection" id="inputs" aria-labelledby="inputs-title"><p class="spec-eyebrow">Multimodal inputs</p><h2 id="inputs-title">対応する入力形式</h2><p>Discordの会話に加え、添付された画像・動画・音声・資料などを読み取り、質問や相談の参考にできます。以下は主な対応形式の例です。</p><dl class="format-list"><div class="format-row"><dt>テキスト・会話</dt><dd><p class="format-extensions">メッセージ、TXT、MD、RTF</p><p>質問、文章の要約・整理、会話の文脈の参照。</p></dd></div>
+<div class="format-row"><dt>画像</dt><dd><p class="format-extensions">PNG、JPG / JPEG、WebP、GIF、BMP、TIFF、HEIC / HEIF、AVIF</p><p>画像の内容の説明・比較、スクリーンショットの読み取り。GIFは抽出したフレームを使う場合があります。</p></dd></div>
+<div class="format-row"><dt>動画</dt><dd><p class="format-extensions">MP4、MOV、WebM、AVI、MKV、M4V、MPEG、3GP など</p><p>映像の内容や場面の整理。動画の抽出・変換やフレームの解析を伴う場合があります。</p></dd></div>
+<div class="format-row"><dt>音声</dt><dd><p class="format-extensions">MP3、WAV、M4A、AAC、OGG、OPUS、FLAC、AIFF など</p><p>音声内容の文字起こし・整理など。ファイル入力とVCでの音声会話は別の機能です。</p></dd></div>
+<div class="format-row"><dt>PDF</dt><dd><p class="format-extensions">PDF</p><p>文書の内容の確認・要約。読み取れる本文やページ画像などは、形式と処理方法によって異なります。</p></dd></div>
+<div class="format-row"><dt>文書・電子書籍</dt><dd><p class="format-extensions">DOCX、ODT、RTF、EPUB</p><p>本文を抽出し、内容の確認や要約に活用します。</p></dd></div>
+<div class="format-row"><dt>表計算・データ</dt><dd><p class="format-extensions">XLSX、ODS、CSV、TSV、JSON、JSONL、XML、YAML</p><p>表やデータの読み取り、内容の整理。数式・グラフ・複雑なレイアウトの完全な再現を保証するものではありません。</p></dd></div>
+<div class="format-row"><dt>プレゼンテーション</dt><dd><p class="format-extensions">PPTX、ODP</p><p>資料の文章や構成の把握、要約。スライドの見た目や埋め込み要素の完全な解析は保証しません。</p></dd></div>
+<div class="format-row"><dt>ソースコード・設定</dt><dd><p class="format-extensions">PY、JS、TS、HTML、CSS、C / CPP、JAVA、LUA、SQL、TOML など</p><p>コードや設定の説明・レビュー。ファイルの読み取りがコードの実行を意味するわけではありません。</p></dd></div>
+<div class="format-row"><dt>圧縮ファイル</dt><dd><p class="format-extensions">ZIP</p><p>アーカイブ内のファイル名・構成の確認など。すべての内部ファイルの内容を解析することは保証しません。</p></dd></div>
+<div class="format-row"><dt>Webページ</dt><dd><p class="format-extensions">URL</p><p>公開ページの情報を取得・参照できる場合に、その内容を整理します。ログインが必要なページや取得制限のあるページなどは対象外となることがあります。</p></dd></div></dl>
+<p class="small spec-footnote">形式の認識と内容の解析は異なります。ファイルの破損、サイズ、暗号化、コーデック、文字コード、権限、利用モデルや設定などによって、読み取れる範囲が変わります。一部の入力は抽出・変換・サンプリングを行います。すべての形式・内容・組み合わせの動作を保証するものではありません。</p></section>
+<section class="subsection" id="capabilities" aria-labelledby="capabilities-title"><p class="spec-eyebrow">Capabilities</p><h2 id="capabilities-title">主な機能</h2><dl class="format-list"><div class="format-row"><dt>会話・推論</dt><dd><p>自然な呼びかけによる質問や相談。通常の会話に加え、より深い検討を要する依頼にも対応します。</p></dd></div><div class="format-row"><dt>Web検索</dt><dd><p>必要に応じてWebの情報を参照し、取得できた出典を確認できる形で案内します。</p></dd></div><div class="format-row"><dt>共有知識・記憶</dt><dd><p>参照可能な会話履歴、AIメモリ、共有資料を活用し、サーバーごとの話題や知識に対応します。</p></dd></div><div class="format-row"><dt>音声・便利機能</dt><dd><p>対応するボイスチャンネルでの音声会話、読み上げ、タイマー、チーム分け、ニュースの定時配信など。</p></dd></div></dl><a class="text-link" href="features.html">できることを詳しく見る<span class="link-arrow" aria-hidden="true">→</span></a></section>
+<section class="subsection" id="availability" aria-labelledby="availability-title"><p class="spec-eyebrow">Availability</p><h2 id="availability-title">利用環境・制限</h2><p>ちるたいむBotはDiscord上で利用する個人開発のAI Botです。開発中のため、導入にはパスワードが必要です。機能、利用できるモデル、入力の上限は設定やサービスの提供状況によって異なります。</p><p>AIの回答には誤りが含まれる場合があります。重要な情報は公式情報や元の資料もご確認ください。ちるたいむBotはGoogleやOpenAIによる公式Botではありません。</p><div class="next-page"><p>自然な呼びかけ方や利用例はこちらから。</p><a class="button secondary" href="guide.html">使い方を見る</a></div></section>
+</div></main>
+<footer class="footer"><div class="wrap"><div class="footer-main">
+<div class="footer-brand"><a class="brand" href="./"><img src="assets/bot-icon.png?v=V26.12.01.1150" alt="" width="40" height="40"><span>ちるたいむBot</span></a><p>ちょっと一息、ちるたいむ。</p></div>
+<nav class="footer-nav" aria-label="フッター"><a href="features.html">できること</a><a href="guide.html">使い方</a><a href="specifications.html" aria-current="page">仕様</a><a href="setup.html" data-install-gate>サーバーへの導入</a><a href="faq.html">よくある質問</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#operator">運営者情報</a></nav></div>
+<div class="footer-bottom"><span>個人開発のDiscord Bot · 運営：いちごみるく</span><span>© 2026 ちるたいむBot</span></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body></html>
