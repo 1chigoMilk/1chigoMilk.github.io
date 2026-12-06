@@ -103,6 +103,12 @@ summary::-webkit-details-marker{display:none}
 .chat-message.bot img{width:34px;height:34px;border-radius:50%}
 .app-label{font-size:.6875rem;font-weight:600;line-height:1.7;border-radius:3px;padding:0 5px;background:#5865a1;color:#fff;letter-spacing:.03em}
 .conversation-caption{margin-top:12px;font-size:.8125rem;color:var(--dim)}
+.community-section .editorial-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(38px,5vw,64px)}
+.community-art{margin-top:23px}
+.community-art img{width:100%;height:auto;border-radius:var(--radius)}
+.community-art figcaption{margin-top:9px;color:var(--dim);font-size:.75rem;line-height:1.7}
+@media(max-width:800px){.community-section .editorial-layout{grid-template-columns:1fr;gap:27px}.community-art{margin-top:17px}}
+@media print{.community-section .editorial-layout{display:block}.community-art{max-width:440px;margin-bottom:18px}.community-art figcaption{color:#222}}
 .community-copy h3{font-size:1.28rem;margin-bottom:17px}
 .community-copy p{color:var(--muted)}
 .community-actions{margin-top:25px;padding-top:19px;border-top:1px solid var(--line)}
