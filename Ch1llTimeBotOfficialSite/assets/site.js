@@ -370,18 +370,41 @@
     const mobile = container.tagName === "DETAILS" ? container : $("details", container);
     if (!mobile) return;
     const summary = $("summary", mobile);
+    const mobileViewport = window.matchMedia("(max-width: 960px)");
+
+    function closeMenu() {
+      const active = document.activeElement;
+      const desktop = !mobileViewport.matches;
+      const focusWillBeHidden = mobile.contains(active) && (desktop || !summary.contains(active));
+      mobile.open = false;
+      if (!focusWillBeHidden) return;
+      const activeLink = active.closest("a[href]");
+      const desktopLink = activeLink && $$(".nav a[href]").find((link) => link.href === activeLink.href);
+      const target = desktop ? desktopLink || $(".header .brand") : summary;
+      target?.focus({ preventScroll: true });
+    }
+
     mobile.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a[href]")) mobile.open = false;
+      if (event.target instanceof Element && event.target.closest("a[href]")) closeMenu();
+    });
+    mobile.addEventListener("focusout", () => {
+      window.requestAnimationFrame(() => {
+        if (mobile.open && !mobile.contains(document.activeElement)) closeMenu();
+      });
     });
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !mobile.open) return;
       event.preventDefault();
-      mobile.open = false;
-      summary.focus({ preventScroll: true });
+      closeMenu();
     });
     document.addEventListener("click", (event) => {
-      if (mobile.open && !mobile.contains(event.target)) mobile.open = false;
+      if (mobile.open && !mobile.contains(event.target)) closeMenu();
     });
+    const syncViewport = () => {
+      if (!mobileViewport.matches) closeMenu();
+    };
+    mobileViewport.addEventListener("change", syncViewport);
+    syncViewport();
   }
 
   function initializeComposer(form) {
