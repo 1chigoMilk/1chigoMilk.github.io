@@ -29,12 +29,12 @@
 </div></header>
 <main id="main">
 <div class="wrap"><nav class="breadcrumbs" aria-label="パンくず"><a href="./">ホーム</a><span aria-hidden="true">/</span><span aria-current="page">仕様</span></nav>
-<div class="page-heading"><p class="spec-eyebrow">Ch1llTimeBot / Specifications</p><h1>仕様</h1><p class="lede">AIの構成、対応する入力形式、利用環境について。ちるたいむBotの公開仕様を紹介します。</p><p class="small spec-footnote">仕様確認日：2026年12月6日</p></div></div>
+<div class="page-heading"><p class="spec-eyebrow">Ch1llTimeBot / Specifications</p><h1>仕様</h1><p class="lede">ちるたいむBotで利用できるAIや対応ファイル、主な機能をご紹介します。</p><p class="small spec-footnote">更新日：2026年12月6日</p></div></div>
 <div class="wrap page-body spec-page">
 <nav class="jump-nav" aria-label="このページの目次"><a href="#models">AIモデル</a><a href="#inputs">対応入力形式</a><a href="#capabilities">主な機能</a><a href="#availability">利用環境・制限</a></nav>
 <section id="models" aria-labelledby="models-title"><p class="spec-eyebrow">AI models</p><h2 id="models-title">Gemini × GPT</h2><p class="lede spec-lede">異なるAIの強みを、ひとつに。</p><p class="muted">Google GeminiとOpenAI GPTを組み合わせたハイブリッドAIアシスタントです。会話、調べもの、相談、資料の読み取りなど、Discordでの幅広い利用を支えます。</p>
 <dl class="format-list"><div class="format-row"><dt>AIモデル構成</dt><dd><p class="format-extensions">Google Gemini × OpenAI GPT</p></dd></div><div class="format-row"><dt>最上位対応モデル</dt><dd><p class="format-extensions">Astra</p></dd></div></dl>
-<p class="small spec-footnote">個別のモデル構成や使い分けの詳細は非公開です。利用できるモデルや機能は、設定やサービスの提供状況によって異なります。Astraの常時利用を保証するものではありません。</p></section>
+<p class="small spec-footnote">利用できるAIモデルや機能は、サーバーの設定やサービスの提供状況によって異なります。</p></section>
 <section class="subsection" id="inputs" aria-labelledby="inputs-title"><p class="spec-eyebrow">Multimodal inputs</p><h2 id="inputs-title">対応する入力形式</h2><p>Discordの会話に加え、添付された画像・動画・音声・資料などを読み取り、質問や相談の参考にできます。以下は主な対応形式の例です。</p><dl class="format-list"><div class="format-row"><dt>テキスト・会話</dt><dd><p class="format-extensions">メッセージ、TXT、MD、RTF</p><p>質問、文章の要約・整理、会話の文脈の参照。</p></dd></div>
 <div class="format-row"><dt>画像</dt><dd><p class="format-extensions">PNG、JPG / JPEG、WebP、GIF、BMP、TIFF、HEIC / HEIF、AVIF</p><p>画像の内容の説明・比較、スクリーンショットの読み取り。GIFは抽出したフレームを使う場合があります。</p></dd></div>
 <div class="format-row"><dt>動画</dt><dd><p class="format-extensions">MP4、MOV、WebM、AVI、MKV、M4V、MPEG、3GP など</p><p>映像の内容や場面の整理。動画の抽出・変換やフレームの解析を伴う場合があります。</p></dd></div>
@@ -46,7 +46,7 @@
 <div class="format-row"><dt>ソースコード・設定</dt><dd><p class="format-extensions">PY、JS、TS、HTML、CSS、C / CPP、JAVA、LUA、SQL、TOML など</p><p>コードや設定の説明・レビュー。ファイルの読み取りがコードの実行を意味するわけではありません。</p></dd></div>
 <div class="format-row"><dt>圧縮ファイル</dt><dd><p class="format-extensions">ZIP</p><p>アーカイブ内のファイル名・構成の確認など。すべての内部ファイルの内容を解析することは保証しません。</p></dd></div>
 <div class="format-row"><dt>Webページ</dt><dd><p class="format-extensions">URL</p><p>公開ページの情報を取得・参照できる場合に、その内容を整理します。ログインが必要なページや取得制限のあるページなどは対象外となることがあります。</p></dd></div></dl>
-<p class="small spec-footnote">形式の認識と内容の解析は異なります。ファイルの破損、サイズ、暗号化、コーデック、文字コード、権限、利用モデルや設定などによって、読み取れる範囲が変わります。一部の入力は抽出・変換・サンプリングを行います。すべての形式・内容・組み合わせの動作を保証するものではありません。</p></section>
+<p class="small spec-footnote">ファイルの形式・サイズ・状態や利用環境によって、読み取れる範囲が異なります。一部の画像・動画・資料は、内容の一部を抽出して読み取ります。暗号化されたファイルや閲覧権限のない資料などは、読み取れない場合があります。</p></section>
 <section class="subsection" id="capabilities" aria-labelledby="capabilities-title"><p class="spec-eyebrow">Capabilities</p><h2 id="capabilities-title">主な機能</h2><dl class="format-list"><div class="format-row"><dt>会話・推論</dt><dd><p>自然な呼びかけによる質問や相談。通常の会話に加え、より深い検討を要する依頼にも対応します。</p></dd></div><div class="format-row"><dt>Web検索</dt><dd><p>必要に応じてWebの情報を参照し、取得できた出典を確認できる形で案内します。</p></dd></div><div class="format-row"><dt>共有知識・記憶</dt><dd><p>参照可能な会話履歴、AIメモリ、共有資料を活用し、サーバーごとの話題や知識に対応します。</p></dd></div><div class="format-row"><dt>音声・便利機能</dt><dd><p>対応するボイスチャンネルでの音声会話、読み上げ、タイマー、チーム分け、ニュースの定時配信など。</p></dd></div></dl><a class="text-link" href="features.html">できることを詳しく見る<span class="link-arrow" aria-hidden="true">→</span></a></section>
 <section class="subsection" id="availability" aria-labelledby="availability-title"><p class="spec-eyebrow">Availability</p><h2 id="availability-title">利用環境・制限</h2><p>ちるたいむBotはDiscord上で利用する個人開発のAI Botです。開発中のため、導入にはパスワードが必要です。機能、利用できるモデル、入力の上限は設定やサービスの提供状況によって異なります。</p><p>AIの回答には誤りが含まれる場合があります。重要な情報は公式情報や元の資料もご確認ください。ちるたいむBotはGoogleやOpenAIによる公式Botではありません。</p><div class="next-page"><p>自然な呼びかけ方や利用例はこちらから。</p><a class="button secondary" href="guide.html">使い方を見る</a></div></section>
 </div></main>
