@@ -1,4 +1,4 @@
-/* Ch1llTimeBot — unified visual and interaction styles, V26.12.06.2014. */
+/* Ch1llTime — unified visual and interaction styles, V26.12.11.1154. */
 :root{color-scheme:dark;--bg:#1c1b24;--surface:#25232e;--raised:#2d2b37;--ink:#f6f2f6;--muted:#d0cbd8;--dim:#b5aebe;--line:#423f4e;--accent:#e3d5ed;--accent-ink:#292335;--sky:#c9d9ea;--header:72px;--width:1120px;--radius:7px;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px)}

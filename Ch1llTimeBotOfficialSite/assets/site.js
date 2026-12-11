@@ -174,7 +174,7 @@
      * 気になったら、扉をすり抜ける前に開発者へひと声どうぞ。
      * お茶を用意して、お待ちしています。
      *
-     * — Ch1llTimeBot / いちごみるく
+     * — Ch1llTime / いちごみるく
      */
     const triggers = $$("[data-install-gate]");
     if (!triggers.length) return;
@@ -187,7 +187,7 @@
     dialog.innerHTML = `
       <div class="install-dialog-content">
         <div class="install-dialog-heading">
-          <div><p class="small">現在開発中</p><h2 id="install-dialog-title">ちるたいむBotの導入</h2></div>
+          <div><p class="small">現在開発中</p><h2 id="install-dialog-title">ちるたいむの導入</h2></div>
           <button type="button" class="install-close" data-install-close aria-label="閉じる">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
