@@ -15,6 +15,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-text-size-adjust: 100%; overflow-wrap: anywhere; }
 h1,h2,h3,h4,p,dl,dd,figure { margin: 0; }
 a { color: inherit; text-decoration: none; }
+.link-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.125em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 button,input { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
@@ -47,11 +48,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .solid { background: var(--ink); color: #fff; }
 .text-button { border-bottom: 1px solid var(--ink); min-width: 0; padding-inline: 6px; }
 .text-button:hover { background: var(--soft); }
-.stage-art { min-width: 0; }
-.stage-art-link { display: block; background: var(--soft); }
-.stage-art img { display: block; width: 100%; height: auto; aspect-ratio: 828 / 465; object-fit: contain; }
-.stage-art figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 11px; color: var(--muted); padding-top: 10px; line-height: 1.5; }
-.stage-art figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.stage-info { min-width: 0; padding-block: clamp(22px,3vw,40px); border-block: 1px solid var(--ink); }
+.stage-name { margin-top: 12px; font-size: clamp(26px,3.2vw,42px); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; }
+.stage-author { margin-top: 7px; font-size: 14px; color: var(--muted); }
+.stage-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; margin-top: 22px; }
+.stage-details dt { font-size: 13px; color: var(--muted); }
+.stage-details dd { font-size: clamp(17px,1.8vw,23px); font-weight: 650; font-variant-numeric: tabular-nums; }
 .game-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); }
 .game-facts > div { min-width: 0; padding: 16px 22px; border-right: 1px solid var(--line); }
 .game-facts > div:first-child { padding-left: 0; }
@@ -96,7 +98,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .role-name small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
 .role-summary-body { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
 .role-description { color: var(--body); font-size: 14px; font-weight: 600; line-height: 1.7; }
-.role-ct { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+.role-ct { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; font-size: 14px; color: var(--body); line-height: 1.75; }
 .role-ct > span { min-width: 0; }
 .role-ct b { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
 .role-chevron { width: 10px; height: 10px; margin-top: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
@@ -191,7 +193,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   .hero-lead { margin-top: 8px; }
   .hero-actions { margin-top: 16px; }
   .button { min-height: 44px; font-size: 13px; padding: 9px 13px; }
-  .stage-art figcaption { font-size: 10px; }
   .game-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .game-facts > div { padding: 12px 12px 12px 0; }
   .game-facts > div:nth-child(even) { border-right: 0; padding-left: 13px; }
@@ -216,7 +217,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   .role-summary-body { grid-column: 1/-1; grid-row: 2; }
   .role-chevron { grid-column: 2; grid-row: 1; }
   .role-description { font-size: 14px; }
-  .role-ct { font-size: 11px; gap: 3px 10px; }
+  .role-ct { gap: 3px 10px; }
   .role-detail { margin-left: 0; padding-right: 0; padding-bottom: 18px; }
   .role-positions > div { grid-template-columns: 78px minmax(0,1fr); gap: 9px; }
   .role-positions dd,.role-advice p { font-size: 13px; }
@@ -259,7 +260,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .guide-breadcrumb { font-size: 12px; color: var(--muted); }
 .guide-breadcrumb a,.guide-link,.play-inline,.footer-resource a { text-decoration: underline; text-underline-offset: 4px; }
 .guide-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; border-block: 1px solid var(--line); margin-top: 24px; padding-block: 8px; }
-.guide-nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 650; }
+.guide-nav a { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; }
 .guide-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .guide-body h3 { font-size: 18px; margin: 26px 0 8px; }
 .guide-body h3:first-child { margin-top: 0; }

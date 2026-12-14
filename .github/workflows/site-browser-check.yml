@@ -1,0 +1,50 @@
+name: Site browser checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-browser-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install the reviewed Playwright version
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+
+      - name: Install Chromium and its system dependencies
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Check prompt boundaries and full-text preservation
+        run: node --test Ch1llTimeBotOfficialSite/tools/test-prompt-composer.mjs
+
+      - name: Check layouts and browser interactions
+        run: node tools/check-browser.mjs
+
+      - name: Save screenshots and JSON results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: site-browser-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: browser-check-artifacts/
+          if-no-files-found: warn
+          retention-days: 7
+

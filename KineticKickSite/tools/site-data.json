@@ -172,7 +172,8 @@
           "爆発",
           "引き寄せと罠で守備の判断を難しくする。"
         ]
-      ]
+      ],
+      "backToTop": "ページ上部へ"
     },
     "en": {
       "labels": [
@@ -272,7 +273,8 @@
           "Ultimate",
           "Use pulls and traps to complicate defensive decisions."
         ]
-      ]
+      ],
+      "backToTop": "Back to top"
     },
     "zh-Hans": {
       "labels": [
@@ -372,7 +374,8 @@
           "终极技能",
           "利用牵引和陷阱增加对手防守判断的难度。"
         ]
-      ]
+      ],
+      "backToTop": "返回顶部"
     },
     "zh-Hant": {
       "labels": [
@@ -472,7 +475,8 @@
           "終極技能",
           "利用牽引與陷阱增加對手防守判斷的難度。"
         ]
-      ]
+      ],
+      "backToTop": "返回頂部"
     },
     "ko": {
       "labels": [
@@ -572,7 +576,8 @@
           "궁극기",
           "끌어당기기와 함정으로 상대의 수비 판단을 어렵게 한다."
         ]
-      ]
+      ],
+      "backToTop": "맨 위로"
     },
     "es": {
       "labels": [
@@ -672,7 +677,8 @@
           "Definitiva",
           "Dificulta las decisiones defensivas con atracciones y trampas."
         ]
-      ]
+      ],
+      "backToTop": "Volver arriba"
     },
     "fr": {
       "labels": [
@@ -772,7 +778,8 @@
           "Ultime",
           "Complique les décisions défensives avec des attractions et des pièges."
         ]
-      ]
+      ],
+      "backToTop": "Retour en haut"
     },
     "de": {
       "labels": [
@@ -872,7 +879,8 @@
           "Spezialfähigkeit",
           "Erschwert die Abwehr mit Heranziehen und Fallen."
         ]
-      ]
+      ],
+      "backToTop": "Nach oben"
     },
     "it": {
       "labels": [
@@ -972,7 +980,8 @@
           "Suprema",
           "Complica la difesa con attrazioni e trappole."
         ]
-      ]
+      ],
+      "backToTop": "Torna all’inizio"
     },
     "pt": {
       "labels": [
@@ -1072,7 +1081,8 @@
           "Suprema",
           "Complica a defesa com puxões e armadilhas."
         ]
-      ]
+      ],
+      "backToTop": "Voltar ao topo"
     },
     "ru": {
       "labels": [
@@ -1172,7 +1182,8 @@
           "Ультимейт",
           "Затрудняет защиту притягиванием и ловушками."
         ]
-      ]
+      ],
+      "backToTop": "Наверх"
     },
     "tr": {
       "labels": [
@@ -1272,7 +1283,8 @@
           "Nihai yetenek",
           "Çekme ve tuzaklarla rakibin savunma kararını zorlaştırır."
         ]
-      ]
+      ],
+      "backToTop": "Başa dön"
     },
     "id": {
       "labels": [
@@ -1372,7 +1384,8 @@
           "Ultimate",
           "Mempersulit keputusan bertahan dengan tarikan dan jebakan."
         ]
-      ]
+      ],
+      "backToTop": "Kembali ke atas"
     },
     "vi": {
       "labels": [
@@ -1472,7 +1485,8 @@
           "Tuyệt kỹ",
           "Dùng kéo bóng và bẫy khiến đối phương khó quyết định phòng thủ."
         ]
-      ]
+      ],
+      "backToTop": "Về đầu trang"
     },
     "th": {
       "labels": [
@@ -1572,7 +1586,8 @@
           "ท่าไม้ตาย",
           "ใช้การดึงและกับดักทำให้คู่แข่งตัดสินใจป้องกันยากขึ้น。"
         ]
-      ]
+      ],
+      "backToTop": "กลับด้านบน"
     }
   }
 }

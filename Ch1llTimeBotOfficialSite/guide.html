@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1c1b24"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow">
 <title>使い方｜ちるたいむ公式</title><meta name="description" content="「ちるたいむ、」と呼びかけて使い始める方法を紹介。コピーできる5つの依頼例、画像・資料の添付方法、依頼文作成ツールをまとめました。">
-<link rel="canonical" href="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/guide.html"><link rel="icon" type="image/png" sizes="512x512" href="/Ch1llTimeBotOfficialSite/assets/bot-icon.png?v=V26.12.07.0008">
+<link rel="canonical" href="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/guide.html"><link rel="icon" type="image/png" sizes="32x32" href="/Ch1llTimeBotOfficialSite/assets/favicon-32.png?v=V26.12.14.2325">
 <meta property="og:type" content="website"><meta property="og:site_name" content="1chigoMilk"><meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="使い方｜ちるたいむ公式"><meta property="og:description" content="「ちるたいむ、」と呼びかけて使い始める方法を紹介。コピーできる5つの依頼例、画像・資料の添付方法、依頼文作成ツールをまとめました。"><meta property="og:url" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/guide.html">
 <meta property="og:image" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/assets/social-preview.jpg?v=V26.12.06.2014"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="月夜の書斎で本とお茶を囲む、銀白水色の髪・丸眼鏡・白青のパーカーと青いネクタイのちるたいむ">
 <meta name="twitter:image" content="https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/assets/social-preview.jpg?v=V26.12.06.2014"><meta name="twitter:image:alt" content="月夜の書斎で本とお茶を囲む、銀白水色の髪・丸眼鏡・白青のパーカーと青いネクタイのちるたいむ">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="使い方｜ちるたいむ公式"><meta name="twitter:description" content="「ちるたいむ、」と呼びかけて使い始める方法を紹介。コピーできる5つの依頼例、画像・資料の添付方法、依頼文作成ツールをまとめました。">
-<meta name="application-name" content="ちるたいむ"><meta name="date" content="2026-12-11">
-<link rel="stylesheet" href="assets/site.css?v=V26.12.11.1154"><script src="assets/site.js?v=V26.12.11.1154" defer></script>
+<meta name="application-name" content="ちるたいむ"><meta name="date" content="2026-12-14">
+<link rel="stylesheet" href="assets/site.css?v=V26.12.14.2325"><script type="module" src="assets/site.js?v=V26.12.14.2325"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"使い方｜ちるたいむ公式","description":"「ちるたいむ、」と呼びかけて使い始める方法を紹介。コピーできる5つの依頼例、画像・資料の添付方法、依頼文作成ツールをまとめました。","url":"https://1chigomilk.github.io/Ch1llTimeBotOfficialSite/guide.html","inLanguage":"ja","isPartOf":{"@type":"WebSite","@id":"https://1chigomilk.github.io/#website","name":"1chigoMilk","url":"https://1chigomilk.github.io/"}}</script>
 </head><body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header" id="top"><div class="wrap header-inner">
-<a class="brand" href="./" aria-label="ちるたいむ ホーム"><img src="assets/bot-icon.png?v=V26.12.07.0008" alt="" width="40" height="40"><span>ちるたいむ<small>Ch1llTime<span class="development-badge">開発中</span></small></span></a>
+<a class="brand" href="./" aria-label="ちるたいむ ホーム"><img src="assets/bot-icon-80.webp?v=V26.12.14.2325" srcset="assets/bot-icon-80.webp?v=V26.12.14.2325 80w, assets/bot-icon-160.webp?v=V26.12.14.2325 160w" sizes="40px" alt="" width="40" height="40"><span>ちるたいむ<small>Ch1llTime<span class="development-badge">開発中</span></small></span></a>
 <nav class="nav" aria-label="メインメニュー"><a href="features.html">できること</a>
 <a href="guide.html" aria-current="page">使い方</a><a href="specifications.html">仕様</a>
 <a href="faq.html">よくある質問</a>
@@ -64,7 +64,7 @@
   <details class="disclosure" id="question-studio">
     <summary>依頼文を作る<span class="plus" aria-hidden="true"></span></summary>
     <div class="disclosure-content">
-      <p class="studio-intro">例を選び、条件を加えてコピーできます。入力内容は保存・送信されません。</p>
+      <p class="studio-intro">例を選び、条件を加えて依頼文を作れます。長い内容はTXTで保存して添付できます。入力内容が外部へ送信されることはありません。</p>
       <form class="studio-form" id="composer" data-js hidden>
         <div aria-label="依頼の例" class="presets studio-wide" role="group">
           <button aria-pressed="false" data-preset="research" type="button">調べもの</button>
@@ -75,22 +75,24 @@
         </div>
         <div class="field studio-wide">
           <label for="studio-topic">やってほしいこと <span>（必須）</span></label>
-          <textarea id="studio-topic" maxlength="1000" rows="3" placeholder="例：6人で30分ほど楽しめる交流イベントを考えて" required aria-describedby="studio-input-help" autocomplete="off"></textarea>
+          <textarea id="studio-topic" rows="3" placeholder="例：6人で30分ほど楽しめる交流イベントを考えて" required aria-describedby="studio-input-help" autocomplete="off"></textarea>
           <p class="small" id="studio-input-help">「ちるたいむ、」は自動で付きます。</p>
         </div>
         <details class="studio-options studio-wide" id="studio-options">
           <summary>条件や答え方を添える <span class="plus" aria-hidden="true"></span></summary>
           <div class="studio-form">
-            <div class="field"><label for="studio-conditions">条件 <span>（任意）</span></label><input id="studio-conditions" maxlength="300" placeholder="例：初心者向け、道具は少なめ" autocomplete="off"></div>
-            <div class="field"><label for="studio-format">答え方 <span>（任意）</span></label><input id="studio-format" maxlength="160" placeholder="例：短く、箇条書きで" autocomplete="off"></div>
+            <div class="field"><label for="studio-conditions">条件 <span>（任意）</span></label><input id="studio-conditions" placeholder="例：初心者向け、道具は少なめ" autocomplete="off"></div>
+            <div class="field"><label for="studio-format">答え方 <span>（任意）</span></label><input id="studio-format" placeholder="例：短く、箇条書きで" autocomplete="off"></div>
             <label class="check studio-wide"><input id="studio-verify" type="checkbox">公式情報を優先する</label>
-            <div class="field studio-wide"><label for="studio-reference">参考にする文章 <span>（任意）</span></label><textarea id="studio-reference" maxlength="4000" rows="3" placeholder="整えてほしい文章や、前提となる説明をここに" autocomplete="off"></textarea></div>
+            <div class="field studio-wide"><label for="studio-reference">参考にする文章 <span>（任意）</span></label><textarea id="studio-reference" rows="3" placeholder="整えてほしい文章や、前提となる説明をここに" autocomplete="off"></textarea></div>
           </div>
         </details>
         <div class="result studio-wide">
-          <label for="studio-output">Discordに貼り付ける依頼文</label>
-          <output id="studio-output" aria-live="polite" aria-atomic="true">やってほしいことを入力すると、ここに依頼文が表示されます。</output>
-          <div class="studio-controls"><button class="copy" disabled id="copy-generated" type="button">依頼文をコピー</button><button class="reset" type="reset">リセット</button></div>
+          <div class="result-heading"><label for="studio-output">Discordに貼り付ける依頼文</label><p class="small" id="studio-count">0 / 2,000文字</p></div>
+          <output id="studio-output" aria-live="off" aria-describedby="studio-count studio-delivery-note">やってほしいことを入力すると、ここに依頼文が表示されます。</output>
+          <p class="studio-delivery-note" id="studio-delivery-note" role="status" aria-live="polite" aria-atomic="true">通常のDiscordメッセージは2,000文字まで。長い内容はTXTにまとめ、短い依頼文と一緒に送れる形にします。</p>
+          <p class="small studio-attachment-info" id="studio-attachment-info" hidden></p>
+          <div class="studio-controls"><button class="copy" disabled id="copy-generated" type="button">依頼文をコピー</button><a class="download-reference" id="studio-download" hidden>参考資料を保存（TXT）</a><button class="reset" type="reset">リセット</button></div>
         </div>
       </form>
       <p class="note" id="studio-fallback">上の例文を選択してコピーできます。依頼文作成ツールを使うにはJavaScriptを有効にしてください。</p>
@@ -100,7 +102,7 @@
 </div>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-main">
-<div class="footer-brand"><a class="brand" href="./"><img src="assets/bot-icon.png?v=V26.12.07.0008" alt="" width="40" height="40"><span>ちるたいむ</span></a><p>ちょっと一息、ちるたいむ。</p></div>
+<div class="footer-brand"><a class="brand" href="./"><img src="assets/bot-icon-80.webp?v=V26.12.14.2325" srcset="assets/bot-icon-80.webp?v=V26.12.14.2325 80w, assets/bot-icon-160.webp?v=V26.12.14.2325 160w" sizes="40px" alt="" width="40" height="40"><span>ちるたいむ</span></a><p>ちょっと一息、ちるたいむ。</p></div>
 <nav class="footer-nav" aria-label="フッター"><a href="features.html">できること</a><a href="guide.html">使い方</a><a href="specifications.html">仕様</a><a href="setup.html" data-install-gate>サーバーへの導入</a><a href="faq.html">よくある質問</a><a href="legal.html#terms">利用規約</a><a href="legal.html#privacy">プライバシーポリシー</a><a href="legal.html#operator">運営者情報</a></nav></div>
 <div class="footer-bottom"><span>個人開発のDiscord Bot · 運営：いちごみるく</span><span>© 2026 ちるたいむ</span></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>

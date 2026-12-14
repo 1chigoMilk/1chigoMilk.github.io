@@ -1,4 +1,4 @@
-"use strict";
+import { createPromptBundle, MESSAGE_LIMIT } from "./prompt-composer.mjs?v=V26.12.14.2325";
 
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -418,9 +418,15 @@
     const options = $("#studio-options", form);
     const initialOptionsOpen = options.open;
     const output = $("#studio-output", form);
+    const count = $("#studio-count", form);
+    const deliveryNote = $("#studio-delivery-note", form);
+    const attachmentInfo = $("#studio-attachment-info", form);
+    const download = $("#studio-download", form);
     const copyGenerated = $("#copy-generated", form);
     const presetButtons = $$("[data-preset]", form);
+    const number = new Intl.NumberFormat("ja-JP");
     let prompt = "";
+    let downloadUrl = "";
     const presets = {
       research: {
         topic: "最近のAIの話題を、公式情報を中心に調べて整理して",
@@ -451,32 +457,45 @@
 
     function currentValues() {
       return {
-        topic: fields.topic.value.trim(), reference: fields.reference.value.trim(),
-        conditions: fields.conditions.value.trim(), format: fields.format.value.trim(),
+        topic: fields.topic.value, reference: fields.reference.value,
+        conditions: fields.conditions.value, format: fields.format.value,
         verify: fields.verify.checked
       };
     }
 
-    function sentence(text) {
-      const value = text.trim();
-      return value && !/[。．.!！?？]$/u.test(value) ? value + "。" : value;
+    function updateDownload(attachment, mode) {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      downloadUrl = "";
+      download.hidden = !attachment;
+      attachmentInfo.hidden = !attachment;
+      download.removeAttribute("href");
+      download.removeAttribute("download");
+      if (!attachment) {
+        attachmentInfo.textContent = "";
+        return;
+      }
+      downloadUrl = URL.createObjectURL(new Blob([attachment.text], { type: "text/plain;charset=utf-8" }));
+      download.href = downloadUrl;
+      download.download = attachment.filename;
+      download.textContent = mode === "reference-file" ? "参考資料を保存（TXT）" : "依頼全文を保存（TXT）";
+      attachmentInfo.textContent = attachment.filename + " · " + number.format(attachment.characterCount) + "文字。内容を省略せず保存します。";
     }
 
     function buildPrompt() {
       const values = currentValues();
-      const request = values.topic.replace(/^(?:ちるたいむ[、,，:：\s]+)+/u, "").trim();
-      if (request) {
-        const lines = ["ちるたいむ、" + sentence(request)];
-        if (values.conditions) lines.push("条件：" + sentence(values.conditions));
-        if (values.format) lines.push("答え方：" + sentence(values.format));
-        if (values.verify) lines.push("公式情報を優先し、確認できない点は分けて教えて。");
-        prompt = lines.join("\n");
-        if (values.reference) prompt += "\n\n参考にする文章：\n" + values.reference;
-      } else {
-        prompt = "";
-      }
+      const result = createPromptBundle(values);
+      prompt = result.message;
       output.textContent = prompt || "やってほしいことを入力すると、ここに依頼文が表示されます。";
+      count.textContent = number.format(result.characterCount) + " / " + number.format(MESSAGE_LIMIT) + "文字";
       copyGenerated.disabled = !prompt;
+      updateDownload(result.attachment, result.mode);
+      const notes = {
+        empty: "通常のDiscordメッセージは2,000文字まで。長い内容はTXTにまとめ、短い依頼文と一緒に送れる形にします。",
+        inline: "2,000文字以内です。この依頼文をコピーして、Discordに貼り付けて送れます。",
+        "reference-file": "参考文章はTXTに分けました。依頼文をコピーし、保存したTXTを同じDiscordの投稿に添付してください。",
+        "request-file": "依頼の全文をTXTにまとめました。表示された短い依頼文をコピーし、保存したTXTを同じDiscordの投稿に添付してください。"
+      };
+      if (deliveryNote.textContent !== notes[result.mode]) deliveryNote.textContent = notes[result.mode];
       for (const button of presetButtons) {
         const preset = presets[button.dataset.preset];
         const selected = Boolean(preset) && Object.keys(values).every((key) => values[key] === preset[key]);

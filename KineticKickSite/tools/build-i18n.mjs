@@ -1,56 +1,214 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const version = process.argv[2];
-if (!/^V\d{2}\.\d{2}\.\d{2}\.\d{4}$/.test(version || "")) throw new Error("Usage: node tools/build-i18n.mjs Vyy.mm.dd.hhmm");
+if (!/^V\d{2}\.\d{2}\.\d{2}\.\d{4}$/.test(version || "")) {
+  throw new Error("Usage: node tools/build-i18n.mjs Vyy.mm.dd.hhmm");
+}
 const spec = JSON.parse(readFileSync(resolve(root, "tools/site-data.json"), "utf8"));
-const jp = Object.fromEntries(["index.html","roles.html","guide.html","codes.html"].map(n=>[n,readFileSync(resolve(root,n),"utf8")]));
-function build(spec,jp,version){
- const {base,locales,regions,ct,classes,verifiedDate}=spec,langs=Object.keys(locales),pages=["index.html","roles.html","guide.html","codes.html"];
- const e=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
- const url=(lang,p)=>base+(lang==="ja"?"":lang+"/")+(p==="index.html"?"":p),local=p=>p==="index.html"?"./":p,path=(lang,p)=>(lang==="ja"?"":lang+"/")+p,L=lang=>locales[lang].labels;
- const alt=p=>langs.map(lang=>`<link rel="alternate" hreflang="${lang}" href="${url(lang,p)}">`).join("\n")+`\n<link rel="alternate" hreflang="x-default" href="${url("ja",p)}">`;
- const chooser=(lang,p)=>`<details class="locale-menu wrap"><summary>◎ ${e(L(lang)[6])} / ${e(L(lang)[0])}<span class="locale-count">${langs.length}</span></summary><nav class="locale-options" aria-label="${e(L(lang)[27])}">${langs.map(o=>`<a href="${url(o,p)}" hreflang="${o}" lang="${o}"${o===lang?' aria-current="page"':""}>${e(L(o)[0])}</a>`).join("")}</nav></details>`;
- const mark=(key,html)=>`<!-- i18n:${key}:start -->\n${html}\n<!-- i18n:${key}:end -->`;
- function put(s,key,html,anchor){const re=new RegExp(`<!-- i18n:${key}:start -->[\\s\\S]*?<!-- i18n:${key}:end -->`);if(re.test(s))return s.replace(re,()=>mark(key,html));if(!s.includes(anchor))throw Error("missing "+key);return s.replace(anchor,()=>mark(key,html)+"\n"+anchor);}
- function replaceSection(s,key,html,pattern){const re=new RegExp(`<!-- i18n:${key}:start -->[\\s\\S]*?<!-- i18n:${key}:end -->`);if(re.test(s))return s.replace(re,()=>mark(key,html));if(!pattern.test(s))throw Error("missing "+key);return s.replace(pattern,()=>mark(key,html));}
- const normal={ja:"通常攻撃",en:"Normal attack","zh-Hans":"普通攻击","zh-Hant":"普通攻擊",ko:"일반 공격",es:"Ataque normal",fr:"Attaque normale",de:"Standardangriff",it:"Attacco normale",pt:"Ataque normal",ru:"Обычная атака",tr:"Normal saldırı",id:"Serangan normal",vi:"Tấn công thường",th:"โจมตีปกติ"};
- const third={ja:"3溜め",en:"Level 3 charged slash","zh-Hans":"三段蓄力斩","zh-Hant":"三段蓄力斬",ko:"3단계 차지 베기",es:"Tajo cargado de nivel 3",fr:"Entaille chargée niveau 3",de:"Aufgeladener Hieb Stufe 3",it:"Fendente caricato livello 3",pt:"Corte carregado nível 3",ru:"Заряженный удар 3-го уровня",tr:"3. seviye şarjlı kesiş",id:"Tebasan charge tingkat 3",vi:"Chém tụ lực cấp 3",th:"ฟันชาร์จระดับ 3"};
- function combos(lang){const rs=locales[lang].roles,n=normal[lang];return [[rs[0][2],rs[0][3]],[third[lang],n],[rs[2][3],n,rs[2][1],rs[2][2],n],[rs[3][2],n,rs[3][1]],[rs[4][1],rs[4][3]],[rs[5][1],rs[5][2],rs[5][3]],[rs[6][1],rs[6][2],rs[6][3]]].map(x=>x.join(" → "));}
- const db=(reg,guid)=>`https://miliastra.world/levels/${guid}?region=${reg}`;
- function guidGrid(lang){const t=locales[lang],l=t.labels;const cell=(reg,k)=>{const label=l[k==="match"?8:9],guid=reg[k],id=reg.key==="asia"?(k==="match"?"match-code":"train-code"):`guid-${reg.key}-${k}`;return `<div class="guid-cell"><p class="guid-label">${e(label)} · ${k==="match"?"Kinetic Kick":"Kinetic Kick Train"}</p>${guid?`<div class="guid-value"><code id="${id}" tabindex="0">${guid}</code><button type="button" data-copy="${id}" aria-label="${e(l[11]+" "+reg.region+" "+label+" "+guid)}" hidden>${e(l[11])}</button></div><a class="guid-source" href="${db(reg.key,guid)}">${e(l[14])} ↗</a>`:`<p class="guid-unknown">${e(l[10])}</p>`}</div>`;};return `<div class="guid-grid">${regions.map(reg=>`<article class="guid-region"><h3>${e(reg.region)}</h3><div class="guid-pair">${cell(reg,"match")}${cell(reg,"train")}</div></article>`).join("")}</div><p id="copy-status" class="copy-status" role="status" aria-live="polite" data-copied="${e(l[12])}" data-fallback="${e(l[13])}"></p><p class="guid-note">${e(t.guidNote)}</p>`;}
- const sim="https://github.com/Doncha6010/kinetic-kick-sim/blob/98f93add4e315217636a017c33dccd294ae51266/docs/";
- const source=lang=>`<p class="source-note">${e(L(lang)[16])}: ${["GAME_SPEC","FIELD_RESEARCH","GK_GROWTH"].map(n=>`<a class="guide-link" href="${sim+n}.md">${n}</a>`).join(" · ")}</p>`;
- const approved=jp["index.html"].match(/<figure class="stage-art">[\s\S]*?<img src="([^"]+)"/)?.[1];if(!approved)throw Error("approved image missing");
- const section=(id,h,body)=>`<section class="wrap section" id="${id}" aria-labelledby="${id}-title"><div class="section-heading"><h2 id="${id}-title">${e(h)}</h2></div><div class="section-body prose guide-body">${body}</div></section>`,para=x=>`<p>${e(x)}</p>`;
- function resources(lang,p){const l=L(lang);return section("resources",l[24],`<div class="resource-list">${pages.filter(x=>x!==p).map(x=>`<a href="${local(x)}"><h3>${e(l[pages.indexOf(x)+2])} ↗</h3></a>`).join("")}</div>`);}
- const positions=t=>`<dl class="positions">${t.positions.map((x,i)=>`<div><dt>${["GK","MF","FW"][i]}</dt><dd>${e(x.replace(/^(GK|MF|FW)\s*[:：]\s*/,""))}</dd></div>`).join("")}</dl>`;
- function roleTable(lang){const t=locales[lang],l=t.labels;return `<div class="ct-scroll" tabindex="0" role="region" aria-label="${e(l[3])}"><table class="ct-table"><caption>${e(l[3])} (${e(l[25])})</caption><thead><tr>${[l[17],l[18],l[19],l[20]].map(x=>`<th scope="col">${e(x)}</th>`).join("")}</tr></thead><tbody>${t.roles.map((x,i)=>`<tr><th scope="row"><a class="guide-link" href="#class-${classes[i]}">${e(x[0])}</a></th><td>${e(x[1])} · ${ct[i][0]}</td><td>${e(x[2])} · ${ct[i][1]}</td><td>${ct[i][2]}</td></tr>`).join("")}</tbody></table></div>`;}
- function roleDetails(lang){const t=locales[lang],l=t.labels,c=combos(lang);return `<div class="localized-role-list">${t.roles.map((x,i)=>`<article id="class-${classes[i]}" class="localized-role"><h3>${e(x[0])}</h3><p>${e(x[4])}</p><p class="role-ct">${e(x[1])} · ${ct[i][0]} ${e(l[25])} / ${e(x[2])} · ${ct[i][1]} ${e(l[25])} / ${e(x[3])} · ${ct[i][2]} ${e(l[25])}</p><div class="role-combo"><h4>${e(l[21])}</h4><p>${e(c[i])}</p></div></article>`).join("")}</div>`;}
- function international(lang,p){const t=locales[lang],l=t.labels,i=pages.indexOf(p),h=l[i+2],u=url(lang,p),title="Kinetic Kick — "+h+" | "+l[1],desc=[t.intro,t.cooldown+" "+t.roles.map(x=>x[0]).join(" · "),t.practice[0]+" "+t.practice[1],t.search+" "+t.guidNote][i];
- const crumb={"@type":"BreadcrumbList","@id":u+"#breadcrumb",itemListElement:[{"@type":"ListItem",position:1,name:"Kinetic Kick",item:url(lang,"index.html")},{"@type":"ListItem",position:2,name:h,item:u}]};
- const json={"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":u+"#webpage",name:title,description:desc,url:u,inLanguage:lang,about:{"@type":"VideoGame",name:"Kinetic Kick"},...(i?{breadcrumb:{"@id":crumb["@id"]}}:{})},...(i?[crumb]:[])]};
- let body;
- if(i===0){body=`<section class="hero wrap" aria-labelledby="hero-title"><div class="hero-kicker"><span>Genshin Impact</span><span>${e(l[1])}</span></div><div class="hero-layout"><div class="hero-copy"><h1 id="hero-title">Kinetic<br> Kick<span>.</span></h1><p class="hero-lead">${e(t.intro)}</p><div class="hero-actions"><a class="button solid" href="codes.html#codes">GUID ↗</a><a class="button text-button" href="roles.html">${e(l[3])} ↗</a></div></div><figure class="stage-art"><a class="stage-art-link" href="${db("asia",regions[0].match)}"><img src="${approved}" width="828" height="465" alt="Kinetic Kick" decoding="async" referrerpolicy="no-referrer"></a><figcaption><span>Kinetic Kick · Arya</span><a href="${db("asia",regions[0].match)}">${e(l[14])} ↗</a></figcaption></figure></div></section>`+resources(lang,p)+section("about",l[23],para(t.rules)+para(t.cooldown)+para(t.roleNote)+source(lang))+section("positions",l[22],positions(t))+section("play",l[5],guidGrid(lang)+para(t.search)+`<p><a class="related-action" href="codes.html">${e(l[5])} ↗</a></p>`);}
- else {body=`<div class="wrap guide-hero"><nav class="guide-breadcrumb" aria-label="${e(l[2])}"><a href="./">Kinetic Kick</a> / <span aria-current="page">${e(h)}</span></nav><p class="category">${e(l[1])}</p><h1>Kinetic Kick — ${e(h)}</h1><p class="hero-lead">${e(desc)}</p></div>`;
- if(i===1)body+=section("ct",l[3],para(t.cooldown)+roleTable(lang)+para(t.roleNote))+section("classes",l[17],roleDetails(lang))+section("positions",l[22],positions(t)+source(lang));
- if(i===2)body+=section("start",l[4],`<ol class="steps">${t.practice.map(x=>`<li><div>${para(x)}</div></li>`).join("")}</ol><p><a class="guide-link" href="codes.html#codes">${e(l[5])} ↗</a></p>`)+section("combos",l[21],`<dl class="rule-list">${combos(lang).map((x,j)=>`<div><dt>${e(t.roles[j][0])}</dt><dd>${e(x)}</dd></div>`).join("")}</dl>`+para(t.roleNote))+section("positions",l[22],positions(t)+source(lang));
- if(i===3)body+=section("codes",l[5],guidGrid(lang))+section("search",l[14],para(t.search))+section("rules",l[23],para(t.rules)+para(t.cooldown)+para(t.roleNote)+source(lang));
- body+=resources(lang,p);}
- return `<!doctype html>\n<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><title>${e(title)}</title><meta name="description" content="${e(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${u}">\n${alt(p)}\n<meta property="og:type" content="website"><meta property="og:site_name" content="Kinetic Kick"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${u}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(desc)}"><link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/site.css?v=${version}"><script type="application/ld+json">${JSON.stringify(json).replace(/</g,"\\u003c")}</script><script src="../assets/site.js?v=${version}" defer></script></head><body class="localized" id="top"><a class="skip" href="#main">${e(l[15])}</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><span>Kinetic Kick</span><small>${e(l[1])}</small></a><nav class="nav" aria-label="${e(l[2])}">${pages.map((x,j)=>`<a href="${local(x)}"${x===p?' aria-current="page"':""}>${e(l[j+2])}</a>`).join("")}</nav><a class="header-play" href="codes.html#codes">GUID ↗</a></div></header>${chooser(lang,p)}<main id="main">${body}</main><footer class="footer"><div class="wrap footer-inner"><div><a class="footer-brand" href="./">Kinetic Kick</a><p>${e(l[1])}</p><p><a class="guide-link" href="${url("ja",p)}" hreflang="ja">${e(l[26])} ↗</a></p></div><div class="legal"><p>${e(t.disclaimer)}</p><p><a href="https://doncha6010.github.io/kinetic-kick-sim/">Kinetic Kick Simulator</a> · <a href="https://1chigomilk.github.io/TeaPartyDiscordServer/">みんなでお茶会</a></p></div><a class="back" href="#top">↑</a></div></footer></body></html>\n`;
- }
- function japanese(p,s){s=put(s,"alternates",alt(p),"</head>");s=put(s,"language",chooser("ja",p),'<main id="main">');s=s.replace(/assets\/site\.css\?v=[^"]+/g,`assets/site.css?v=${version}`).replace(/assets\/site\.js\?v=[^"]+/g,`assets/site.js?v=${version}`);
- if(p==="index.html"){s=s.replaceAll("アジアの対戦・練習幻境コード","地域別GUID・対戦／練習幻境コード");s=replaceSection(s,"home-guid",`<section class="play" id="play" aria-labelledby="play-title"><div class="wrap play-inner"><div class="play-heading"><div><p class="region">Asia / America / Europe / TW · HK · MO</p><h2 id="play-title">GUID・幻境コード</h2></div><p>${e(locales.ja.search)}</p></div>${guidGrid("ja")}<p class="play-note"><a href="codes.html" class="play-inline">地域別GUID・検索方法・試合ルール</a></p></div></section>`,/<section class="play" id="play"[\s\S]*?<\/section>/);}
- if(p==="codes.html"){s=s.replaceAll("キネティックキックの幻境コード・試合ルール｜原神 Asia","キネティックキック 地域別GUID・幻境コード・試合ルール｜原神").replaceAll("キネティックキックのアジアサーバー対戦コード4440976634、練習コード13030911226。検索方法、人数、8点先取、得点・オウンゴールのルールを紹介。","キネティックキックの地域別GUID・幻境コード。Asia、America、Europe、TW・HK・MOの対戦・練習ステージを確認し、検索方法と試合ルールを紹介。").replaceAll("PLAY / ASIA","PLAY / GUID").replaceAll("原神「星々の幻境」でキネティックキックを遊ぶためのアジアサーバーのコード、対戦と練習の違い、試合ルールをまとめました。","原神「星々の幻境」でキネティックキックを遊ぶための地域別GUID（幻境コード）、対戦と練習の違い、試合ルールをまとめました。").replaceAll("アジアサーバーで「星々の幻境」にアクセスします。","プレイするサーバーで「星々の幻境」にアクセスします。").replace("<h1>キネティックキックの幻境コード・試合ルール</h1>","<h1>キネティックキックの地域別GUID・幻境コード</h1>");s=replaceSection(s,"codes-guid",section("codes","地域別GUID・幻境コード",guidGrid("ja")),/<section class="wrap section" id="codes"[\s\S]*?<\/section>/);if(!s.includes('src="assets/site.js?'))s=s.replace("</head>",`<script src="assets/site.js?v=${version}" defer></script></head>`);}
- return s;}
- const out={};for(const lang of langs)for(const p of pages)out[path(lang,p)]=lang==="ja"?japanese(p,jp[p]):international(lang,p);
- out["sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${langs.flatMap(lang=>pages.map(p=>`  <url><loc>${url(lang,p)}</loc><lastmod>${verifiedDate}</lastmod></url>`)).join("\n")}\n</urlset>\n`;return out;
+const pages = ["index.html", "roles.html", "guide.html", "codes.html"];
+const japanesePages = Object.fromEntries(pages.map((name) => [name, readFileSync(resolve(root, name), "utf8")]));
+const modifiedDate = `20${version.slice(1, 3)}-${version.slice(4, 6)}-${version.slice(7, 9)}`;
+
+function build() {
+  const { base, locales, regions, ct, classes } = spec;
+  const languages = Object.keys(locales);
+  const escape = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const labels = (lang) => locales[lang].labels;
+  const url = (lang, page) => base + (lang === "ja" ? "" : `${lang}/`) + (page === "index.html" ? "" : page);
+  const local = (page) => page === "index.html" ? "./" : page;
+  const outputPath = (lang, page) => (lang === "ja" ? "" : `${lang}/`) + page;
+  const database = (region, guid) => `https://miliastra.world/levels/${guid}?region=${region}`;
+  for (const lang of languages) {
+    if (!locales[lang].backToTop?.trim()) throw new Error(`Missing backToTop label: ${lang}`);
+  }
+
+  // Navigation icons do not depend on a font's arrow glyphs.
+  const arrowPaths = {
+    next: "M2 8h12M9 3l5 5-5 5", external: "M4 3h9v9M13 3 3 13",
+    down: "M8 2v12M3 9l5 5 5-5", up: "M8 14V2M3 7l5-5 5 5",
+  };
+  const icon = (direction) => `<svg class="link-icon link-icon--${direction}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${arrowPaths[direction]}"></path></svg>`;
+  const alternates = (page) => languages.map((lang) => `<link rel="alternate" hreflang="${lang}" href="${url(lang, page)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${url("ja", page)}">`;
+  const chooser = (lang, page) => `<details class="locale-menu wrap"><summary>◎ ${escape(labels(lang)[6])} / ${escape(labels(lang)[0])}<span class="locale-count">${languages.length}</span></summary><nav class="locale-options" aria-label="${escape(labels(lang)[27])}">${languages.map((other) => `<a href="${url(other, page)}" hreflang="${other}" lang="${other}"${other === lang ? ' aria-current="page"' : ""}>${escape(labels(other)[0])}</a>`).join("")}</nav></details>`;
+
+  // Japanese pages remain complete sources; only these owned blocks are generated.
+  function replaceBlock(source, name, content) {
+    const pattern = new RegExp(`<!-- i18n:${name}:start -->[\\s\\S]*?<!-- i18n:${name}:end -->`);
+    if (!pattern.test(source)) throw new Error(`Missing Japanese source block: ${name}`);
+    return source.replace(pattern, () => `<!-- i18n:${name}:start -->\n${content}\n<!-- i18n:${name}:end -->`);
+  }
+  const normal = {
+    ja: "通常攻撃", en: "Normal attack", "zh-Hans": "普通攻击", "zh-Hant": "普通攻擊", ko: "일반 공격",
+    es: "Ataque normal", fr: "Attaque normale", de: "Standardangriff", it: "Attacco normale", pt: "Ataque normal",
+    ru: "Обычная атака", tr: "Normal saldırı", id: "Serangan normal", vi: "Tấn công thường", th: "โจมตีปกติ",
+  };
+  const third = {
+    ja: "3溜め", en: "Level 3 charged slash", "zh-Hans": "三段蓄力斩", "zh-Hant": "三段蓄力斬", ko: "3단계 차지 베기",
+    es: "Tajo cargado de nivel 3", fr: "Entaille chargée niveau 3", de: "Aufgeladener Hieb Stufe 3",
+    it: "Fendente caricato livello 3", pt: "Corte carregado nível 3", ru: "Заряженный удар 3-го уровня",
+    tr: "3. seviye şarjlı kesiş", id: "Tebasan charge tingkat 3", vi: "Chém tụ lực cấp 3", th: "ฟันชาร์จระดับ 3",
+  };
+  function combos(lang) {
+    const roles = locales[lang].roles;
+    const attack = normal[lang];
+    return [
+      [roles[0][2], roles[0][3]], [third[lang], attack],
+      [roles[2][3], attack, roles[2][1], roles[2][2], attack],
+      [roles[3][2], attack, roles[3][1]], [roles[4][1], roles[4][3]],
+      [roles[5][1], roles[5][2], roles[5][3]], [roles[6][1], roles[6][2], roles[6][3]],
+    ].map((items) => items.join(" → "));
+  }
+
+  function guidGrid(lang) {
+    const translation = locales[lang];
+    const text = labels(lang);
+    function cell(region, kind) {
+      const label = text[kind === "match" ? 8 : 9];
+      const guid = region[kind];
+      const id = region.key === "asia" ? (kind === "match" ? "match-code" : "train-code") : `guid-${region.key}-${kind}`;
+      const value = guid
+        ? `<div class="guid-value"><code id="${id}" tabindex="0">${guid}</code><button type="button" data-copy="${id}" aria-label="${escape(`${text[11]} ${region.region} ${label} ${guid}`)}" hidden>${escape(text[11])}</button></div><a class="guid-source" href="${database(region.key, guid)}">${escape(text[14])} ${icon("external")}</a>`
+        : `<p class="guid-unknown">${escape(text[10])}</p>`;
+      return `<div class="guid-cell"><p class="guid-label">${escape(label)} · ${kind === "match" ? "Kinetic Kick" : "Kinetic Kick Train"}</p>${value}</div>`;
+    }
+    return `<div class="guid-grid">${regions.map((region) => `<article class="guid-region"><h3>${escape(region.region)}</h3><div class="guid-pair">${cell(region, "match")}${cell(region, "train")}</div></article>`).join("")}</div><p id="copy-status" class="copy-status" role="status" aria-live="polite" data-copied="${escape(text[12])}" data-fallback="${escape(text[13])}"></p><p class="guid-note">${escape(translation.guidNote)}</p>`;
+  }
+
+  const simulator = "https://github.com/Doncha6010/kinetic-kick-sim/blob/98f93add4e315217636a017c33dccd294ae51266/docs/";
+  const source = (lang) => `<p class="source-note">${escape(labels(lang)[16])}: ${["GAME_SPEC", "FIELD_RESEARCH", "GK_GROWTH"].map((name) => `<a class="guide-link" href="${simulator}${name}.md">${name}</a>`).join(" · ")}</p>`;
+  const section = (id, heading, body) => `<section class="wrap section" id="${id}" aria-labelledby="${id}-title"><div class="section-heading"><h2 id="${id}-title">${escape(heading)}</h2></div><div class="section-body prose guide-body">${body}</div></section>`;
+  const paragraph = (text) => `<p>${escape(text)}</p>`;
+
+  // The approved external image is unavailable. Show verified stage data and its
+  // existing source, without a failed-image box or invented replacement art.
+  function stageInfo(lang) {
+    const text = labels(lang);
+    const region = regions.find((item) => item.key === "asia");
+    return `<aside class="stage-info" aria-label="${escape(text[14])}"><p class="category">${escape(text[14])}</p><p class="stage-name">Kinetic Kick</p><p class="stage-author">Arya</p><dl class="stage-details"><div><dt>${escape(text[7])}</dt><dd>${escape(region.region)}</dd></div><div><dt>GUID</dt><dd>${region.match}</dd></div></dl><a class="related-action" href="${database(region.key, region.match)}">miliastra.world ${icon("external")}</a></aside>`;
+  }
+
+  function resources(lang, page) {
+    const text = labels(lang);
+    return section("resources", text[24], `<div class="resource-list">${pages.filter((item) => item !== page).map((item) => `<a href="${local(item)}"><h3>${escape(text[pages.indexOf(item) + 2])} ${icon("next")}</h3></a>`).join("")}</div>`);
+  }
+  const positions = (translation) => `<dl class="positions">${translation.positions.map((text, index) => `<div><dt>${["GK", "MF", "FW"][index]}</dt><dd>${escape(text.replace(/^(GK|MF|FW)\s*[:：]\s*/, ""))}</dd></div>`).join("")}</dl>`;
+
+  function roleTable(lang) {
+    const translation = locales[lang];
+    const text = labels(lang);
+    return `<div class="ct-scroll" tabindex="0" role="region" aria-label="${escape(text[3])}"><table class="ct-table"><caption>${escape(text[3])} (${escape(text[25])})</caption><thead><tr>${[text[17], text[18], text[19], text[20]].map((heading) => `<th scope="col">${escape(heading)}</th>`).join("")}</tr></thead><tbody>${translation.roles.map((role, index) => `<tr><th scope="row"><a class="guide-link" href="#class-${classes[index]}">${escape(role[0])}</a></th><td>${escape(role[1])} · ${ct[index][0]}</td><td>${escape(role[2])} · ${ct[index][1]}</td><td>${ct[index][2]}</td></tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function roleDetails(lang) {
+    const translation = locales[lang];
+    const text = labels(lang);
+    const sequences = combos(lang);
+    return `<div class="localized-role-list">${translation.roles.map((role, index) => `<article id="class-${classes[index]}" class="localized-role"><h3>${escape(role[0])}</h3><p>${escape(role[4])}</p><p class="role-ct">${escape(role[1])} · ${ct[index][0]} ${escape(text[25])} / ${escape(role[2])} · ${ct[index][1]} ${escape(text[25])} / ${escape(role[3])} · ${ct[index][2]} ${escape(text[25])}</p><div class="role-combo"><h4>${escape(text[21])}</h4><p>${escape(sequences[index])}</p></div></article>`).join("")}</div>`;
+  }
+
+  // Metadata summarizes the page; the visible introduction navigates its sections.
+  // Existing translated instructions appear once in the body, without retranslation.
+  function guideNavigation(lang, index) {
+    const text = labels(lang);
+    const links = {
+      1: [["ct", text[3]], ["classes", text[17]], ["positions", text[22]]],
+      2: [["start", text[4]], ["combos", text[21]], ["positions", text[22]]],
+      3: [["codes", text[5]], ["search", text[14]], ["rules", text[23]]],
+    }[index];
+    return `<nav class="guide-nav" aria-label="${escape(text[index + 2])}">${links.map(([id, label]) => `<a href="#${id}">${escape(label)} ${icon("down")}</a>`).join("")}</nav>`;
+  }
+
+  function international(lang, page) {
+    const translation = locales[lang];
+    const text = labels(lang);
+    const index = pages.indexOf(page);
+    const heading = text[index + 2];
+    const pageUrl = url(lang, page);
+    const title = `Kinetic Kick — ${heading} | ${text[1]}`;
+    const description = [
+      translation.intro, `${translation.cooldown} ${translation.roles.map((role) => role[0]).join(" · ")}`,
+      `${translation.practice[0]} ${translation.practice[1]}`, `${translation.search} ${translation.guidNote}`,
+    ][index];
+    const breadcrumb = {
+      "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Kinetic Kick", item: url(lang, "index.html") },
+        { "@type": "ListItem", position: 2, name: heading, item: pageUrl },
+      ],
+    };
+    const json = {
+      "@context": "https://schema.org", "@graph": [{
+        "@type": "WebPage", "@id": `${pageUrl}#webpage`, name: title, description, url: pageUrl, inLanguage: lang,
+        about: { "@type": "VideoGame", name: "Kinetic Kick" },
+        ...(index ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
+      }, ...(index ? [breadcrumb] : [])],
+    };
+
+    let body;
+    if (index === 0) {
+      body = `<section class="hero wrap" aria-labelledby="hero-title"><div class="hero-kicker"><span>Genshin Impact</span><span>${escape(text[1])}</span></div><div class="hero-layout"><div class="hero-copy"><h1 id="hero-title">Kinetic<br> Kick<span>.</span></h1><p class="hero-lead">${escape(translation.intro)}</p><div class="hero-actions"><a class="button solid" href="codes.html#codes">GUID ${icon("next")}</a><a class="button text-button" href="roles.html">${escape(text[3])} ${icon("next")}</a></div></div>${stageInfo(lang)}</div></section>`
+        + resources(lang, page)
+        + section("about", text[23], paragraph(translation.rules) + paragraph(translation.cooldown) + paragraph(translation.roleNote) + source(lang))
+        + section("positions", text[22], positions(translation))
+        + section("play", text[5], guidGrid(lang) + paragraph(translation.search) + `<p><a class="related-action" href="codes.html">${escape(text[5])} ${icon("next")}</a></p>`);
+    } else {
+      body = `<div class="wrap guide-hero"><nav class="guide-breadcrumb" aria-label="${escape(text[2])}"><a href="./">Kinetic Kick</a> / <span aria-current="page">${escape(heading)}</span></nav><p class="category">${escape(text[1])}</p><h1>Kinetic Kick — ${escape(heading)}</h1>${guideNavigation(lang, index)}</div>`;
+      if (index === 1) {
+        body += section("ct", text[3], paragraph(translation.cooldown) + roleTable(lang) + paragraph(translation.roleNote))
+          + section("classes", text[17], roleDetails(lang))
+          + section("positions", text[22], positions(translation) + source(lang));
+      }
+      if (index === 2) {
+        body += section("start", text[4], `<ol class="steps">${translation.practice.map((item) => `<li><div>${paragraph(item)}</div></li>`).join("")}</ol><p><a class="guide-link" href="codes.html#codes">${escape(text[5])} ${icon("next")}</a></p>`)
+          + section("combos", text[21], `<dl class="rule-list">${combos(lang).map((combo, role) => `<div><dt>${escape(translation.roles[role][0])}</dt><dd>${escape(combo)}</dd></div>`).join("")}</dl>` + paragraph(translation.roleNote))
+          + section("positions", text[22], positions(translation) + source(lang));
+      }
+      if (index === 3) {
+        body += section("codes", text[5], guidGrid(lang))
+          + section("search", text[14], paragraph(translation.search))
+          + section("rules", text[23], paragraph(translation.rules) + paragraph(translation.cooldown) + paragraph(translation.roleNote) + source(lang));
+      }
+      body += resources(lang, page);
+    }
+
+    return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light"><title>${escape(title)}</title><meta name="description" content="${escape(description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${pageUrl}">
+${alternates(page)}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kinetic Kick"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${pageUrl}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}"><link rel="icon" type="image/svg+xml" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/site.css?v=${version}"><script type="application/ld+json">${JSON.stringify(json).replace(/</g, "\\u003c")}</script><script src="../assets/site.js?v=${version}" defer></script></head><body class="localized" id="top"><a class="skip" href="#main">${escape(text[15])}</a><header class="header"><div class="wrap header-inner"><a class="brand" href="./"><span>Kinetic Kick</span><small>${escape(text[1])}</small></a><nav class="nav" aria-label="${escape(text[2])}">${pages.map((item, pageIndex) => `<a href="${local(item)}"${item === page ? ' aria-current="page"' : ""}>${escape(text[pageIndex + 2])}</a>`).join("")}</nav><a class="header-play" href="codes.html#codes">GUID ${icon("next")}</a></div></header>${chooser(lang, page)}<main id="main">${body}</main><footer class="footer"><div class="wrap footer-inner"><div><a class="footer-brand" href="./">Kinetic Kick</a><p>${escape(text[1])}</p><p><a class="guide-link" href="${url("ja", page)}" hreflang="ja">${escape(text[26])} ${icon("next")}</a></p></div><div class="legal"><p>${escape(translation.disclaimer)}</p><p><a href="https://doncha6010.github.io/kinetic-kick-sim/">Kinetic Kick Simulator</a> · <a href="https://1chigomilk.github.io/TeaPartyDiscordServer/">みんなでお茶会</a></p></div><a class="back" href="#top">${escape(translation.backToTop)} ${icon("up")}</a></div></footer></body></html>
+`;
+  }
+
+  function japanese(page, sourceHtml) {
+    let html = replaceBlock(sourceHtml, "alternates", alternates(page));
+    html = replaceBlock(html, "language", chooser("ja", page));
+    html = html.replace(/assets\/site\.css\?v=[^"]+/g, `assets/site.css?v=${version}`)
+      .replace(/assets\/site\.js\?v=[^"]+/g, `assets/site.js?v=${version}`);
+    if (page === "index.html") {
+      html = replaceBlock(html, "stage", stageInfo("ja"));
+      html = replaceBlock(html, "home-guid", `<section class="play" id="play" aria-labelledby="play-title"><div class="wrap play-inner"><div class="play-heading"><div><p class="region">Asia / America / Europe / TW · HK · MO</p><h2 id="play-title">GUID・幻境コード</h2></div><p>${escape(locales.ja.search)}</p></div>${guidGrid("ja")}<p class="play-note"><a href="codes.html" class="play-inline">地域別GUID・検索方法・試合ルール</a></p></div></section>`);
+    }
+    if (page === "codes.html") html = replaceBlock(html, "codes-guid", section("codes", "地域別GUID・幻境コード", guidGrid("ja")));
+    return html;
+  }
+
+  const files = {};
+  for (const lang of languages) {
+    for (const page of pages) files[outputPath(lang, page)] = lang === "ja" ? japanese(page, japanesePages[page]) : international(lang, page);
+  }
+  files["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${languages.flatMap((lang) => pages.map((page) => `  <url><loc>${url(lang, page)}</loc><lastmod>${modifiedDate}</lastmod></url>`)).join("\n")}
+</urlset>
+`;
+  return files;
 }
-const files = build(spec,jp,version);
-for (const [name,content] of Object.entries(files)) {
-  const dest = resolve(root,name);
-  mkdirSync(dirname(dest),{recursive:true});
-  writeFileSync(dest,content,"utf8");
+
+const files = build();
+for (const [name, content] of Object.entries(files)) {
+  const destination = resolve(root, name);
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(destination, content, "utf8");
 }
-console.log("Generated",Object.keys(files).length,"files.");
+console.log("Generated", Object.keys(files).length, "files.");
